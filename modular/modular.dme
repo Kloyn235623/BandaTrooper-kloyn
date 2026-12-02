@@ -46,3 +46,5 @@
 #include "marsoc/_marsoc.dme"
 
 #include "sorokyne_assets/_sorokyne_assets.dme"
+
+#include "dima_bots/_dima_bots.dme"
