@@ -33,6 +33,8 @@
 			return
 		to_chat(player, SPAN_WARNING("Передача отменена: нужен видимый игрок с Leadership 1; приказ должен отдавать текущий командир."))
 		return
+	if(demolition_point(target))
+		return
 	if(logistics_point(target))
 		return
 	select_pointed_bot(target)
@@ -54,11 +56,18 @@
 	set name = "Dima-Bot-Orders"
 	set hidden = TRUE
 	if(ishuman(mob))
-		var/datum/component/dima_bot_controls/controls = mob.GetComponent(/datum/component/dima_bot_controls)
-		if(controls?.selected && !QDELETED(controls.selected))
-			controls.selected.open_panel(mob)
+		var/datum/component/dima_ib_consent/consent = mob.GetComponent(/datum/component/dima_ib_consent)
+		if(consent?.show_prompt())
 			return
-	// Without a selected bot, preserve whatever the player normally binds to Y.
+		var/datum/component/dima_bot_controls/controls = mob.GetComponent(/datum/component/dima_bot_controls)
+		if(length(controls?.squad_members()))
+			if(controls.panel_open)
+				SStgui.close_uis(controls)
+				controls.panel_open = FALSE
+			else
+				controls.panel_open = TRUE
+				controls.tgui_interact(mob)
+			return
 	keyDown("Y")
 	keyUp("Y")
 
@@ -70,7 +79,7 @@
 	if(role == "medic")
 		commands += list(list("id" = "heal", "label" = "Подлатай меня"))
 	if(role == "technician")
-		commands += list(list("id" = "build", "label" = "Построй баррикады"), list("id" = "repair", "label" = "Почини баррикады"), list("id" = "reinforce", "label" = "Укрепи позицию и поставь турель"))
+		commands += list(list("id" = "build", "label" = "Построй баррикады"), list("id" = "repair", "label" = "Почини баррикады"), list("id" = "reinforce", "label" = "Укрепи позицию и поставь турель"), list("id" = "demolish", "label" = "Поставь взрывной заряд"))
 	if(haul_target && bot.pulling == haul_target)
 		commands += list(list("id" = "drop_cargo", "label" = "Поставить ящик"))
 	commands += list(list("id" = "transfer", "label" = "Отправить в подчинение"))

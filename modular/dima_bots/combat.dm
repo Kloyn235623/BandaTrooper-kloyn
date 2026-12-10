@@ -11,6 +11,8 @@
 	SIGNAL_HANDLER
 	if(shooter != bot || bot.client)
 		return
+	if(projectile)
+		projectile.accuracy = round(projectile.accuracy * 1.25)
 	if(carried_wounded && bot.grab_level == GRAB_CARRY && !istype(source, /obj/item/weapon/gun/pistol) && !istype(source, /obj/item/weapon/gun/revolver))
 		return COMPONENT_HARD_CANCEL_GUN_BEFORE_FIRE
 	if(working || (haul_target && bot.pulling == haul_target) || (casualty && bot.pulling == casualty) || !safe_firing_line(get_turf(bot), target, TRUE))

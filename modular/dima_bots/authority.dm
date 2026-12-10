@@ -36,4 +36,4 @@
 	selected = controller
 	if(player.client)
 		winset(player.client, "dima-bot-orders-y", "parent=default;name=Y;command=Dima-Bot-Orders")
-	to_chat(player, SPAN_NOTICE("Y — приказы боту. Укажите в другое место, чтобы снять выбор."))
+	to_chat(player, SPAN_NOTICE("Y — состав отряда и приказы. Нажмите на выбранное имя повторно, чтобы командовать всем отрядом."))

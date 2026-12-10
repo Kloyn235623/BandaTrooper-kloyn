@@ -27,3 +27,12 @@
 #include "tests_mechanics.dm"
 
 #include "tests_contact.dm"
+
+#include "squad_panel.dm"
+#include "demolition.dm"
+#include "surgery.dm"
+
+#include "tests_squad.dm"
+
+#include "ib_consent.dm"
+
