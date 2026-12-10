@@ -228,6 +228,10 @@
 #define SPECIAL_BONEBREAK (1<<13) //species do not get their bonebreak chance modified by endurance
 #define NO_SHRAPNEL (1<<14)
 #define HAS_HARDCRIT (1<<15)
+// SS220 EDIT - START: species eyelid contract.
+#define HAS_MOUTH (1<<17)
+#define HAS_EYELIDS (1<<18)
+// SS220 EDIT - END
 
 //=================================================
 

@@ -1514,9 +1514,11 @@ treat_grafted var tells it to apply to grafted but unsalved wounds, for burn kit
 /obj/limb/head/get_limb_icon()
 	. = ..()
 
-	var/image/eyes = image('icons/mob/humans/onmob/human_face.dmi', species.eyes, layer = -BODYPARTS_LAYER)
-	eyes.color = list(null, null, null, null, rgb(owner.r_eyes, owner.g_eyes, owner.b_eyes))
-	. += eyes
+// SS220 EDIT - START: eyes are rendered on their own layer.
+// 	var/image/eyes = image('icons/mob/humans/onmob/human_face.dmi', species.eyes, layer = -BODYPARTS_LAYER)
+// 	eyes.color = list(null, null, null, null, rgb(owner.r_eyes, owner.g_eyes, owner.b_eyes))
+// 	. += eyes
+// SS220 EDIT - END
 
 	if(lip_style && (species && species.flags & HAS_LIPS))
 		var/image/lips = image(get_loadout_face_icon(lip_style), "paint_[lip_style]", layer = -BODYPARTS_LAYER)
@@ -1525,7 +1527,8 @@ treat_grafted var tells it to apply to grafted but unsalved wounds, for burn kit
 /obj/limb/head/get_limb_icon_key()
 	. = ..()
 
-	return "[.]-[eyes_r]-[eyes_g]-[eyes_b]-[lip_style]"
+	//return "[.]-[eyes_r]-[eyes_g]-[eyes_b]-[lip_style]"
+	return "[.]-[eyes_r]-[eyes_g]-[eyes_b]-[lip_style]-[owner.eyelids_status]" // SS220 EDIT: eyelid cache key
 
 /obj/limb/head/take_damage(brute, burn, sharp, edge, used_weapon = null,\
 							list/forbidden_limbs = list(), no_limb_loss,\

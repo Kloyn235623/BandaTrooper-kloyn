@@ -50,3 +50,4 @@
 #include "dima_bots/_dima_bots.dme"
 
 #include "sorokyne_assets/_sorokyne_assets.dme"
+#include "eyelids/_eyelids.dme"
