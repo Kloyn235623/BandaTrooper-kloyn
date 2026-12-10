@@ -63,7 +63,7 @@
 	var/scan_valid_until = 0
 
 /datum/dima_bot/proc/needs_treatment(mob/living/carbon/human/patient)
-	return patient && !QDELETED(patient) && patient.stat != DEAD && !issynth(patient) && (patient.getBruteLoss() > 5 || patient.getFireLoss() > 5 || patient.getToxLoss() > 5 || patient.getOxyLoss() > 5 || patient.is_bleeding() || patient.has_broken_limbs())
+	return patient && !QDELETED(patient) && patient.stat != DEAD && !issynth(patient) && (patient.getBruteLoss() > 5 || patient.getFireLoss() > 5 || patient.getToxLoss() > 5 || patient.getOxyLoss() > 5 || patient.is_bleeding() || patient.has_broken_limbs() || has_internal_wounds(patient) || (medic_operation?.target == patient && patient.incision_depths[medic_operation.location] != SURGERY_DEPTH_SURFACE))
 
 /datum/dima_bot/proc/treatment_valid(mob/living/carbon/human/patient, generation)
 	return bot && !QDELETED(bot) && bot.stat == CONSCIOUS && !bot.client && generation == order_generation && patient && !QDELETED(patient) && patient.stat != DEAD && bot.Adjacent(patient) && brain.faction_check(patient)
@@ -104,7 +104,7 @@
 	if(!patient?.reagents || !medicine || medicine.total_volume <= 0 || amount <= 0)
 		return FALSE
 	var/datum/component/dima_patient_doses/ledger = patient.AddComponent(/datum/component/dima_patient_doses)
-	var/list/allowed = list("bicaridine", "meralyne", "kelotane", "dermaline", "anti_toxin", "dexalin", "dexalinp", "tricordrazine", "tramadol")
+	var/list/allowed = list("bicaridine", "meralyne", "kelotane", "dermaline", "anti_toxin", "dexalin", "dexalinp", "tricordrazine", "tramadol", "oxycodone", "iron", "saline")
 	for(var/datum/reagent/reagent in medicine.reagent_list)
 		if(!(reagent.id in allowed))
 			return FALSE
@@ -133,6 +133,14 @@
 					return TRUE
 			if("dexalin", "dexalinp")
 				if(patient.getOxyLoss() > 5)
+					return TRUE
+			if("iron", "saline")
+				var/datum/component/dima_ib_consent/consent = patient.GetComponent(/datum/component/dima_ib_consent)
+				if(patient.blood_volume < patient.max_blood || (consent?.answer == "no" && !consent.support_given))
+					return TRUE
+			if("oxycodone")
+				var/datum/component/dima_ib_consent/consent = patient.GetComponent(/datum/component/dima_ib_consent)
+				if(consent?.answer == "yes" && has_internal_wounds(patient) && patient.pain?.reduction_pain < PAIN_REDUCTION_HEAVY)
 					return TRUE
 			if("tramadol")
 				if(patient.pain.get_pain_percentage() > 20)
@@ -176,6 +184,16 @@
 		scan_valid_until = world.time + 30 SECONDS
 		return_medical_item(scanner)
 		return TRUE
+	if(!injectors_only && role == "medic" && (has_internal_wounds(patient) || (medic_operation?.target == patient && patient.incision_depths[medic_operation.location] != SURGERY_DEPTH_SURFACE)))
+		var/datum/component/dima_ib_consent/consent = patient.AddComponent(/datum/component/dima_ib_consent)
+		consent.offer(src)
+		if(!consent.answer)
+			return TRUE
+		if(consent.answer == "yes")
+			if(!prepare_ib_patient(patient, generation))
+				return TRUE
+			if(operate_internal(patient, generation))
+				return TRUE
 	for(var/obj/limb/limb as anything in patient.limbs)
 		if(limb.status & LIMB_DESTROYED)
 			continue
@@ -236,7 +254,12 @@
 			log_admin("Dima Bot [bot] treated [patient] with [medicine] ([dose]u).")
 			bot.visible_message(SPAN_NOTICE("[bot] оказывает помощь [patient] с помощью [medicine]."))
 			if(is_injector)
+				var/is_support = medicine.reagents.has_reagent("iron") || medicine.reagents.has_reagent("saline")
 				medicine.reagents.trans_to(patient, dose)
+				if(is_support)
+					var/datum/component/dima_ib_consent/support_consent = patient.GetComponent(/datum/component/dima_ib_consent)
+					if(support_consent)
+						support_consent.support_given = TRUE
 				var/obj/item/reagent_container/hypospray/autoinjector/injector = medicine
 				injector.update_uses_left()
 				injector.update_icon()
@@ -248,7 +271,8 @@
 		if(bottle && !QDELETED(bottle))
 			return_medical_item(bottle)
 		return TRUE
-	return FALSE
+	var/datum/component/dima_ib_consent/consent = patient.GetComponent(/datum/component/dima_ib_consent)
+	return consent?.medic == src && consent.answer == "yes" && has_internal_wounds(patient)
 
 /datum/dima_bot/proc/medical_step()
 	set waitfor = FALSE

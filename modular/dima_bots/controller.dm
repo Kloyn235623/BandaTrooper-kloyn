@@ -45,6 +45,13 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	qdel(old_brain)
 	ai.ai_brain = new /datum/human_ai_brain/dima(bot)
 	var/datum/dima_bot/controller = new(bot, ai.ai_brain, role)
+	ai.ai_brain.action_delay_mult *= 0.7
+	ai.ai_brain.short_action_delay *= 0.7
+	bot.skills.set_skill(SKILL_FIREARMS, bot.skills.get_skill_level(SKILL_FIREARMS) + 1)
+	if(role == "medic")
+		bot.skills.set_skill(SKILL_SURGERY, SKILL_SURGERY_TRAINED)
+		new /obj/item/storage/firstaid/surgical(bot.back)
+		new /obj/item/roller(bot.back)
 	if(istype(bot.back, /obj/item/storage))
 		var/obj/item/storage/supply_pack = bot.back
 		// Reserve finite capacity for ammo alongside specialist tools/medicine.
@@ -55,6 +62,8 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 		// Finite construction stock, stored inside the carried pack rather than conjured on demand.
 		var/obj/item/storage/pack = bot.back
 		pack.max_storage_space = max(pack.max_storage_space, 60)
+		new /obj/item/explosive/plastic(pack)
+		new /obj/item/explosive/plastic/breaching_charge(pack)
 		for(var/i in 1 to 2)
 			var/obj/item/stack/sheet/metal/metal = new(pack)
 			metal.amount = 50
@@ -107,7 +116,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	brain.hold_position = FALSE
 	brain.grenading_allowed = FALSE
 	brain.action_whitelist = null
-	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_awareness, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
+	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/dima_demolition, /datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_awareness, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
 	RegisterSignal(bot, COMSIG_PARENT_QDELETING, PROC_REF(on_bot_deleted))
 	RegisterSignal(bot, COMSIG_MOB_DEATH, PROC_REF(on_bot_death))
 	RegisterSignal(bot, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(check_move))
@@ -204,7 +213,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	select_initial_weapon()
 	brain.hold_position = TRUE
 	brain.action_whitelist = null
-	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_support, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_awareness, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
+	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/dima_demolition, /datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_support, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_awareness, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
 	bot.face_atom(player)
 	if(announce)
 		bot.say(pick("Перехожу под ваше командование.", "Что от меня требуется.", "А?", "Слушаю сэр."))
@@ -221,8 +230,10 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	if(player != commander || !can_take_command(player))
 		to_chat(player, SPAN_WARNING("Бот должен видеть вас; для приказов нужен Leadership 1."))
 		return FALSE
-	if(!(new_order in list("follow", "hold", "guard", "heal", "build", "share_ammo", "repair", "transfer", "reinforce", "resupply", "haul", "status", "drop_cargo", "carry_wounded", "drop_wounded")) || (new_order == "heal" && role != "medic") || ((new_order in list("build", "repair", "reinforce")) && role != "technician"))
+	if(!(new_order in list("follow", "hold", "guard", "heal", "build", "share_ammo", "repair", "transfer", "reinforce", "resupply", "haul", "status", "drop_cargo", "carry_wounded", "drop_wounded", "demolish")) || (new_order == "heal" && role != "medic") || ((new_order in list("build", "repair", "reinforce", "demolish")) && role != "technician"))
 		return FALSE
+	if(new_order == "demolish")
+		return request_demolition(player)
 	if(new_order == "drop_wounded")
 		return drop_wounded()
 	if(new_order == "status")
