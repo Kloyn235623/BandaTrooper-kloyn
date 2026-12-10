@@ -500,6 +500,12 @@
 "NNHH!!!" = "ННХХ!!!"
 "SHIT!!!" = "ДЕРЬМО!!!"
 
+"closes their eyes." = "закрывает глаза."
+"opens their eyes." = "открывает глаза."
+"settles in for a nap." = "устраивается подремать."
+"drifts off to sleep." = "засыпает."
+"wakes up." = "просыпается."
+
 [emote_names]
 airguitar = "гитарист"
 alarm = "насторожить"
@@ -699,3 +705,9 @@ yawn = "зевнуть"
 "thumbsup" = "большой палец вверх"
 "thumbsdown" = "большой палец вниз"
 "warcry" = "боевой клич"
+
+closeeyes = "закрыть глаза"
+openeyes = "открыть глаза"
+nap = "подремать"
+sleep = "спать"
+wake = "проснуться"
