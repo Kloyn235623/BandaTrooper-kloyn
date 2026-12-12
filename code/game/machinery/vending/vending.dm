@@ -138,6 +138,8 @@ GLOBAL_LIST_EMPTY_TYPED(total_vending_machines, /obj/structure/machinery/vending
 		icon_state = "[initial(icon_state)]-off"
 	else
 		icon_state = initial(icon_state)
+	varadero_update_static_display() // SS220 EDIT - source static-body vending art.
+	varadero_finish_initialize() // SS220 EDIT - preserve original source art on power changes.
 
 /obj/structure/machinery/vending/ex_act(severity)
 	switch(severity)

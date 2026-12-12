@@ -152,6 +152,7 @@
 
 	CHECK_EXISTS("map_name")
 	map_name = json["map_name"]
+	varadero_read_metadata(json) // SS220 EDIT - separate internal identity and player-facing map title.
 
 	webmap_url = json["webmap_url"]
 	short_name = json["short_name"]

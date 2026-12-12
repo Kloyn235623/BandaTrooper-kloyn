@@ -395,3 +395,8 @@ DEFINE_BITFIELD(whitelist_status, list(
 GLOBAL_VAR(last_ares_callout)
 
 GLOBAL_VAR(last_qm_callout)
+
+// SS220 EDIT - START: New Varadero LACN identifiers
+#define FACTION_LACN "Latin American Colonial Navy"
+#define FACTION_LIST_SURVIVOR_LACN list(FACTION_SURVIVOR, FACTION_LACN, FACTION_MARINE)
+// SS220 EDIT - END

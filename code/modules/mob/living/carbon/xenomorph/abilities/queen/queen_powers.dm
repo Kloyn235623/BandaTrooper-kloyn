@@ -184,6 +184,11 @@
 	if(alien_weeds.linked_hive.hivenumber != xeno.hivenumber)
 		to_chat(xeno, SPAN_XENOWARNING("These weeds don't belong to your hive! You can't grow an ovipositor here."))
 		return
+	// SS220 EDIT - only the remap applies its source-authored area timer.
+	var/area/current_area = get_area(xeno)
+	if(current_area.varadero_ovipositor_blocked())
+		to_chat(xeno, SPAN_XENOWARNING("This area is not right for you to grow an ovipositor in."))
+		return
 
 	if(!xeno.check_alien_construction(current_turf))
 		return

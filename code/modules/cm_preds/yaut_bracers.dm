@@ -422,6 +422,9 @@
 	. = check_random_function(user, forced)
 	if(.)
 		return
+	// SS220 EDIT - source attachment kits use their own weapons, not legacy blade replacements.
+	if(length(varadero_attachment_kits))
+		return varadero_toggle_attachments(user)
 
 	if(wristblades_deployed)
 		if(left_wristblades.loc == user)

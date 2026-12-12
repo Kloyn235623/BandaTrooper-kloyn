@@ -418,7 +418,7 @@ DEFINES in setup.dm, referenced here.
 		overlays -= gun_image
 		attachable_overlays["mag"] = null
 	if(current_mag && current_mag.bonus_overlay)
-		gun_image = image(current_mag.icon,src,current_mag.bonus_overlay)
+		gun_image = image(current_mag.bonus_overlay_icon || current_mag.icon,src,current_mag.bonus_overlay) // SS220 EDIT - original source magazine overlay sheet
 		gun_image.pixel_x += bonus_overlay_x
 		gun_image.pixel_y += bonus_overlay_y
 		gun_image.layer += bonus_overlay_layer // SS220 EDIT: allow HALO mags to render above custom weapon overlays

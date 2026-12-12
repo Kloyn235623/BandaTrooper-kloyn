@@ -50,3 +50,5 @@
 #include "dima_bots/_dima_bots.dme"
 
 #include "eyelids/_eyelids.dme"
+
+#include "new_varadero/_new_varadero.dme"
