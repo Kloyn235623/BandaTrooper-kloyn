@@ -67,6 +67,9 @@
 
 /// Slow, bounded local perception. Healthy soldiers do not scan the entire world.
 /datum/dima_bot/proc/update_rescue()
+	if(role == "medic" && (brain.current_target || brain.in_combat))
+		clear_rescue()
+		return
 	if(world.time < next_rescue_scan || working || carried_wounded || (order in list("haul", "resupply", "reinforce", "carry_wounded")))
 		return
 	next_rescue_scan = world.time + 2 SECONDS
@@ -82,7 +85,7 @@
 	rescue_stage = null
 	var/best_distance = brain.view_distance + 1
 	for(var/mob/living/carbon/human/human in view(brain.view_distance, bot))
-		if(human == bot || human.stat == DEAD || !is_ally(human) || !needs_treatment(human) || (human.stat == CONSCIOUS && human.body_position == STANDING_UP))
+		if(human == bot || human.stat == DEAD || !is_ally(human) || !needs_treatment(human) || (role != "medic" && human.stat == CONSCIOUS && human.body_position == STANDING_UP))
 			continue
 		if(!within_orders(human) && !(order == "hold" && bot.Adjacent(human)))
 			continue
@@ -185,6 +188,9 @@
 /datum/ai_action/dima_rescue/trigger_action()
 	var/datum/dima_bot/controller = brain?.dima_controller
 	if(!controller?.rescue_stage)
+		return ONGOING_ACTION_COMPLETED
+	if(controller.role == "medic" && (brain.current_target || brain.in_combat))
+		controller.clear_rescue()
 		return ONGOING_ACTION_COMPLETED
 	controller.rescue_step()
 	return ONGOING_ACTION_COMPLETED

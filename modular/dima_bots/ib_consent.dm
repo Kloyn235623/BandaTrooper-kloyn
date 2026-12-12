@@ -48,7 +48,7 @@
 	return ..()
 
 /datum/component/dima_ib_consent/proc/respond(mob/user, choice)
-	if(user != parent || answer || world.time > expires || !(choice in list("yes", "no")) || !medic || QDELETED(medic) || !medic.bot.Adjacent(user))
+	if(user != parent || answer || world.time > expires || !(choice in list("yes", "no")) || !medic || QDELETED(medic) || !medic.bot || QDELETED(medic.bot) || medic.bot.stat != CONSCIOUS || user.z != medic.bot.z || !(user in view(medic.brain.view_distance, medic.bot)))
 		return FALSE
 	answer = choice
 	clear_buttons()
@@ -63,9 +63,12 @@
 	var/datum/component/dima_ib_consent/consent
 	var/choice
 
-/atom/movable/screen/dima_ib_button/Click()
-	if(choice != "title")
-		consent?.respond(usr, choice)
+/atom/movable/screen/dima_ib_button/clicked(mob/user, list/mods, location, control, params)
+	if(choice == "title")
+		return TRUE
+	if(!consent?.respond(user, choice))
+		to_chat(user, SPAN_WARNING("Ответ недоступен: вопрос истёк или медик больше не видит вас."))
+	return TRUE
 
 /datum/dima_bot/proc/prepare_ib_patient(mob/living/carbon/human/patient, generation)
 	if(!treatment_valid(patient, generation) || brain.current_target || brain.in_combat)

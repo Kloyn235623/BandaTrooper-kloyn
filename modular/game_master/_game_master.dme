@@ -4,3 +4,5 @@
 #include "code/mission_hub.dm"
 #include "code/screen_alert/screen_alert_datum.dm"
 #include "code/screen_alert/screen_alert_client.dm"
+
+#include "code/laptops.dm"
