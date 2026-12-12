@@ -76,6 +76,8 @@
 	else if(stat & NOPOWER)
 		icon_state = initial(icon_state)
 		icon_state += "0"
+	varadero_update_static_display() // SS220 EDIT - static source displays have no extra off-state.
+	varadero_finish_initialize() // SS220 EDIT - preserve original source art on power changes.
 
 /obj/structure/machinery/computer/proc/set_broken()
 	stat |= BROKEN

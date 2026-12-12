@@ -1,4 +1,5 @@
 GLOBAL_LIST_INIT(department_radio_keys, list(
+	":3" = SQUAD_LACN, ".3" = SQUAD_LACN, "#3" = SQUAD_LACN, // SS220 EDIT: source LACN radio prefix
 	":i" = RADIO_CHANNEL_INTERCOM, ".i" = RADIO_CHANNEL_INTERCOM, "#i" = RADIO_CHANNEL_INTERCOM,
 	":h" = RADIO_CHANNEL_DEPARTMENT, ".h" = RADIO_CHANNEL_DEPARTMENT, "#h" = RADIO_CHANNEL_DEPARTMENT,
 	":w" = RADIO_MODE_WHISPER, ".w" = RADIO_MODE_WHISPER, "#w" = RADIO_MODE_WHISPER,
@@ -88,6 +89,11 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	overlays -= speech_bubble
 
 /mob/living/say(message, datum/language/speaking = null, verb="says", alt_name="", italics=0, message_range = GLOB.world_view_size, sound/speech_sound, sound_vol, nolog = 0, message_mode = null, bubble_type = bubble_icon)
+	// SS220 EDIT - START: imported authoritative warning shots force nearby speech to whisper.
+	if(world.time < varadero_hushed_until && !message_mode)
+		message_range = 1
+		verb = "whispers"
+	// SS220 EDIT - END
 	var/turf/T
 
 	if(SEND_SIGNAL(src, COMSIG_LIVING_SPEAK, message, speaking, verb, alt_name, italics, message_range, speech_sound, sound_vol, nolog, message_mode) & COMPONENT_OVERRIDE_SPEAK) return

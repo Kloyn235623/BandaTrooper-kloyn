@@ -21,7 +21,7 @@ base = the base the marines are staging from. The ship, Whiskey Outpost etc. Non
 
 	var/base_text = "<b>[uppertext(GLOB.round_statistics.round_name)]</b>\n\
 						[worldtime2text("hhmm hrs")], [uppertext(time2text(REALTIMEOFDAY, "DD-MMM-[GLOB.game_year]"))]\n\
-						[SSmapping.configs[GROUND_MAP].map_name]"
+						[SSmapping.configs[GROUND_MAP].player_map_name()]" // SS220 EDIT - player-facing map name
 
 	var/list/post_text = list("combat" = "\n[unit]",
 							"po" = "\nFlight Crew, [base]",

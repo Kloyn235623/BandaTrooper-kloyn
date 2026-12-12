@@ -357,6 +357,7 @@
 		if(LIGHT_BROKEN)
 			icon_state = "[base_state]-broken"
 			on = 0
+	varadero_finish_initialize() // SS220 EDIT - preserve source lighting sprites.
 	return
 
 // update the icon_state and luminosity of the light depending on its state

@@ -3,6 +3,14 @@
 		.=1
 	else
 		return 0
+	// SS220 EDIT - START: preserve explicit limits on imported source accessories.
+	if(!isnull(A.worn_accessory_limit))
+		var/count = 0
+		for(var/obj/item/clothing/accessory/attached as anything in accessories)
+			if(attached.slot == A.slot)
+				count++
+		return count < A.worn_accessory_limit
+	// SS220 EDIT - END
 	if(LAZYLEN(accessories) && restricted_accessory_slots && (A.slot in restricted_accessory_slots))
 		for(var/obj/item/clothing/accessory/AC in accessories)
 			if (AC.slot == A.slot)

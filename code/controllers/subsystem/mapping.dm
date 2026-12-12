@@ -70,7 +70,7 @@ SUBSYSTEM_DEF(mapping)
 	repopulate_sorted_areas()
 
 	if(configs[GROUND_MAP])
-		send2chat(new /datum/tgs_message_content("<@&[CONFIG_GET(string/new_round_alert_role_id)]> Round restarted! Map is [configs[GROUND_MAP].map_name]"), CONFIG_GET(string/new_round_alert_channel))
+		send2chat(new /datum/tgs_message_content("<@&[CONFIG_GET(string/new_round_alert_role_id)]> Round restarted! Map is [configs[GROUND_MAP].player_map_name()]"), CONFIG_GET(string/new_round_alert_channel))
 	else
 		send2chat(new /datum/tgs_message_content("<@&[CONFIG_GET(string/new_round_alert_role_id)]> Round started!"), CONFIG_GET(string/new_round_alert_channel))
 

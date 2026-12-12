@@ -8,6 +8,11 @@
 @use '~tgui/styles/base.scss';
 @use '~tgui/styles/colors.scss';
 
+// Original LACN channel color; shared by the dark and light chat themes.
+.lacnradio {
+  color: #3eb489;
+}
+
 $text-color: #abc6ec !default;
 $color-bg-section: base.$color-bg-section !default;
 

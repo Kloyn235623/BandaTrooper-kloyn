@@ -56,6 +56,7 @@ em {font-style: normal; font-weight: bold;}
 .freelancerradio {color: #929292;} // SS220 ADD: gray Rust Rat radio channel
 .hdcradio {color: #FEE6C2;}
 .pmcradio {color: #A13852;}
+.lacnradio {color: #3EB489;} /* SS220 EDIT - original LACN radio color */
 
 .clfradio {color: #6f679c}
 

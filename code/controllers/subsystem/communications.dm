@@ -136,6 +136,7 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 #define PVST_FREQ 1473
 #define CBRN_FREQ 1474
 #define FORECON_FREQ 1475
+#define LACN_FREQ 1477 // SS220 EDIT: LACN survivor radio
 
 //Ship department channels
 #define SENTRY_FREQ 1480
@@ -168,6 +169,7 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 #define MAX_FREE_FREQ 1599 // -------------------------------------------------
 
 GLOBAL_LIST_INIT(radiochannels, list(
+	SQUAD_LACN = LACN_FREQ, // SS220 EDIT: LACN radio channel
 	RADIO_CHANNEL_LASALLE_BIONATIONAL = LB_FREQ, // SS220 EDIT: Fire Colony survivor radio
 	RADIO_CHANNEL_YAUTJA = YAUT_FREQ,
 	RADIO_CHANNEL_VAI = VAI_FREQ,
@@ -310,6 +312,7 @@ SUBSYSTEM_DEF(radio)
 	var/list/tcomm_machines_almayer = list()
 
 	var/static/list/freq_to_span = list(
+		"[LACN_FREQ]" = "lacnradio", // SS220 EDIT: LACN radio color
 		"[COMM_FREQ]" = "comradio",
 		"[AI_FREQ]" = "airadio",
 		"[SEC_FREQ]" = "secradio",

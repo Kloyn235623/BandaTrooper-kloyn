@@ -37,6 +37,12 @@
 			if(D.ready)
 				to_chat(user, SPAN_WARNING("It won't fit, put the paddles back into \the [D] first!"))
 				return
+		// SS220 EDIT - reset keys retain their original source defibrillator core.
+		if(istype(G, /obj/item/device/defibrillator/varadero_core))
+			var/obj/item/device/defibrillator/varadero_core/key = G
+			if(key.ready)
+				to_chat(user, SPAN_WARNING("Retract the reset key before charging it."))
+				return
 		if(istype(G, /obj/item/tool/portadialysis))
 			var/obj/item/tool/portadialysis/P = G
 			if(P.attached)
@@ -79,6 +85,8 @@
 		update_icon()
 	//This is an awful check. Holy cow.
 	else
+		if(varadero_charge_reset_key()) // SS220 EDIT - original reset-key cell charging.
+			return
 		if(istype(charging, /obj/item/weapon/gun/energy))
 			var/obj/item/weapon/gun/energy/E = charging
 			if(!E.works_in_recharger)

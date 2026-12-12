@@ -88,4 +88,6 @@
 
 /obj/structure/machinery/floodlight/landing/floor/update_icon()
 	. = ..()
+	if(varadero_update_floor_light()) // SS220 EDIT - source floor-light state naming.
+		return .
 	icon_state = "floor_flood0[light_on]"

@@ -22,7 +22,7 @@
 
 /datum/tgs_chat_command/tgscheck/Run(datum/tgs_chat_user/sender, params)
 	var/server = CONFIG_GET(string/server)
-	return new /datum/tgs_message_content("[GLOB.round_id ? "Round #[GLOB.round_id]: " : ""][GLOB.clients.len] players. \nGamemode: [GLOB.master_mode]. \nShip map: [SSmapping.configs[SHIP_MAP].map_name]. \nGround map: [SSmapping.configs[GROUND_MAP].map_name]. \ Round [SSticker.HasRoundStarted() ? (SSticker.IsRoundInProgress() ? "Active" : "Finishing") : "Starting"] -- [server ? server : "[world.internet_address]:[world.port]"]")
+	return new /datum/tgs_message_content("[GLOB.round_id ? "Round #[GLOB.round_id]: " : ""][GLOB.clients.len] players. \nGamemode: [GLOB.master_mode]. \nShip map: [SSmapping.configs[SHIP_MAP].map_name]. \nGround map: [SSmapping.configs[GROUND_MAP].player_map_name()]. \ Round [SSticker.HasRoundStarted() ? (SSticker.IsRoundInProgress() ? "Active" : "Finishing") : "Starting"] -- [server ? server : "[world.internet_address]:[world.port]"]") // SS220 EDIT - player-facing map name
 
 /datum/tgs_chat_command/tgsadminwho
 	name = "adminwho"
@@ -62,7 +62,7 @@
 	status += "• Skipped: [english_list(adm["noflags"])]\n\n"
 	status += "**Gamemode:** [GLOB.master_mode]\n"
 	status += "**Ship map:** [SSmapping.configs[SHIP_MAP].map_name]\n"
-	status += "**Ground map:** [SSmapping.configs[GROUND_MAP].map_name]\n\n"
+	status += "**Ground map:** [SSmapping.configs[GROUND_MAP].player_map_name()]\n\n" // SS220 EDIT - player-facing map name
 	status += "**Status:** [SSticker.HasRoundStarted() ? (SSticker.IsRoundInProgress() ? "Active" : "Finishing") : "Starting"]\n"
 	status += "**Address:** [server ? server : "[world.internet_address]:[world.port]"]"
 	return new /datum/tgs_message_content(status)

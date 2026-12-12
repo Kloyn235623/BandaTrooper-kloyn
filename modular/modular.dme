@@ -51,3 +51,5 @@
 
 #include "sorokyne_assets/_sorokyne_assets.dme"
 #include "eyelids/_eyelids.dme"
+
+#include "new_varadero/_new_varadero.dme"
