@@ -210,6 +210,8 @@ GLOBAL_VAR_INIT(radio_communication_clarity, 100)
 /datum/game_master/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
 	// SS220 EDIT - START: modular player-commanded bots.
+	if(laptop_ui_action(action, params, ui.user)) // SS220 EDIT: mission laptop placement
+		return TRUE
 	if(dima_bot_ui_action(action, params, ui.user))
 		return TRUE
 	// SS220 EDIT - END
@@ -407,6 +409,8 @@ GLOBAL_VAR_INIT(radio_communication_clarity, 100)
 
 /datum/game_master/proc/InterceptClickOn(mob/user, params, atom/object)
 	// SS220 EDIT - START: modular player-commanded bots.
+	if(laptop_click(user, params, object)) // SS220 EDIT: mission laptop placement
+		return TRUE
 	if(dima_bot_click(user, params, object))
 		return TRUE
 	// SS220 EDIT - END

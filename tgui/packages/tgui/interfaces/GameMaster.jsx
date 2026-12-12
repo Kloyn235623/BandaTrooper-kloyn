@@ -31,6 +31,11 @@ export const GameMaster = (props, context) => {
           <DimaBotPanel />
         ) : (
           <Stack direction="column" grow>
+            <Section title="Ноутбуки задания">
+              <Button icon="database" onClick={() => act('place_gm_laptop', { kind: 'data' })}>С данными</Button>
+              <Button icon="laptop" onClick={() => act('place_gm_laptop', { kind: 'info' })}>Информационный</Button>
+              <Box color="label">Выберите вид и нажмите на тайл. ПКМ — отмена.</Box>
+            </Section>
             <GameMasterSpawningPanel />
 
             <GameMasterBehaviorPanel />
