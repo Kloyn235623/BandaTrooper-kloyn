@@ -11,19 +11,26 @@
 	human.stop_eyelid_timers()
 	human.apply_eyelid_state(EYELID_OPEN)
 	EYELID_ASSERT(human.overlays_standing[EYES_LAYER], "Human eyes missing from separate overlay")
-	fcopy(getFlatIcon(human, no_anim = TRUE), "output/upstream-ports/human-eyes-open.png")
+	var/icon/human_open = getFlatIcon(human, no_anim = TRUE)
+	fcopy(human_open, "output/upstream-ports/human-eyes-open.png")
 	human.emote("closeeyes")
 	EYELID_ASSERT(human.eyelids_status == EYELID_CLOSED_VOLUNTARILY && !human.overlays_standing[EYES_LAYER], "Closing eyes did not hide eyes")
 	human.handle_eyelid_blinking()
 	EYELID_ASSERT(human.eyelids_status == EYELID_CLOSED_VOLUNTARILY, "Life blink reopened voluntarily closed eyes")
-	fcopy(getFlatIcon(human, no_anim = TRUE), "output/upstream-ports/human-eyes-closed.png")
+	var/icon/human_closed = getFlatIcon(human, no_anim = TRUE)
+	fcopy(human_closed, "output/upstream-ports/human-eyes-closed.png")
+	EYELID_ASSERT(rendered_pixels_differ(human_open, human_closed), "Closed human eyelids did not change visible character pixels")
 	human.emote("openeyes")
 	EYELID_ASSERT(human.eyelids_status == EYELID_OPEN && !human.eyelid_timer, "Open-eyes emote left stale reminder")
 	human.next_blink_at = world.time
-	human.handle_eyelid_blinking()
-	EYELID_ASSERT(human.eyelids_status == EYELID_CLOSED && human.eyelid_timer, "Life did not start native blink")
+	human.Life(1)
+	EYELID_ASSERT(human.eyelids_status == EYELID_CLOSED && human.eyelid_timer, "Real human Life did not start native blink")
+	var/icon/life_closed = getFlatIcon(human, no_anim = TRUE)
+	fcopy(life_closed, "output/upstream-ports/human-life-blink-closed.png")
+	EYELID_ASSERT(rendered_pixels_differ(human_open, life_closed), "Natural Life blink did not visibly close the character eyes")
 	sleep(1 SECONDS)
 	EYELID_ASSERT(human.eyelids_status == EYELID_OPEN && !human.eyelid_timer, "Native blink did not finish")
+	fcopy(getFlatIcon(human, no_anim = TRUE), "output/upstream-ports/human-life-blink-open.png")
 	human.set_stat(UNCONSCIOUS)
 	EYELID_ASSERT(human.eyelids_status == EYELID_CLOSED, "Unconscious human retained open eyes")
 	human.set_stat(CONSCIOUS)
@@ -56,6 +63,14 @@
 	synthetic.next_blink_at = world.time
 	synthetic.handle_eyelid_blinking()
 	EYELID_ASSERT(synthetic.eyelids_status == EYELID_OPEN && !synthetic.eyelid_timer, "Synthetic acquired organic blinking")
-	log_test("Human and Yautja eye rendering, timed blinking, emotes, nap, unconsciousness, death/revival and synthetic exclusion PASS")
+	log_test("Actual human rendered pixels and Life-driven blink, Yautja eye rendering, emotes, nap, unconsciousness, death/revival and synthetic exclusion PASS")
+
+/datum/unit_test/moving_eyelids/proc/rendered_pixels_differ(icon/first_frame, icon/second_frame)
+	for(var/x in 1 to first_frame.Width())
+		for(var/y in 1 to first_frame.Height())
+			if(first_frame.GetPixel(x, y) != second_frame.GetPixel(x, y))
+				return TRUE
+	return FALSE
+
 #undef EYELID_ASSERT
 #endif
