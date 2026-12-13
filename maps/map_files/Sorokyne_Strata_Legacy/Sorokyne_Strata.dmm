@@ -11618,7 +11618,7 @@
 "cVt" = (
 /obj/structure/surface/rack,
 /obj/item/book/manual/barman_recipes,
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /turf/open/floor/strata/orange_cover,
 /area/strata_legacy/ag/interior/outpost/maint/canteen_e_1)
 "cVW" = (

@@ -27266,7 +27266,7 @@
 	pixel_x = 3;
 	pixel_y = -2
 	},
-/obj/item/book/manual/chef_recipes{
+/obj/item/chef_recipes{
 	pixel_x = -5;
 	pixel_y = 4
 	},

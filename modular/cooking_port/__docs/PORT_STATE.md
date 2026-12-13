@@ -1,0 +1,6 @@
+# Cooking port
+Source: cmss13-devs/cmss13 PR12449 at bff3453cd6ab51e1c77330949f864d8d242d31d7.
+Original multi-step engine, containers, recipes, surfaces, five appliance types and TGUI cookbook. Native recipe/microwave engine removed; broken microwave scenery remains as upstream intended. Additional native foods migrate to new recipes, preserving all 129 former food outcomes (134 available outcomes total).
+Native API adaptations: self-use entrypoints, native nettle/heavy-shell names, holder-to-holder reagent transfers, bounded optional steps, singleton ownership and independent surface timers. New cookware has no source hand frames: held views scale the same original item art instead of using a substitute object or a missing default frame.
+Original five source atlases kept byte-for-byte, module-local. Kitchen object changes preserve native map terrain and coordinate grids. Older native maps without corresponding source additions are not overwritten. Original mess tent template imported with native same-item path aliases and portable machinery support.
+Verification: official DM+TGUI builds and focused static recipe/map/resource checks. Gameplay runs omitted at the user's request; compile is not runtime verification.

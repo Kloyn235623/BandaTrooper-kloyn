@@ -54983,7 +54983,7 @@
 /obj/structure/surface/table/reinforced/almayer_B,
 /obj/item/ammo_box/magazine/misc/mre,
 /obj/item/ammo_box/magazine/misc/mre,
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /obj/structure/sign/safety/coffee{
 	pixel_x = 15;
 	pixel_y = -32
@@ -58707,7 +58707,7 @@
 	dir = 4
 	},
 /obj/structure/surface/table/almayer,
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /obj/item/reagent_container/food/condiment/sugar{
 	pixel_x = 10
 	},

@@ -261,7 +261,7 @@
 	pixel_x = 9
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/item/book/manual/chef_recipes{
+/obj/item/chef_recipes{
 	pixel_x = -4;
 	pixel_y = 4
 	},

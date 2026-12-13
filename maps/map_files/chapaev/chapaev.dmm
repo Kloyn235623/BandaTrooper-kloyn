@@ -3518,7 +3518,7 @@
 	pixel_y = 18;
 	can_block_movement = 0
 	},
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /obj/item/book/manual/barman_recipes,
 /obj/item/book/manual/engineering_hacking,
 /obj/item/prop/magazine/book/littleredbook,

@@ -794,7 +794,7 @@
 /area/fiorina/station/telecomm/lz1_cargo)
 "aBJ" = (
 /obj/structure/surface/table/reinforced/prison,
-/obj/item/book/manual/chef_recipes{
+/obj/item/chef_recipes{
 	pixel_y = 6
 	},
 /turf/open/floor/wood,

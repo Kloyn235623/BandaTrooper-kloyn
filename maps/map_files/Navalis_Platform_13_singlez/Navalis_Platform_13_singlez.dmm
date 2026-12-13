@@ -9880,7 +9880,7 @@
 /obj/structure/surface/table/reinforced/prison{
 	color = "#b7b8b2"
 	},
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /turf/open/floor/hybrisa/tile/tilewhitecheckered/blue,
 /area/navalis/indoors/residential/kitchen)
 "aDI" = (

@@ -1408,8 +1408,11 @@
 		// SS220 EDIT - START: M2006 uses a lineart alias for its holster and gun-belt underlay.
 		var/underlay_icon_state = istype(current_gun, /obj/item/weapon/gun/revolver/mateba/pvp_m2006) ? current_gun.lineart_gun_icon : (istype(current_gun, /obj/item/weapon/gun/pistol/pvp_l54_gold) ? "l54" : current_gun.base_gun_icon)
 		// SS220 EDIT - END
-		var/image/gun_underlay = image(icon, underlay_icon_state)
-		if(gun_has_gamemode_skin)
+		// SS220 EDIT - START: source-specific holstered art, preserving native guns.
+		var/gun_underlay_icon = current_gun.storage_underlay_icon(icon)
+		var/image/gun_underlay = image(gun_underlay_icon, underlay_icon_state)
+		// SS220 EDIT - END
+		if(gun_has_gamemode_skin && gun_underlay_icon == icon) // SS220 EDIT: source M1911C has no camouflage variants.
 			switch(SSmapping.configs[GROUND_MAP].camouflage_type)
 				if("snow")
 					gun_underlay = image(icon, "s_" + underlay_icon_state)

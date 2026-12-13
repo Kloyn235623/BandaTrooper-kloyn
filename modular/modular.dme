@@ -53,3 +53,7 @@
 #include "eyelids/_eyelids.dme"
 
 #include "new_varadero/_new_varadero.dme"
+
+#include "cooking_port/_cooking_port.dme"
+
+#include "smoking_port/_smoking_port.dme"

@@ -7191,7 +7191,7 @@
 	can_block_movement = 0
 	},
 /obj/item/prop/magazine/book/littleredbook,
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /obj/item/prop/magazine/book/inframaterialism,
 /obj/item/prop/magazine/book/theartofwar,
 /turf/open/floor/strata/floor3,
