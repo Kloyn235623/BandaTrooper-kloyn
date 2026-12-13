@@ -62,3 +62,6 @@
 /obj/item/clothing/mask/cigarette/fluff/ghostdex
 	icon = 'modular/smoking_port/icons/obj/items/smoking/cigars.dmi'
 	icon_off = "cigar2_off"
+
+/obj/structure/machinery/vending/snack/alt
+	icon = 'modular/new_varadero/icons/obj/structures/machinery/vending.dmi'
