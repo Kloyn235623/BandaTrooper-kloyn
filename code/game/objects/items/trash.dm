@@ -166,12 +166,16 @@
 	icon_state = "cigbutt"
 	w_class = SIZE_TINY
 	throwforce = 1
+	var/should_rotate = TRUE // SS220 EDIT: preserve upright source cigar butts.
 
 /obj/item/trash/cigbutt/Initialize()
 	. = ..()
-	pixel_x = rand(-10,10)
-	pixel_y = rand(-10,10)
-	apply_transform(turn(transform,rand(0,360)))
+	// SS220 EDIT - START
+	if(should_rotate)
+		pixel_x = rand(-10,10)
+		pixel_y = rand(-10,10)
+		apply_transform(turn(transform,rand(0,360)))
+	// SS220 EDIT - END
 
 /obj/item/trash/cigbutt/ucigbutt
 	desc = "A manky old unfiltered cigarette butt."

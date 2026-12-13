@@ -38627,7 +38627,7 @@
 "huj" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/surface/table/almayer,
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /turf/open/floor/prison/kitchen,
 /area/new_irvine/sewers/lab)
 "hul" = (

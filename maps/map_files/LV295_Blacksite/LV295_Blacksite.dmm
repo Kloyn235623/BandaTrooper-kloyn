@@ -16016,7 +16016,7 @@
 "Xs" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/surface/table/almayer,
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /turf/open/floor/prison/kitchen,
 /area/lv295/indoors/sublevel_1)
 "Xt" = (

@@ -5733,7 +5733,7 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv522/indoors/a_block/medical)
 "ans" = (
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /obj/structure/surface/table/almayer,
 /turf/open/floor/white,
 /area/lv522/indoors/a_block/kitchen)
@@ -29618,7 +29618,7 @@
 	pixel_x = 9
 	},
 /obj/effect/decal/cleanable/dirt,
-/obj/item/book/manual/chef_recipes{
+/obj/item/chef_recipes{
 	pixel_x = -4;
 	pixel_y = 4
 	},

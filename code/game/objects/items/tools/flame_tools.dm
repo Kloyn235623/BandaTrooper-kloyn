@@ -308,7 +308,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 			return
 		flags_atom &= ~NOREACT // allowing reagents to react after being lit
 		reagents.handle_reactions()
-		icon_state = icon_on
+		smoking_port_light() // SS220 EDIT: PR12387 staged smoking art and sound.
 		item_state = icon_on
 		set_light_range(1)
 		set_light_power(0.5)
@@ -332,10 +332,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	var/mob/living/M = loc
 	if(isliving(loc))
 		M.IgniteMob()
-	smoketime -= delta_time SECONDS
-	if(smoketime < 1)
-		smoketime = 0
-		go_out()
+	if(smoking_port_tick(delta_time)) // SS220 EDIT: PR12387 burn stages and expiration.
 		return
 
 	if(reagents && reagents.total_volume) // check if it has any reagents at all
@@ -360,6 +357,7 @@ CIGARETTE PACKETS ARE IN FANCY.DM
 	return ..()
 
 /obj/item/clothing/mask/cigarette/proc/go_out(mob/user, silent = FALSE)
+	smoking_port_snuff() // SS220 EDIT: PR12387 extinguish sound and worn-state reset.
 	var/mob/living/M
 	if(ismob(loc))
 		M = loc

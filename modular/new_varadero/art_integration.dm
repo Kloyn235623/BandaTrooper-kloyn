@@ -19,3 +19,9 @@
 
 /obj/item/ammo_magazine
 	var/bonus_overlay_icon
+
+/obj/item/weapon/gun/proc/storage_underlay_icon(default_icon)
+	return default_icon
+
+/obj/item/weapon/gun/pistol/m1911/custom/storage_underlay_icon(default_icon)
+	return 'modular/new_varadero/icons/obj/items/clothing/belts/holstered_guns.dmi'

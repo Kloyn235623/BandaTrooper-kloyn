@@ -16284,7 +16284,7 @@
 	id = "store_theft_kit";
 	name = "Kitchen shutters"
 	},
-/obj/item/book/manual/chef_recipes{
+/obj/item/chef_recipes{
 	pixel_x = -3;
 	pixel_y = 0
 	},
