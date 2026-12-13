@@ -31,7 +31,10 @@
 	desc = "An old sweet water vending machine, how did this end up here?"
 	icon_state = "colavend"
 	product_ads = "For Tsar and Country.;Have you fulfilled your nutrition quota today?;Very nice!;We are simple people, for this is all we eat.;If there is a person, there is a problem. If there is no person, then there is no problem."
-	products = list(/obj/item/reagent_container/food/drinks/cans/boda = 30)
+	products = list(
+		/obj/item/reagent_container/food/drinks/cans/boda = 30,
+		/obj/item/reagent_container/food/drinks/cans/pepsi = 20,
+	)
 	contraband = list(/obj/item/reagent_container/food/drinks/cans/bodaplus = 20)
 	idle_power_usage = 211 //refrigerator - believe it or not, this is actually the average power consumption of a refrigerated vending machine according to NRCan.
 
@@ -48,11 +51,21 @@
 
 /obj/structure/machinery/vending/uppsnack
 	name = "\improper RedPrice brand snack vendor"
-	desc = "An old sweet water vending machine, how did this end up here?"
+	desc = "A Union snack machine stocked with crackers, dried fruit and preserved meat."
 	icon_state = "upp_snackvend"
 	product_ads = "For Tsar and Country.;Have you fulfilled your nutrition quota today?;Very nice!;We are simple people, for this is all we eat.;If there is a person, there is a problem. If there is no person, then there is no problem."
-	products = list(/obj/item/reagent_container/food/drinks/cans/boda = 30)
-	contraband = list(/obj/item/reagent_container/food/drinks/cans/bodaplus = 20)
+	products = list(
+		/obj/item/reagent_container/food/snacks/cracker = 10,
+		/obj/item/reagent_container/food/snacks/no_raisin = 10,
+		/obj/item/reagent_container/food/snacks/sosjerky = 10,
+	)
+	contraband = list()
+	prices = list(
+		/obj/item/reagent_container/food/snacks/cracker = 2,
+		/obj/item/reagent_container/food/snacks/no_raisin = 3,
+		/obj/item/reagent_container/food/snacks/sosjerky = 4,
+	)
+	product_type = VENDOR_PRODUCT_TYPE_FOOD
 	idle_power_usage = 211 //refrigerator - believe it or not, this is actually the average power consumption of a refrigerated vending machine according to NRCan.
 
 
@@ -64,3 +77,30 @@
 	products = list(/obj/item/reagent_container/food/drinks/cans/boda = 30)
 	contraband = list(/obj/item/reagent_container/food/drinks/cans/bodaplus = 20)
 	idle_power_usage = 211 //refrigerator - believe it or not, this is actually the average power consumption of a refrigerated vending machine according to NRCan.
+
+/obj/item/reagent_container/food/drinks/cans/pepsi
+	name = "Pepsi"
+	desc = "A chilled can of sweet carbonated cola."
+	icon = 'modular/smoking_port/icons/obj/items/food/drinkcans.dmi'
+	icon_state = "upp_cola"
+	item_state = "cola"
+	crushed_icon = "upp_cola_crushed"
+	item_icons = list(
+		WEAR_L_HAND = 'modular/smoking_port/icons/mob/humans/onmob/inhands/items/food_lefthand.dmi',
+		WEAR_R_HAND = 'modular/smoking_port/icons/mob/humans/onmob/inhands/items/food_righthand.dmi',
+	)
+
+/obj/item/reagent_container/food/drinks/cans/pepsi/Initialize()
+	. = ..()
+	reagents.add_reagent("cola", 30)
+
+/obj/structure/machinery/vending/cigarette/Initialize(mapload, ...)
+	if(type == /obj/structure/machinery/vending/cigarette || type == /obj/structure/machinery/vending/cigarette/free || istype(src, /obj/structure/machinery/vending/cigarette/wy))
+		products = products.Copy()
+		prices = prices.Copy()
+		products[/obj/item/storage/fancy/cigarettes/camel] = 20
+		products[/obj/item/storage/fancy/cigarettes/air_force_one] = 20
+		var/free_vendor = type == /obj/structure/machinery/vending/cigarette/free || istype(src, /obj/structure/machinery/vending/cigarette/wy/free)
+		prices[/obj/item/storage/fancy/cigarettes/camel] = free_vendor ? 0 : 30
+		prices[/obj/item/storage/fancy/cigarettes/air_force_one] = free_vendor ? 0 : 40
+	return ..()
