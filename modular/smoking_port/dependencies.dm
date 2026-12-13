@@ -36,3 +36,32 @@
 		</html>
 
 		"}
+
+/obj/item/ammo_box/magazine/shotgun/upp
+	text_markings_icon = 'modular/smoking_port/icons/obj/items/weapons/guns/ammo_boxes/text.dmi'
+	deployed_object = /obj/structure/magazine_box/smoking_port_upp_shells
+
+/obj/structure/magazine_box/smoking_port_upp_shells
+	icon = 'modular/smoking_port/icons/obj/items/weapons/guns/ammo_boxes/boxes_and_lids.dmi'
+	text_markings_icon = 'modular/smoking_port/icons/obj/items/weapons/guns/ammo_boxes/text.dmi'
+	handfuls_icon = 'modular/smoking_port/icons/obj/items/weapons/guns/ammo_boxes/handfuls.dmi'
+
+/obj/item/ammo_box/proc/smoking_port_carried_box(slot)
+	var/image/carried = image(icon, icon_state = icon_state)
+	carried.overlays += overlays
+	carried.color = color
+	carried.transform = matrix().Scale(slot == WEAR_BACK ? 0.7 : 0.4)
+	if(slot != WEAR_BACK)
+		carried.pixel_x = slot == WEAR_L_HAND ? 6 : -6
+		carried.pixel_y = -5
+	return carried
+
+/obj/item/ammo_box/magazine/shotgun/upp/get_mob_overlay(mob/user_mob, slot)
+	if(slot == WEAR_L_HAND || slot == WEAR_R_HAND || slot == WEAR_BACK)
+		return smoking_port_carried_box(slot)
+	return ..()
+
+/obj/item/ammo_box/magazine/misc/cigarettes/get_mob_overlay(mob/user_mob, slot)
+	if(slot == WEAR_L_HAND || slot == WEAR_R_HAND)
+		return smoking_port_carried_box(slot)
+	return ..()
