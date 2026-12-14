@@ -3,7 +3,7 @@
 	desc = "A civilian grade, face-covering mask that can be connected to an air supply. Filters harmful gases from the air."
 	icon_state = "gas_alt"
 	flags_inventory = COVERMOUTH | COVEREYES | ALLOWINTERNALS | BLOCKGASEFFECT | ALLOWREBREATH | ALLOWCPR
-	flags_inv_hide = HIDEEARS|HIDEFACE|HIDELOWHAIR
+	flags_inv_hide = HIDEEARS|HIDEFACE|HIDELOWHAIR|HIDEMOUTH // SS220 EDIT: PR13148 mouth visibility.
 	flags_cold_protection = BODY_FLAG_HEAD
 	flags_equip_slot = SLOT_FACE|SLOT_WAIST
 	min_cold_protection_temperature = ICE_PLANET_MIN_COLD_PROT
@@ -161,7 +161,7 @@
 	armor_rad = CLOTHING_ARMOR_NONE
 	armor_internaldamage = CLOTHING_ARMOR_NONE
 	flags_inventory = COVERMOUTH|ALLOWINTERNALS|BLOCKGASEFFECT|ALLOWREBREATH|ALLOWCPR
-	flags_inv_hide = HIDEFACE
+	flags_inv_hide = HIDEFACE|HIDEMOUTH // SS220 EDIT: PR13148 mouth visibility.
 	flags_equip_slot = SLOT_FACE
 
 /obj/item/clothing/mask/gas/pmc/attack_self(mob/user)
@@ -314,7 +314,7 @@
 	desc = "The standard issue gasmask utilized by the UPP Armed Collective and many UPP civilian organizations."
 	icon_state = "pfb"
 	item_state = "pfb"
-	flags_inv_hide = HIDEEARS|HIDEFACE|HIDEALLHAIR
+	flags_inv_hide = HIDEEARS|HIDEFACE|HIDEALLHAIR|HIDEMOUTH // SS220 EDIT: PR13148 mouth visibility.
 //= CLF =\\
 /obj/item/clothing/mask/gas/riot
 	name = "riot mask"
@@ -323,7 +323,7 @@
 	item_state = "balaclava"
 	vision_impair = VISION_IMPAIR_NONE
 	eye_protection = EYE_PROTECTION_FLAVOR
-	flags_inv_hide = HIDEEARS|HIDEFACE
+	flags_inv_hide = HIDEEARS|HIDEFACE|HIDEMOUTH // SS220 EDIT: PR13148 mouth visibility.
 //= Security =\\
 /obj/item/clothing/mask/gas/sec_mask
 	name = "\improper Sec Mask"

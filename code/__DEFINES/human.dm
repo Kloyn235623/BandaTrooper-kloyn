@@ -249,3 +249,9 @@
 #define EYELID_BLINK_CLOSED_TIME (0.15 SECONDS)
 #define EYELID_BLINK_OPEN_BASE 3
 // SS220 EDIT - END
+
+// SS220 EDIT: moving-mouth mandible selection from PR13148.
+#define MANDIBLE_UPPER_RIGHT "ur"
+#define MANDIBLE_UPPER_LEFT "ul"
+#define MANDIBLE_LOWER_RIGHT "lr"
+#define MANDIBLE_LOWER_LEFT "ll"

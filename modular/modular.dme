@@ -64,3 +64,5 @@
 #include "combat_belts/_combat_belts.dme"
 
 #include "gum/_gum.dme"
+
+#include "moving_mouths/_moving_mouths.dme"
