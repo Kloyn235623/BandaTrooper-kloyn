@@ -4,7 +4,6 @@ GLOBAL_LIST_INIT(varadero_map_original_art, list(
 	/turf/closed/wall/strata_ice/jungle = list("blank" = 'modular/new_varadero/icons/turf/walls/jungle_veg.dmi'),
 	/turf/closed/wall/kutjevo/colony/reinforced/hull = list("blank" = 'modular/new_varadero/icons/turf/walls/kutjevo/kutjevo.dmi'),
 	/turf/closed/wall/mineral/bone_resin = list("blank" = 'modular/new_varadero/icons/turf/walls/prison/bone_resin.dmi'),
-	/turf/closed/wall/huntership/destructible = list("blank" = 'modular/new_varadero/icons/turf/walls/hunter.dmi'),
 	/obj/structure/prop/hybrisa/fakeplatforms/platform4/deco = list("strata_rock_platform_deco" = 'modular/new_varadero/icons/obj/structures/props/platforms.dmi'),
 	/turf/closed/wall/r_wall = list("blank" = 'modular/new_varadero/icons/turf/walls/walls.dmi'),
 	/turf/closed/wall/shiva/prefabricated/reinforced/hull = list("blank" = 'modular/new_varadero/icons/turf/walls/ice_colony/shiva_turfs.dmi'),

@@ -5,6 +5,12 @@
 /atom/proc/varadero_finish_initialize()
 	if(!is_varadero_remap())
 		return
+	if(type == /turf/closed/wall/huntership/destructible)
+		var/turf/closed/wall/wall = src
+		wall.icon = 'modular/new_varadero/icons/turf/walls/hunter.dmi'
+		wall.walltype = "hunter" // PR #12503 uses hunter0..hunter7 for smoothed edges.
+		wall.update_icon()
+		return
 	var/list/states = GLOB.varadero_map_original_art[type]
 	var/source_icon = states?[icon_state]
 	if(source_icon && icon != source_icon)
