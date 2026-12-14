@@ -42,7 +42,7 @@
 	item_state = "keffiyeh"
 	original_state = "keffiyeh"
 	item_icons = list(WEAR_FACE = 'modular/cm_pve/icons/loadout/mask_onmob.dmi')
-	flags_inv_hide = HIDEFACE|HIDEALLHAIR|HIDEEARS
+	flags_inv_hide = HIDEFACE|HIDEALLHAIR|HIDEEARS|HIDEMOUTH // SS220 EDIT: PR13148 mouth visibility.
 
 /obj/item/clothing/mask/rebreather/scarf/keffiyeh/ui_action_click()
 	pull_keffiyeh_down()
