@@ -1409,17 +1409,18 @@
 		var/underlay_icon_state = istype(current_gun, /obj/item/weapon/gun/revolver/mateba/pvp_m2006) ? current_gun.lineart_gun_icon : (istype(current_gun, /obj/item/weapon/gun/pistol/pvp_l54_gold) ? "l54" : current_gun.base_gun_icon)
 		// SS220 EDIT - END
 		// SS220 EDIT - START: source-specific holstered art, preserving native guns.
-		var/gun_underlay_icon = current_gun.storage_underlay_icon(icon)
+		var/default_underlay_icon = holster_underlay_icon ? holster_underlay_icon : icon // SS220 EDIT
+		var/gun_underlay_icon = current_gun.storage_underlay_icon(default_underlay_icon)
 		var/image/gun_underlay = image(gun_underlay_icon, underlay_icon_state)
 		// SS220 EDIT - END
-		if(gun_has_gamemode_skin && gun_underlay_icon == icon) // SS220 EDIT: source M1911C has no camouflage variants.
+		if(gun_has_gamemode_skin && gun_underlay_icon == default_underlay_icon) // SS220 EDIT: source M1911C has no camouflage variants.
 			switch(SSmapping.configs[GROUND_MAP].camouflage_type)
 				if("snow")
-					gun_underlay = image(icon, "s_" + underlay_icon_state)
+					gun_underlay = image(gun_underlay_icon, "s_" + underlay_icon_state)
 				if("desert")
-					gun_underlay = image(icon, "d_" + underlay_icon_state)
+					gun_underlay = image(gun_underlay_icon, "d_" + underlay_icon_state)
 				if("classic")
-					gun_underlay = image(icon, "c_" + underlay_icon_state)
+					gun_underlay = image(gun_underlay_icon, "c_" + underlay_icon_state)
 		gun_underlay.pixel_x = holster_slots[slot]["icon_x"]
 		gun_underlay.pixel_y = holster_slots[slot]["icon_y"]
 		gun_underlay.color = current_gun.color

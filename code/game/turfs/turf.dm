@@ -123,7 +123,7 @@
 	changing_turf = FALSE
 	for(var/cleanable_type in cleanables)
 		var/obj/effect/decal/cleanable/C = cleanables[cleanable_type]
-		C.cleanup_cleanable()
+		C.cleanup_cleanable(override = TRUE) // SS220 EDIT
 	if(force)
 		..()
 		//this will completely wipe turf state

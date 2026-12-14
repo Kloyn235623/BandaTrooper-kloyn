@@ -262,7 +262,7 @@
 	if(!W) return
 
 	if (W.has_special_table_placement)
-		W.set_to_table(src)
+		W.set_to_table(src, user) // SS220 EDIT: explicit placement actor
 		return
 
 	if(istype(W, /obj/item/grab) && get_dist(src, user) <= 1)
@@ -462,6 +462,7 @@
 			// Can skip straight check because we already iterated through all the tables that are connected to this table
 			adjacent_table.flip(direction, TRUE)
 
+	gum_flip(direction) // SS220 EDIT
 	update_icon()
 	update_adjacent()
 
@@ -485,6 +486,7 @@
 		var/obj/structure/surface/table/T = locate() in get_step(src.loc,D)
 		if(T && T.flipped && T.dir == src.dir)
 			T.unflip()
+	gum_unflip() // SS220 EDIT
 	update_icon()
 	update_adjacent()
 

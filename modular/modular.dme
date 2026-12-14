@@ -1,3 +1,5 @@
+#include "gum/defines.dm"
+#include "tether_storage/defines.dm"
 #include "_modpack.dm"
 #include "_modpacks.dm"
 
@@ -56,3 +58,9 @@
 #include "cooking_port/_cooking_port.dme"
 
 #include "smoking_port/_smoking_port.dme"
+
+#include "tether_storage/_tether_storage.dme"
+
+#include "combat_belts/_combat_belts.dme"
+
+#include "gum/_gum.dme"

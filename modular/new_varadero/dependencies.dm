@@ -2863,7 +2863,7 @@
 
 	var/phone_type = /obj/item/phone/varadero
 
-	var/range = 7
+	var/range = PHONE_RANGE_SHORT
 
 	var/enabled = TRUE
 	/// Whether or not the phone is receiving calls or not. Varies between on/off or forcibly on/off.

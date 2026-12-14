@@ -14,9 +14,6 @@
 	var/datum/effects/tethering/tether_effect
 
 	var/raised = FALSE
-	var/zlevel_transfer = FALSE
-	var/zlevel_transfer_timer = TIMER_ID_NULL
-	var/zlevel_transfer_timeout = 5 SECONDS
 	var/can_be_raised = TRUE
 
 
@@ -91,8 +88,7 @@
 		if(!QDESTROYING(tether_effect))
 			qdel(tether_effect)
 		tether_effect = null
-	if(!do_zlevel_check())
-		on_beam_removed()
+	on_beam_removed()
 
 
 /obj/item/phone/varadero/attack_hand(mob/user)
@@ -109,8 +105,9 @@
 	if(loc == attached_to)
 		return
 
-	if(get_dist(attached_to, src) > attached_to.range)
+	if(get_dist(attached_to, src) > attached_to.range || !tether_phone_same_level(attached_to, src))
 		attached_to.recall_phone()
+		return
 
 	var/atom/tether_to = src
 
@@ -199,40 +196,3 @@
 	. = ..()
 	if(.)
 		reset_tether()
-
-
-/obj/item/phone/varadero/proc/do_zlevel_check()
-	if(!attached_to || !loc.z || !attached_to.z)
-		return FALSE
-
-	if(zlevel_transfer)
-		if(loc.z == attached_to.z)
-			zlevel_transfer = FALSE
-			if(zlevel_transfer_timer)
-				deltimer(zlevel_transfer_timer)
-			UnregisterSignal(attached_to, COMSIG_MOVABLE_MOVED)
-			return FALSE
-		return TRUE
-
-	if(attached_to && loc.z != attached_to.z)
-		zlevel_transfer = TRUE
-		zlevel_transfer_timer = addtimer(CALLBACK(src, PROC_REF(try_doing_tether)), zlevel_transfer_timeout, TIMER_UNIQUE|TIMER_STOPPABLE)
-		RegisterSignal(attached_to, COMSIG_MOVABLE_MOVED, PROC_REF(transmitter_move_handler))
-		return TRUE
-	return FALSE
-
-
-/obj/item/phone/varadero/proc/transmitter_move_handler(datum/source)
-	SIGNAL_HANDLER
-	zlevel_transfer = FALSE
-	if(zlevel_transfer_timer)
-		deltimer(zlevel_transfer_timer)
-	UnregisterSignal(attached_to, COMSIG_MOVABLE_MOVED)
-	reset_tether()
-
-
-/obj/item/phone/varadero/proc/try_doing_tether()
-	zlevel_transfer_timer = TIMER_ID_NULL
-	zlevel_transfer = FALSE
-	UnregisterSignal(attached_to, COMSIG_MOVABLE_MOVED)
-	reset_tether()

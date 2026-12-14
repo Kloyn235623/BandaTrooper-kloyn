@@ -586,6 +586,8 @@
 			temp_msg += " <a href='byond://?src=\ref[src];use_stethoscope=1'>\[Use Stethoscope\]</a>"
 		msg += "\n<span class = 'deptradio'>Medical actions: [temp_msg]\n"
 
+	msg += gum_examine_face() // SS220 EDIT
+
 	var/flavor = print_flavor_text()
 	if(flavor)
 		msg += "[flavor]\n"

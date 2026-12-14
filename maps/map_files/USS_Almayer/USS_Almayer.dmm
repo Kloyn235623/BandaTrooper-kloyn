@@ -69130,6 +69130,16 @@
 	},
 /turf/open/floor/almayer/orange/northeast,
 /area/almayer/engineering/upper_engineering/port)
+"acs" = (
+/obj/structure/machinery/light{dir = 8},
+/obj/structure/machinery/vending/gum,
+/turf/open/floor/almayer,
+/area/almayer/living/briefing)
+"act" = (
+/obj/structure/machinery/light{dir = 8},
+/obj/structure/machinery/vending/gum,
+/turf/open/floor/almayer/plate,
+/area/almayer/engineering/lower/workshop)
 
 (1,1,1) = {"
 aaa
@@ -101162,7 +101172,7 @@ kan
 soR
 vEH
 uFH
-tQd
+acs
 piF
 fNI
 xyB
@@ -118608,7 +118618,7 @@ oZn
 dSd
 ikZ
 cqi
-lzw
+act
 qgz
 slF
 ijb

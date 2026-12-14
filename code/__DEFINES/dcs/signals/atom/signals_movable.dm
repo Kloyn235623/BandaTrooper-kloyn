@@ -37,3 +37,10 @@
 
 #define COMSIG_MOVABLE_TURF_ENTER "movable_turf_enter"
 
+
+// SS220 EDIT - START: source tether pre-pickup and holster contract.
+#define COMSIG_MOVABLE_PRE_PICKUP "movable_pre_pickup"
+#define COMPONENT_PICKUP_CANCELED_TETHER (1<<1)
+#define COMSIG_ITEM_HOLSTER "item_holster"
+#define COMPONENT_ITEM_HOLSTER_CANCELLED (1<<0)
+// SS220 EDIT - END
