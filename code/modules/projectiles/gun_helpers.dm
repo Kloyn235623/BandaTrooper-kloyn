@@ -190,10 +190,10 @@ DEFINES in setup.dm, referenced here.
 			return FALSE
 	return TRUE
 
-/obj/item/weapon/gun/proc/retrieve_to_slot(mob/living/carbon/human/user, retrieval_slot)
+/obj/item/weapon/gun/proc/retrieve_to_slot(mob/living/carbon/human/user, retrieval_slot, silent = FALSE, from_hand = FALSE) // SS220 EDIT
 	if (!loc || !user)
 		return FALSE
-	if (!isturf(loc))
+	if(!isturf(loc) && !(from_hand && loc == user)) // SS220 EDIT
 		return FALSE
 	if(!retrieval_check(user, retrieval_slot))
 		return FALSE
@@ -526,6 +526,8 @@ DEFINES in setup.dm, referenced here.
 
 	var/obj/item/active_hand = get_active_hand()
 	if(active_hand)
+		if(SEND_SIGNAL(active_hand, COMSIG_ITEM_HOLSTER, src) & COMPONENT_ITEM_HOLSTER_CANCELLED) // SS220 EDIT: retrieval harness can consume holster.
+			return
 		if(active_hand.preferred_storage)
 			for(var/storage in active_hand.preferred_storage)
 				var/list/items_in_slot

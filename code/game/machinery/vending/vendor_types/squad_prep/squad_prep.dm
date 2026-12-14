@@ -161,7 +161,8 @@
 		list("Magazine Pouch", floor(scale * 15), /obj/item/storage/pouch/magazine, VENDOR_ITEM_REGULAR),
 		list("Medium General Pouch", floor(scale * 15), /obj/item/storage/pouch/general/medium, VENDOR_ITEM_REGULAR),
 		list("Pistol Magazine Pouch", floor(scale * 15), /obj/item/storage/pouch/magazine/pistol, VENDOR_ITEM_REGULAR),
-		list("Pistol Pouch", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR),
+		list("Sidearm Holster", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR), // SS220 EDIT: source tether holster
+		list("Sidearm Carrier", floor(scale * 15), /obj/item/storage/pouch/pistol/mag_carrier, VENDOR_ITEM_REGULAR), // SS220 EDIT: source magazine carrier
 
 		list("RESTRICTED POUCHES", -1, null, null, null),
 		list("Construction Pouch", 1.25, /obj/item/storage/pouch/construction, VENDOR_ITEM_REGULAR),
@@ -280,7 +281,8 @@
 		list("Shotgun Shell Pouch", round(scale * 15), /obj/item/storage/pouch/shotgun, VENDOR_ITEM_REGULAR),
 		list("Medium General Pouch", floor(scale * 15), /obj/item/storage/pouch/general/medium, VENDOR_ITEM_REGULAR),
 		list("Pistol Magazine Pouch", floor(scale * 15), /obj/item/storage/pouch/magazine/pistol, VENDOR_ITEM_REGULAR),
-		list("Pistol Pouch", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR),
+		list("Sidearm Holster", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR), // SS220 EDIT: source tether holster
+		list("Sidearm Carrier", floor(scale * 15), /obj/item/storage/pouch/pistol/mag_carrier, VENDOR_ITEM_REGULAR), // SS220 EDIT: source magazine carrier
 		list("Type 50 E-Tool Pouch", round(scale * 15), /obj/item/storage/pouch/etool, VENDOR_ITEM_REGULAR),
 
 		list("RESTRICTED POUCHES", -1, null, null, null),
@@ -367,7 +369,8 @@
 		list("Shotgun Shell Pouch", round(scale * 15), /obj/item/storage/pouch/shotgun, VENDOR_ITEM_REGULAR),
 		list("Medium General Pouch", floor(scale * 15), /obj/item/storage/pouch/general/medium, VENDOR_ITEM_REGULAR),
 		list("Pistol Magazine Pouch", floor(scale * 15), /obj/item/storage/pouch/magazine/pistol, VENDOR_ITEM_REGULAR),
-		list("Pistol Pouch", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR),
+		list("Sidearm Holster", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR), // SS220 EDIT: source tether holster
+		list("Sidearm Carrier", floor(scale * 15), /obj/item/storage/pouch/pistol/mag_carrier, VENDOR_ITEM_REGULAR), // SS220 EDIT: source magazine carrier
 		list("Type 50 E-Tool Pouch", round(scale * 15), /obj/item/storage/pouch/etool, VENDOR_ITEM_REGULAR),
 
 		list("RESTRICTED POUCHES", -1, null, null, null),
@@ -643,7 +646,8 @@
 		list("Magazine Pouch", floor(scale * 15), /obj/item/storage/pouch/magazine, VENDOR_ITEM_REGULAR),
 		list("Medium General Pouch", floor(scale * 15), /obj/item/storage/pouch/general/medium, VENDOR_ITEM_REGULAR),
 		list("Pistol Magazine Pouch", floor(scale * 15), /obj/item/storage/pouch/magazine/pistol, VENDOR_ITEM_REGULAR),
-		list("Pistol Pouch", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR),
+		list("Sidearm Holster", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR), // SS220 EDIT: source tether holster
+		list("Sidearm Carrier", floor(scale * 15), /obj/item/storage/pouch/pistol/mag_carrier, VENDOR_ITEM_REGULAR), // SS220 EDIT: source magazine carrier
 
 		list("RESTRICTED POUCHES", -1, null, null, null),
 		list("Construction Pouch", 1.25, /obj/item/storage/pouch/construction, VENDOR_ITEM_REGULAR),
@@ -746,7 +750,8 @@
 		list("Large Magazine Pouch", floor(scale * 5), /obj/item/storage/pouch/magazine/large, VENDOR_ITEM_REGULAR),
 		list("Tactical Tool Pouch", floor(scale * 5), /obj/item/storage/pouch/tools/tactical, VENDOR_ITEM_REGULAR),
 		list("Large Pistol Magazine Pouch", floor(scale * 5), /obj/item/storage/pouch/magazine/pistol/large, VENDOR_ITEM_REGULAR),
-		list("Pistol Pouch", floor(scale * 5), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR),
+		list("Sidearm Holster", floor(scale * 5), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR), // SS220 EDIT: source tether holster
+		list("Sidearm Carrier", floor(scale * 5), /obj/item/storage/pouch/pistol/mag_carrier, VENDOR_ITEM_REGULAR), // SS220 EDIT: source magazine carrier
 		list("Sling Pouch", floor(scale * 2), /obj/item/storage/pouch/sling, VENDOR_ITEM_REGULAR),
 
 		list("MASK", -1, null, null, null),
@@ -813,7 +818,8 @@
 		list("Large General Pouch", floor(scale * 5), /obj/item/storage/pouch/general/large, VENDOR_ITEM_REGULAR),
 		list("Large Shotgun Shell Pouch", floor(scale * 5), /obj/item/storage/pouch/shotgun/large, VENDOR_ITEM_REGULAR),
 		list("Large Pistol Magazine Pouch", floor(scale * 5), /obj/item/storage/pouch/magazine/pistol/large, VENDOR_ITEM_REGULAR),
-		list("Pistol Pouch", floor(scale * 5), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR),
+		list("Sidearm Holster", floor(scale * 5), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR), // SS220 EDIT: source tether holster
+		list("Sidearm Carrier", floor(scale * 5), /obj/item/storage/pouch/pistol/mag_carrier, VENDOR_ITEM_REGULAR), // SS220 EDIT: source magazine carrier
 		list("Explosive Pouch", floor(scale * 2), /obj/item/storage/pouch/explosive, VENDOR_ITEM_REGULAR),
 		list("Sling Pouch", floor(scale * 2), /obj/item/storage/pouch/sling, VENDOR_ITEM_REGULAR),
 
@@ -895,7 +901,8 @@
 		list("Large Magazine Pouch", floor(scale * 5), /obj/item/storage/pouch/magazine/large, VENDOR_ITEM_REGULAR),
 		list("Large General Pouch", floor(scale * 5), /obj/item/storage/pouch/general/large, VENDOR_ITEM_REGULAR),
 		list("Large Pistol Magazine Pouch", floor(scale * 5), /obj/item/storage/pouch/magazine/pistol/large, VENDOR_ITEM_REGULAR),
-		list("Pistol Pouch", floor(scale * 5), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR),
+		list("Sidearm Holster", floor(scale * 5), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR), // SS220 EDIT: source tether holster
+		list("Sidearm Carrier", floor(scale * 5), /obj/item/storage/pouch/pistol/mag_carrier, VENDOR_ITEM_REGULAR), // SS220 EDIT: source magazine carrier
 		list("Explosive Pouch", floor(scale * 2), /obj/item/storage/pouch/explosive, VENDOR_ITEM_REGULAR),
 		list("Sling Pouch", floor(scale * 2), /obj/item/storage/pouch/sling, VENDOR_ITEM_REGULAR),
 
@@ -1653,7 +1660,8 @@ GLOBAL_LIST_INIT(cm_vending_clothing_marine_snowflake, list(
 		list("Magazine Pouch", floor(scale * 15), /obj/item/storage/pouch/magazine, VENDOR_ITEM_REGULAR),
 		list("Medium General Pouch", floor(scale * 15), /obj/item/storage/pouch/general/medium, VENDOR_ITEM_REGULAR),
 		list("Pistol Magazine Pouch", floor(scale * 15), /obj/item/storage/pouch/magazine/pistol, VENDOR_ITEM_REGULAR),
-		list("Pistol Pouch", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR),
+		list("Sidearm Holster", floor(scale * 15), /obj/item/storage/pouch/pistol, VENDOR_ITEM_REGULAR), // SS220 EDIT: source tether holster
+		list("Sidearm Carrier", floor(scale * 15), /obj/item/storage/pouch/pistol/mag_carrier, VENDOR_ITEM_REGULAR), // SS220 EDIT: source magazine carrier
 
 		list("RESTRICTED POUCHES", -1, null, null, null),
 		list("Construction Pouch", 1.25, /obj/item/storage/pouch/construction, VENDOR_ITEM_REGULAR),

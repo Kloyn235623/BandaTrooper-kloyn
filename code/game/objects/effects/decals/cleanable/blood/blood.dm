@@ -86,7 +86,7 @@
 	if(cleanable_turf)
 		create_overlay()
 	else
-		cleanup_cleanable()
+		cleanup_cleanable(override = TRUE) // SS220 EDIT
 
 /obj/effect/decal/cleanable/blood/can_place_cleanable(obj/effect/decal/cleanable/old_cleanable)
 	. = ..()

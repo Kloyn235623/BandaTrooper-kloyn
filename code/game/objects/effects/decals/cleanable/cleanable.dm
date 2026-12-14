@@ -39,7 +39,7 @@ GLOBAL_LIST_EMPTY(cleanable_decal_cache)
 
 /obj/effect/decal/cleanable/Destroy()
 	if(!cleaned_up)
-		cleanup_cleanable()
+		cleanup_cleanable(override = TRUE)
 
 	random_icon_states = null
 	if(targeted_by)
@@ -63,14 +63,16 @@ GLOBAL_LIST_EMPTY(cleanable_decal_cache)
 /obj/effect/decal/cleanable/proc/place_cleanable(turf/T, overlayed)
 	var/obj/effect/decal/cleanable/C = LAZYACCESS(T.cleanables, cleanable_type)
 	if(C && !allow_this_to_overlap)
-		C.cleanup_cleanable()
+		C.cleanup_cleanable(override = TRUE)
 	cleaned_up = FALSE
 	LAZYSET(T.cleanables, cleanable_type, src)
 	cleanable_turf = T
 	if(overlayed)
 		create_overlay()
 
-/obj/effect/decal/cleanable/proc/cleanup_cleanable()
+/obj/effect/decal/cleanable/proc/cleanup_cleanable(cleaning_reagent, override = FALSE)
+	if(!gum_allows_cleanup(cleaning_reagent, override)) // SS220 EDIT
+		return FALSE
 	cleaned_up = TRUE
 	if(!cleanable_turf?.cleanables || !cleanable_turf?.cleanables[cleanable_type])
 		return
@@ -78,6 +80,7 @@ GLOBAL_LIST_EMPTY(cleanable_decal_cache)
 	if(!QDELING(cleanable_turf.cleanables[cleanable_type]))
 		qdel(cleanable_turf.cleanables[cleanable_type])
 	LAZYREMOVE(cleanable_turf.cleanables, cleanable_type)
+	return TRUE // SS220 EDIT
 
 /obj/effect/decal/cleanable/proc/create_overlay(overlay_icon = icon, overlay_icon_state = icon_state)
 	if(multiz_cleanable_should_draw_as_atom()) // SS220 EDIT: keep cleanables out of lower-turf overlays relayed through open space.

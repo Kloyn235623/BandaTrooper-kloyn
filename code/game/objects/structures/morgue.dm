@@ -173,7 +173,7 @@
 	else
 		icon_state = icon_tray
 
-/obj/structure/morgue_tray/clean_blood()
+/obj/structure/morgue_tray/clean_blood(cleaning_reagent) // SS220 EDIT
 	bloody = FALSE
 	update_icon()
 	. = ..()

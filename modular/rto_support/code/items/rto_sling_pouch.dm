@@ -69,7 +69,9 @@
 		pair_with_binocular(binoculars)
 	..()
 
-/obj/item/storage/pouch/sling/rto/unsling()
+/obj/item/storage/pouch/sling/rto/unsling(forced = FALSE, cut = FALSE)
+	if(forced)
+		return ..()
 	return FALSE
 
 /obj/item/storage/pouch/sling/rto/dropped(mob/user)
@@ -94,7 +96,7 @@
 	if(QDELETED(src))
 		return FALSE
 	if(paired_binocular && paired_binocular.loc == src)
-		if(!slung)
+		if(!slung_item)
 			_item_insertion(paired_binocular, TRUE)
 		return TRUE
 
@@ -103,15 +105,15 @@
 		binoculars = new paired_binocular_type(src)
 	if(!pair_with_binocular(binoculars))
 		return FALSE
-	if(slung != binoculars)
+	if(slung_item != binoculars)
 		_item_insertion(binoculars, TRUE)
 	return TRUE
 
 /obj/item/storage/pouch/sling/rto/proc/cleanup_paired_runtime()
-	if(slung)
-		if(!QDELETED(slung))
-			slung.RemoveElement(/datum/element/drop_retrieval/pouch_sling, src)
-		slung = null
+	if(slung_item)
+		if(!QDELETED(slung_item))
+			slung_item.RemoveElement(/datum/element/drop_retrieval/storage, src)
+		slung_item = null
 	if(paired_binocular?.paired_pouch == src)
 		paired_binocular.paired_pouch = null
 	return TRUE

@@ -458,7 +458,12 @@ GLOBAL_LIST_EMPTY_TYPED(item_storage_box_cache, /datum/item_storage_box)
 //This proc return 1 if the item can be picked up and 0 if it can't.
 //Set the stop_messages to stop it from printing messages
 /obj/item/storage/proc/can_be_inserted(obj/item/W, mob/user, stop_messages = FALSE)
+	if(!W.can_be_inserted_into_storage()) // SS220 EDIT: sticky gum
+		return FALSE
 	if(!istype(W) || (W.flags_item & NODROP)) return //Not an item
+
+	if(!tether_storage_can_insert(W, user, stop_messages)) // SS220 EDIT: source tether ownership.
+		return FALSE
 
 	if(src.loc == W)
 		return 0 //Means the item is already in the storage item
@@ -529,6 +534,7 @@ and it therefore isn't safe to override it before calling parent. Updates icon w
 Can be called directly but only if the item was spawned inside src - handle_item_insertion is safer.
 W is always an item. stop_warning prevents messaging. user may be null.**/
 /obj/item/storage/proc/_item_insertion(obj/item/W, prevent_warning = FALSE, mob/user)
+	tether_storage_insert(W, prevent_warning, user) // SS220 EDIT: attach source storage tether.
 	W.on_enter_storage(src)
 	if(user)
 		if (user.client && user.s_active != src)
@@ -881,6 +887,8 @@ W is always an item. stop_warning prevents messaging. user may be null.**/
 
 /obj/item/storage/attack_self(mob/user)
 	..()
+	if(tether_storage_self(user)) // SS220 EDIT: retract source cord before emptying storage.
+		return
 
 	//Clicking on itself will empty it, if it has contents and the verb to do that. Contents but no verb means nothing happens.
 	if(length(contents))

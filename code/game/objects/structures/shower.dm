@@ -40,7 +40,7 @@
 			wash(M)
 			check_heat(M)
 		for (var/atom/movable/G in src.loc)
-			G.clean_blood()
+			G.clean_blood(cleaning_reagent = "water") // SS220 EDIT
 	else
 		stop_processing()
 
