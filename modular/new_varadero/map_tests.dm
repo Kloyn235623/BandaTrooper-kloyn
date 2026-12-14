@@ -56,9 +56,15 @@
 	var/list/checked_art = list()
 	var/turf_count = 0
 	var/object_count = 0
+	var/hunter_wall_count = 0
 	for(var/z in first_z to first_z + 2)
 		for(var/turf/turf as anything in Z_TURFS(z))
 			turf_count++
+			if(turf.type == /turf/closed/wall/huntership/destructible)
+				var/turf/closed/wall/hunter_wall = turf
+				hunter_wall_count++
+				if(hunter_wall.icon != 'modular/new_varadero/icons/turf/walls/hunter.dmi' || hunter_wall.walltype != "hunter")
+					Fail("New Varadero hunter wall has wrong smoothing art at [turf.x],[turf.y],[turf.z]", __FILE__, __LINE__)
 			var/list/atoms = list(turf) + turf.contents
 			for(var/atom/atom as anything in atoms)
 				object_count++
@@ -72,4 +78,6 @@
 					Fail("Missing map artwork [atom.type]: [art_key] at [atom.x],[atom.y],[atom.z]", __FILE__, __LINE__)
 			CHECK_TICK
 	log_world("VARADERO MAP LOAD: [turf_count] turfs, [object_count] atoms, [length(checked_art)] distinct visible art states across three levels")
+	if(!hunter_wall_count)
+		Fail("New Varadero Remap has no huntership destructible walls", __FILE__, __LINE__)
 #endif
