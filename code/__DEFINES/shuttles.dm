@@ -112,9 +112,11 @@
 #define MOBILE_SHUTTLE_LIFEBOAT_COMPACT "lifeboat-compact"
 #define MOBILE_SHUTTLE_VEHICLE_ELEVATOR "vehicle_elevator"
 
-#define DROPSHIP_MIDWAY "dropship_midway"
 #define DROPSHIP_ALAMO "dropship_alamo"
+#define DROPSHIP_OMAHA "dropship_omaha"
+#define DROPSHIP_MOHAWK_MIDWAY "dropship_mohawk_midway" // SS220 EDIT: preserve the existing Golden Arrow shuttle ID
 #define DROPSHIP_NORMANDY "dropship_normandy"
+#define DROPSHIP_MIDWAY "dropship_midway"
 #define DROPSHIP_SAIPAN "dropship_saipan"
 #define DROPSHIP_UPP "dropship_upp"
 #define DROPSHIP_CYCLONE "dropship_cyclone"

@@ -31,6 +31,12 @@
 	var/automated_timer
 	var/automated_target_id
 	var/datum/cas_signal/paradrop_signal
+	var/faction = FACTION_MARINE
+	var/list/obj_shuttle_contents // SS220 EDIT: shared Mohawk control and vent discovery
+	var/cas_shadow_icon = 'icons/effects/dropship_hover.dmi'
+	var/cas_shadow_icon_state = "dropship_shadow"
+	var/cas_shadow_scale = 1
+	var/cas_shadow_nose_direction = SOUTH
 
 
 /obj/docking_port/mobile/marine_dropship/Initialize(mapload)
@@ -49,10 +55,80 @@
 			var/obj/structure/machinery/door/airlock/multi_tile/almayer/dropshiprear/hatch = air
 			if(istype(hatch))
 				hatch.linked_dropship = src
+			var/obj/structure/machinery/door/airlock/hatch/side_hatch/side_door = air
+			if(istype(side_door))
+				side_door.linked_dropship = src
 
 	RegisterSignal(src, COMSIG_DROPSHIP_ADD_EQUIPMENT, PROC_REF(add_equipment))
 	RegisterSignal(src, COMSIG_DROPSHIP_REMOVE_EQUIPMENT, PROC_REF(remove_equipment))
 	RegisterSignal(src, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_dir_change))
+
+
+/obj/docking_port/mobile/marine_dropship/multiz/Initialize(mapload)
+	. = ..()
+	obj_shuttle_contents = list() // SS220 EDIT: retain objects for linked controls
+	for(var/area/areas in shuttle_areas)
+		for(var/obj/thing in areas)
+			obj_shuttle_contents += thing
+
+	var/obj/structure/machinery/door_control/shuttle_ramp/ramp_button = locate(/obj/structure/machinery/door_control/shuttle_ramp) in obj_shuttle_contents
+	if(ramp_button)
+		if(ramp_button.id == "aft_ramp")
+			ramp_button.linked_dropship = src
+			door_control.add_ramp(ramp_button, "aft")
+
+	for(var/obj/structure/machinery/door_control/side_hatch/hatch_button in obj_shuttle_contents)
+		hatch_button.linked_dropship = src
+
+	for(var/obj/deployer/shuttle/dropship/deployerino in obj_shuttle_contents)
+		deployerino.linked_dropship = src
+
+	var/obj/structure/machinery/computer/cameras/dropship/midway/gunnery/console = locate(/obj/structure/machinery/computer/cameras/dropship/midway/gunnery) in obj_shuttle_contents
+	if(console)
+		console.linked_dropship = src
+
+		/// cache each asset/configuration/direction combination
+/obj/docking_port/mobile/marine_dropship/proc/get_cas_shadow_icon(direction)
+	if(!cas_shadow_icon || cas_shadow_scale <= 0 || !(direction in GLOB.cardinals) || !(cas_shadow_nose_direction in GLOB.cardinals))
+		return
+	var/static/list/shadow_icons = list()
+	var/cache_key = "[cas_shadow_icon]:[cas_shadow_icon_state]:[cas_shadow_nose_direction]:[cas_shadow_scale]:[direction]"
+	if(shadow_icons[cache_key])
+		return shadow_icons[cache_key]
+	if(!(cas_shadow_icon_state in icon_states(cas_shadow_icon)))
+		return
+	var/icon/silhouette = icon(cas_shadow_icon, cas_shadow_icon_state)
+	var/frame_width = max(1, round(silhouette.Width() * cas_shadow_scale))
+	var/frame_height = max(1, round(silhouette.Height() * cas_shadow_scale))
+	silhouette.Scale(frame_width, frame_height)
+
+	var/square_size = max(frame_width, frame_height)
+	var/pad_left = round((square_size - frame_width) / 2)
+	var/pad_bottom = round((square_size - frame_height) / 2)
+	silhouette.Crop(1 - pad_left, 1 - pad_bottom, square_size - pad_left, square_size - pad_bottom)
+	var/rotation = (dir2angle(direction) - dir2angle(cas_shadow_nose_direction) + 360) % 360
+	silhouette.Turn(rotation)
+	var/crop_left = pad_left
+	var/crop_bottom = pad_bottom
+	var/rotated_width = frame_width
+	var/rotated_height = frame_height
+	switch(rotation)
+		if(90)
+			crop_left = pad_bottom
+			crop_bottom = square_size - pad_left - frame_width
+			rotated_width = frame_height
+			rotated_height = frame_width
+		if(180)
+			crop_left = square_size - pad_left - frame_width
+			crop_bottom = square_size - pad_bottom - frame_height
+		if(270)
+			crop_left = square_size - pad_bottom - frame_height
+			crop_bottom = pad_left
+			rotated_width = frame_height
+			rotated_height = frame_width
+	silhouette.Crop(crop_left + 1, crop_bottom + 1, crop_left + rotated_width, crop_bottom + rotated_height)
+	shadow_icons[cache_key] = silhouette
+	return silhouette
 
 /obj/docking_port/mobile/marine_dropship/Destroy(force)
 	. = ..()
@@ -301,6 +377,27 @@
 /obj/docking_port/mobile/marine_dropship/alamo/get_transit_path_type()
 	return /turf/open/space/transit/dropship/alamo
 
+/obj/docking_port/mobile/marine_dropship/multiz
+	multiz_ship = TRUE
+	use_ripples = FALSE
+	var/shuttle_shadow
+
+/obj/docking_port/mobile/marine_dropship/multiz/omaha
+	name = "UD-6 Mohawk Omaha"
+	id = DROPSHIP_OMAHA
+	preferred_direction = SOUTH // If you are changing this, please update the dir of the path below as well
+
+	width = 17
+	height = 24
+	dwidth = 8
+	dheight = 12
+	zdepth = 1
+	shuttle_shadow = /obj/effect/abstract/ripple/shadow/dropship_shadow/omaha
+	cas_shadow_icon_state = "shadow_mohawk"
+
+/obj/docking_port/mobile/marine_dropship/multiz/omaha/get_transit_path_type()
+	return /turf/open/space/transit/dropship/omaha
+
 /obj/docking_port/mobile/marine_dropship/normandy
 	name = "Normandy"
 	id = DROPSHIP_NORMANDY
@@ -308,6 +405,22 @@
 
 /obj/docking_port/mobile/marine_dropship/normandy/get_transit_path_type()
 	return /turf/open/space/transit/dropship/normandy
+
+/obj/docking_port/mobile/marine_dropship/multiz/midway
+	name = "Midway"
+	id = DROPSHIP_MOHAWK_MIDWAY
+	preferred_direction = SOUTH // If you are changing this, please update the dir of the path below as well
+
+	width = 17
+	height = 24
+	dwidth = 8
+	dheight = 12
+	zdepth = 1
+	shuttle_shadow = /obj/effect/abstract/ripple/shadow/dropship_shadow/midway
+	cas_shadow_icon_state = "shadow_mohawk"
+
+/obj/docking_port/mobile/marine_dropship/multiz/midway/get_transit_path_type()
+	return /turf/open/space/transit/dropship/midway
 
 /obj/docking_port/mobile/marine_dropship/saipan
 	name = "Saipan"
@@ -403,6 +516,7 @@
 	var/auto_open = FALSE
 	var/landing_lights_on = FALSE
 	var/xeno_announce = FALSE
+	var/faction = FACTION_MARINE // SS220 EDIT: retain Nightmare landing zone metadata
 
 /obj/docking_port/stationary/marine_dropship/Initialize(mapload)
 	. = ..()
@@ -490,6 +604,17 @@
 	auto_open = TRUE
 	roundstart_template = /datum/map_template/shuttle/alamo
 
+/obj/docking_port/stationary/marine_dropship/almayer_hangar_omaha
+	name = "Almayer Hangar bay 1"
+	id = ALMAYER_DROPSHIP_LZ1
+	auto_open = TRUE
+	roundstart_template = /datum/map_template/shuttle/omaha
+
+	width = 17
+	height = 24
+	dwidth = 8
+	dheight = 12
+
 /obj/docking_port/stationary/marine_dropship/almayer_hangar_2
 	name = "Almayer Hangar bay 2"
 	id = ALMAYER_DROPSHIP_LZ2
@@ -499,8 +624,18 @@
 /obj/docking_port/stationary/marine_dropship/golden_arrow_hangar
 	name = "Hangar Bay"
 	id = GOLDEN_ARROW_LZ
-	auto_open = TRUE
 	roundstart_template = /datum/map_template/shuttle/midway
+
+/obj/docking_port/stationary/marine_dropship/almayer_hangar_midway
+	name = "Almayer Hangar bay 2"
+	id = ALMAYER_DROPSHIP_LZ2
+	auto_open = TRUE
+	roundstart_template = /datum/map_template/shuttle/mohawk_midway
+
+	width = 17
+	height = 24
+	dwidth = 8
+	dheight = 12
 
 /obj/docking_port/stationary/marine_dropship/crash_site
 	auto_open = TRUE
@@ -509,6 +644,11 @@
 	. = ..()
 	if(istype(arriving_shuttle, /obj/docking_port/mobile/marine_dropship))
 		var/obj/docking_port/mobile/marine_dropship/ds = arriving_shuttle
+		dheight = ds.dheight
+		dwidth = ds.dwidth
+		height = ds.height
+		width = ds.width
+		zdepth = ds.zdepth
 		ds.hijack.crash_landing()
 
 /obj/docking_port/stationary/marine_dropship/crash_site/on_arrival(obj/docking_port/mobile/arriving_shuttle)
@@ -528,17 +668,33 @@
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_GROUNDSIDE_FORSAKEN_HANDLING)
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_HIJACK_LANDED)
 
-/datum/map_template/shuttle/midway
-	name = "Midway"
-	shuttle_id = DROPSHIP_MIDWAY
-
 /datum/map_template/shuttle/alamo
 	name = "Alamo"
 	shuttle_id = DROPSHIP_ALAMO
 
+/datum/map_template/shuttle/omaha
+	name = "UD-6 Mohawk Omaha"
+	shuttle_id = DROPSHIP_OMAHA
+
+/datum/map_template/shuttle_roof/omaha
+	name = "Omaha Roof"
+	roof_id = "omaha"
+
 /datum/map_template/shuttle/normandy
 	name = "Normandy"
 	shuttle_id = DROPSHIP_NORMANDY
+
+/datum/map_template/shuttle/midway
+	name = "Midway"
+	shuttle_id = DROPSHIP_MIDWAY
+
+/datum/map_template/shuttle/mohawk_midway
+	name = "UD-6 Mohawk Midway"
+	shuttle_id = DROPSHIP_MOHAWK_MIDWAY
+
+/datum/map_template/shuttle_roof/midway
+	name = "Midway Roof"
+	roof_id = "midway"
 
 /datum/map_template/shuttle/saipan
 	name = "Saipan"

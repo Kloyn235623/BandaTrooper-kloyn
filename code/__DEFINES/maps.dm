@@ -48,6 +48,7 @@ require only minor tweaks.
 
 // numeric offsets - e.g. {"Down": -1} means that chasms will fall to z - 1 rather than oblivion
 #define ZTRAIT_UP "Up"
+#define ZTRAIT_AIRSPACE "Airspace" // SS220 EDIT: map airspace above the authored stack
 #define ZTRAIT_DOWN "Down"
 
 // enum - how space transitions should affect this level

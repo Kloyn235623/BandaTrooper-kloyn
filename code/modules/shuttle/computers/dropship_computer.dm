@@ -26,6 +26,18 @@
 
 	var/can_change_shuttle = FALSE
 
+/obj/structure/machinery/computer/shuttle/dropship/flight/omaha
+	shuttleId = DROPSHIP_OMAHA
+	icon = 'icons/obj/structures/machinery/omaha/controls.dmi'
+	density = TRUE
+	layer = 3.01
+
+/obj/structure/machinery/computer/shuttle/dropship/flight/midway
+	shuttleId = DROPSHIP_MOHAWK_MIDWAY
+	icon = 'icons/obj/structures/machinery/midway/controls.dmi'
+	density = TRUE
+	layer = 3.01
+
 /obj/structure/machinery/computer/shuttle/dropship/flight/Initialize(mapload, ...)
 	. = ..()
 	compatible_landing_zones = get_landing_zones()
@@ -411,6 +423,8 @@
 		)
 
 	for(var/obj/docking_port/stationary/dock in compatible_landing_zones)
+		if(istype(dock, /obj/docking_port/stationary/marine_dropship/airspace) && (is_remote || !shuttle?.multiz_ship)) // SS220 EDIT: aircraft navigation only
+			continue
 		var/dock_reserved = FALSE
 		for(var/obj/docking_port/mobile/other_shuttle in SSshuttle.mobile)
 			if(dock == other_shuttle.destination)
@@ -624,6 +638,7 @@
 	can_change_shuttle = TRUE
 
 /obj/structure/machinery/computer/shuttle/dropship/flight/remote_control
+	var/faction = FACTION_MARINE // SS220 EDIT: retain Nightmare console metadata
 	icon = 'icons/obj/structures/machinery/computer.dmi'
 	icon_state = "shuttle"
 	is_remote = TRUE

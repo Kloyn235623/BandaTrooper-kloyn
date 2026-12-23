@@ -408,7 +408,7 @@ GLOBAL_LIST_INIT_TYPED(huds, /datum/mob_hud, flatten_numeric_alist(alist(
 	if(stat == DEAD || status_flags & FAKEDEATH)
 		holder.icon_state = "hudhealth-200"
 	else
-		var/percentage = round(health*100/species.total_health, 1)
+		var/percentage = round(health*100/maxHealth, 1)
 		var/percentage_in_10 = round(percentage, 10)
 		if(percentage > -1)
 			holder.icon_state = "hudhealth[percentage_in_10]" //We have only some 5 states but not all

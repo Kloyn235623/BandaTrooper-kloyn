@@ -112,3 +112,7 @@
 	name = "\improper интерьер командного БТР TWE"
 	icon_state = "apc"
 // SS220 EDIT - END
+
+/area/interior/vehicle/blackfoot
+	name = "blackfoot interior"
+	ambience_exterior = 'sound/vehicles/vtol/interior.ogg'

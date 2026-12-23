@@ -69131,6 +69131,40 @@
 /turf/open/floor/almayer/orange/northeast,
 /area/almayer/engineering/upper_engineering/port)
 
+"acs" = (
+/turf/open/floor/almayer/plate,
+/area/almayer/hallways/hangar/blackfoot_launch)
+
+"act" = (
+/obj/vehicle/multitile/blackfoot,
+/turf/open/floor/almayer,
+/area/almayer/hallways/hangar/blackfoot_launch)
+
+"acw" = (
+/turf/open/floor/almayer,
+/area/almayer/hallways/hangar/blackfoot_launch)
+
+"acy" = (
+/turf/open/floor/plating/plating_catwalk,
+/area/almayer/hallways/hangar/blackfoot_launch)
+
+"acz" = (
+/obj/item/hardpoint/locomotion/blackfoot_thrusters,
+/turf/open/floor/almayer,
+/area/almayer/hallways/hangar)
+
+"acA" = (
+/obj/item/hardpoint/support/sensor_array,
+/obj/item/hardpoint/primary/chimera_launchers,
+/turf/open/floor/almayer,
+/area/almayer/hallways/hangar)
+
+"acC" = (
+/obj/structure/landing_pad_folded,
+/obj/structure/largecrate/supply/blackfoot_peripherals,
+/turf/open/floor/almayer,
+/area/almayer/hallways/hangar)
+
 (1,1,1) = {"
 aaa
 aaa
@@ -85516,9 +85550,9 @@ vNt
 vNt
 kCK
 vNt
-vNt
-vNt
-vNt
+acs
+acs
+acs
 vNt
 vNt
 vNt
@@ -85719,9 +85753,9 @@ aYt
 aYt
 aYt
 aYt
-aYt
-aYt
-aYt
+acw
+acw
+act
 aYt
 aYt
 puI
@@ -85922,9 +85956,9 @@ mDM
 dWU
 aYt
 bfJ
-btO
-btO
-btO
+acy
+acy
+acy
 btO
 aYt
 bcm
@@ -86125,9 +86159,9 @@ vNt
 eca
 aYt
 bfK
-aYt
-aYt
-aYt
+acC
+acA
+acz
 aYt
 aYt
 anW

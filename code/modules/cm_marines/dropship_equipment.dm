@@ -20,7 +20,10 @@
 	var/point_cost = 0 //how many points it costs to build this with the fabricator, set to 0 if unbuildable.
 	var/skill_required = SKILL_PILOT_TRAINED
 	var/combat_equipment = TRUE
-
+	var/detachable = TRUE
+	var/faction_exclusive //if null all factions can print it
+	/// Whether installed ammo can be replenished without first being unloaded.
+	var/stackable_ammo = FALSE
 
 /obj/structure/dropship_equipment/Destroy()
 	QDEL_NULL(ammo_equipped)
@@ -36,6 +39,13 @@
 		linked_console = null
 	. = ..()
 
+/obj/structure/dropship_equipment/update_health(damage)
+	health = min(initial(health), health-damage)
+	if(health <= 0)
+		visible_message(SPAN_DANGER("[src] is destroyed!"))
+		if(ship_base.linked_bottom_point)
+			ship_base.linked_bottom_point.icon_state = "[initial(ship_base.linked_bottom_point.icon_state)]"
+		qdel(src)
 
 /obj/structure/dropship_equipment/attack_alien(mob/living/carbon/xenomorph/current_xenomorph)
 	if(unslashable)
@@ -62,25 +72,59 @@
 			if(uses_ammo && ammo_equipped)
 				unload_ammo(PC, user)
 			else
-				grab_equipment(PC, user)
+				if(detachable)
+					grab_equipment(PC, user)
 		return TRUE
 
-/obj/structure/dropship_equipment/proc/load_ammo(obj/item/powerloader_clamp/PC, mob/living/user)
-	if(!ship_base || !uses_ammo || ammo_equipped || !istype(PC.loaded, /obj/structure/ship_ammo))
+	if(iswelder(I))
+		try_repair(I, user, -50)
+
+/obj/structure/dropship_equipment/proc/try_repair(obj/item/tool/weldingtool/welder, mob/user, amount)
+	if(health == initial(health))
+		to_chat(user, SPAN_WARNING("[src] is in working condition."))
+		return FALSE
+	if(!HAS_TRAIT(welder, TRAIT_TOOL_BLOWTORCH))
+		to_chat(user, SPAN_WARNING("You need a stronger blowtorch!"))
+		return FALSE
+	if(user.action_busy)
+		return FALSE
+	if(!skillcheck(user, SKILL_CONSTRUCTION, SKILL_CONSTRUCTION_TRAINED))
+		to_chat(user, SPAN_WARNING("You are not trained to fix [src]..."))
+		return FALSE
+	if(!(welder.remove_fuel(2, user)))
+		return FALSE
+	playsound(loc, 'sound/items/Welder.ogg', 25, 1)
+	if(!do_after(user, 5 SECONDS, INTERRUPT_ALL|BEHAVIOR_IMMOBILE, BUSY_ICON_BUILD, src))
+		return FALSE
+	update_health(amount)
+	user.visible_message(SPAN_NOTICE("[user] repairs parts of [src]."),
+	SPAN_NOTICE("You repair damaged parts of [src]."))
+
+	return TRUE
+
+/obj/structure/dropship_equipment/proc/load_ammo(obj/item/powerloader_clamp/powerloader_clamp, mob/living/user)
+	var/obj/item/powerloader_clamp/PC = powerloader_clamp
+	if(!uses_ammo || ammo_equipped || !istype(powerloader_clamp.loaded, /obj/structure/ship_ammo))
+		return
+	if(detachable && !ship_base)
+		to_chat(user, SPAN_WARNING("Install [src.name] onto the dropship first."))
 		return
 	var/obj/structure/ship_ammo/SA = PC.loaded
 	if(SA.equipment_type != type)
 		to_chat(user, SPAN_WARNING("[SA] doesn't fit in [src]."))
 		return
 	playsound(src, 'sound/machines/hydraulics_1.ogg', 40, 1)
-	var/point_loc = ship_base.loc
-	if(!do_after(user, 30 * user.get_skill_duration_multiplier(SKILL_ENGINEER), INTERRUPT_NO_NEEDHAND|BEHAVIOR_IMMOBILE, BUSY_ICON_BUILD))
+	var/point_loc
+	if(detachable)
+		point_loc = ship_base.loc
+	if(!do_after(user, 3 SECONDS * user.get_skill_duration_multiplier(SKILL_ENGINEER), INTERRUPT_NO_NEEDHAND|BEHAVIOR_IMMOBILE, BUSY_ICON_BUILD))
 		return
-	if(!ship_base || ship_base.loc != point_loc)
-		return
-	if(!ammo_equipped && PC.loaded == SA && PC.linked_powerloader && PC.linked_powerloader.buckled_mob == user)
+	if(detachable)
+		if(!ship_base || ship_base.loc != point_loc)
+			return
+	if(!ammo_equipped && powerloader_clamp.loaded == SA && powerloader_clamp.linked_powerloader && powerloader_clamp.linked_powerloader.buckled_mob == user)
 		SA.forceMove(src)
-		PC.loaded = null
+		powerloader_clamp.loaded = null
 		playsound(src, 'sound/machines/hydraulics_2.ogg', 40, 1)
 		PC.update_icon()
 		to_chat(user, SPAN_NOTICE("You load [SA] into [src]."))
@@ -112,6 +156,7 @@
 	playsound(loc, 'sound/machines/hydraulics_2.ogg', 40, 1)
 	var/duration_time = 10
 	var/point_loc
+	flags_atom &= ~NO_ZFALL
 	if(ship_base)
 		duration_time = 70 //uninstalling equipment takes more time
 		point_loc = ship_base.loc
@@ -124,7 +169,8 @@
 	PC.grab_object(user, src, "ds_gear", 'sound/machines/hydraulics_1.ogg')
 	if(ship_base)
 		ship_base.installed_equipment = null
-		ship_base = null
+		if(ship_base.linked_bottom_point)
+			ship_base.linked_bottom_point.update_icon()
 		if(linked_shuttle)
 			SEND_SIGNAL(linked_shuttle, COMSIG_DROPSHIP_REMOVE_EQUIPMENT, src)
 			linked_shuttle = null
@@ -286,6 +332,10 @@
 	deployed_turret.linked_cam = new(deployed_turret.loc, "[capitalize_first_letters(ship_base.name)] [capitalize_first_letters(name)]")
 	if (linked_shuttle.id == DROPSHIP_ALAMO)
 		deployed_turret.linked_cam.network = list(CAMERA_NET_ALAMO)
+	else if (linked_shuttle.id == DROPSHIP_OMAHA)
+		deployed_turret.linked_cam.network = list(CAMERA_NET_OMAHA)
+	else if (linked_shuttle.id == DROPSHIP_MIDWAY)
+		deployed_turret.linked_cam.network = list(CAMERA_NET_MIDWAY)
 	else if (linked_shuttle.id == DROPSHIP_NORMANDY)
 		deployed_turret.linked_cam.network = list(CAMERA_NET_NORMANDY)
 	else if (linked_shuttle.id == DROPSHIP_SAIPAN)
@@ -461,13 +511,18 @@
 	if(ship_base)
 		pixel_x = ship_base.pixel_x
 		pixel_y = ship_base.pixel_y
-		icon_state = "[initial(icon_state)]_installed"
+		if(ship_base.round_slot)
+			icon = 'icons/obj/structures/props/dropship/dropship_equipment.dmi'
+			icon_state = "[initial(icon_state)]_mohawk"
+		else
+			icon_state = "[initial(icon_state)]_installed"
 	else
 		pixel_x = initial(pixel_x)
 		pixel_y = initial(pixel_y)
 		bound_width = initial(bound_width)
 		bound_height = initial(bound_height)
 		icon_state = initial(icon_state)
+		icon = initial(icon)
 
 
 /obj/structure/dropship_equipment/fuel/fuel_enhancer
@@ -633,7 +688,8 @@
 	/// Delay between firing, in deciseconds
 	var/firing_delay = 20
 	/// True if this weapon can only be fired in Fire Missions (not Direct)
-	var/fire_mission_only = TRUE
+	var/fire_mission_only = FALSE
+	var/gunnery_only = FALSE
 
 /obj/structure/dropship_equipment/weapon/update_equipment()
 	if(ship_base)
@@ -830,6 +886,29 @@
 		icon_state = "launch_bay_deployed"
 	else
 		icon_state = "launch_bay"
+
+/obj/structure/dropship_equipment/weapon/m90_minigun
+	name = "\improper Twin-linked m90 miniguns"
+	icon = 'icons/obj/structures/machinery/midway/misc_96x96.dmi'
+	icon_state = "m90_minigun"
+	layer = FLY_LAYER
+	alpha = 225
+	density = FALSE
+	firing_sound = 'sound/effects/gau_incockpit.ogg'
+	skill_required = SKILL_PILOT_TRAINED
+	gunnery_only = TRUE
+	detachable = FALSE
+	firing_delay = 10
+	shorthand = "M90"
+
+/obj/structure/dropship_equipment/weapon/m90_minigun/update_icon() // change icons
+	if(ammo_equipped)
+		icon_state = "m90_minigun"
+	else
+		if(ship_base)
+			icon_state = "m90_minigun"
+		else
+			icon_state = "m90_minigun"
 
 //================= OTHER EQUIPMENT =================//
 

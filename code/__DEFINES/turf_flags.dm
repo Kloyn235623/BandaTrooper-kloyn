@@ -14,3 +14,7 @@
 /// A flag for PlaceOnTop to just instance the new turf instead of calling ChangeTurf. Used for uninitialized turfs NOTHING ELSE
 #define CHANGETURF_SKIP (1<<3)
 
+// SS220 EDIT - START
+#define TURF_Z_TRANSPARENT_TRAIT "turf_z_transparent"
+#define istransparentturf(target_turf) (istype(target_turf, /turf/open_space) || HAS_TRAIT(target_turf, TURF_Z_TRANSPARENT_TRAIT))
+// SS220 EDIT - END

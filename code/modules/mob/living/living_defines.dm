@@ -146,3 +146,8 @@
 	var/zombie_delimb_chance_multi = null
 	/// Bool for self-cleaning zombies to qdel their bodies and limbs or not. Disabled by default.
 	var/zombie_disable_auto_clean = FALSE
+
+	// for multiz looking up
+	var/atom/observed_atom
+
+	//var/atom/movable/observed_atom

@@ -92,6 +92,10 @@
 #include "tutorials.dm"
 #include "xeno_strains.dm"
 
+#ifdef AIRCRAFT_TESTS
+#include "../../../modular/shuttle_flight/aircraft_tests.dm" // SS220 EDIT: focused aircraft port checks
+#endif
+
 // Unit tests backend
 #include "focus_only_tests.dm"
 #include "unit_test.dm"

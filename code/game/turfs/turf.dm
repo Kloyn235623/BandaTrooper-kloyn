@@ -464,7 +464,7 @@
 	return // Placeholder. This is mostly used by /tg/ code for atmos updates
 
 // Take off the top layer turf and replace it with the next baseturf down
-/turf/proc/ScrapeAway(amount=1, flags)
+/turf/proc/ScrapeAway(amount=1, flags) //
 	if(!amount)
 		return
 	if(length(baseturfs))
@@ -879,3 +879,25 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	if(T.name != name)
 		T.name = name
 	return T
+
+// SS220 EDIT - START
+/turf/proc/update_vis_contents()
+	if(!istype(src, /turf/open_space))
+		return
+	vis_contents.Cut()
+	for(var/obj/vis_contents_holder/holder in src)
+		qdel(holder)
+	var/turf/below = SSmapping.get_turf_below(src)
+	var/depth = 0
+	while(below && depth <= OPEN_SPACE_PLANE_START - OPEN_SPACE_PLANE_END)
+		var/below_transparent = istype(below, /turf/open_space)
+		new /obj/vis_contents_holder(src, below, depth, !below_transparent || !istype(below, /turf/open_space))
+		if(!below_transparent)
+			break
+		below = SSmapping.get_turf_below(below)
+		depth++
+	return
+// SS220 EDIT - END
+
+/turf/proc/on_throw_end(atom/movable/thrown_atom)
+	return TRUE

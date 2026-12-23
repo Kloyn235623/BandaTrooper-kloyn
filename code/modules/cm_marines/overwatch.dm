@@ -954,6 +954,35 @@
 	icon = 'icons/obj/vehicles/interiors/arc.dmi'
 	icon_state = "overwatch_computer"
 
+/obj/structure/machinery/computer/overwatch/almayer/dropship
+	name = "Overwatch console"
+	icon = 'icons/obj/structures/machinery/omaha/modules.dmi'
+	icon_state = "overwatch_module"
+	density = FALSE
+	layer = WALL_OBJ_LAYER
+
+/obj/structure/machinery/computer/overwatch/almayer/dropship/omaha
+	icon = 'icons/obj/structures/machinery/omaha/modules.dmi'
+	icon_state = "overwatch_module"
+
+/obj/structure/overwatch_dummy
+	density = FALSE
+	icon = 'icons/obj/structures/machinery/omaha/modules.dmi'
+	icon_state = "overwatch_module_dummy"
+	layer = ABOVE_MOB_LAYER
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	unslashable = TRUE
+	unacidable = TRUE
+	pixel_x = -6
+	pixel_y = -10
+
+/obj/structure/machinery/computer/overwatch/almayer/dropship/midway
+	icon = 'icons/obj/structures/machinery/midway/modules.dmi'
+
+/obj/structure/overwatch_dummy/midway
+	icon = 'icons/obj/structures/machinery/midway/modules.dmi'
+	icon_state = "overwatch_module_dummy"
+
 /obj/structure/machinery/computer/overwatch/clf
 	faction = FACTION_CLF
 /obj/structure/machinery/computer/overwatch/upp

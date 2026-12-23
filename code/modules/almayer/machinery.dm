@@ -134,6 +134,18 @@
 	minimap_type = MINIMAP_FLAG_TWE
 	faction = FACTION_TWE
 
+/obj/structure/machinery/prop/almayer/CICmap/omaha
+	icon = 'icons/obj/structures/machinery/omaha/modules.dmi'
+	icon_state = "omaha_map"
+	density = TRUE
+	bound_height = 64
+
+/obj/structure/machinery/prop/almayer/CICmap/midway
+	icon = 'icons/obj/structures/machinery/midway/modules.dmi'
+	icon_state = "omaha_map"
+	density = TRUE
+	bound_height = 64
+
 /obj/structure/machinery/prop/almayer/CICmap/toc
 	name = "tactical map screen"
 	desc = "A screen on the TOC computer displaying the tactical map."

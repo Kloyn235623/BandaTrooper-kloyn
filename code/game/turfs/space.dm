@@ -79,6 +79,8 @@
 	..()
 	if ((!(A) || src != A.loc)) return
 
+	if(handle_airspace_entry(A)) // SS220 EDIT: use aircraft airspace instead of normal space transitions
+		return
 	inertial_drift(A)
 
 	if(SSticker.mode)

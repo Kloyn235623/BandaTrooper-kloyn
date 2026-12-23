@@ -145,3 +145,15 @@
 	name = "Type 200/FCV-C Command Light APC"
 	interior_id = "twe_command_apc"
 // SS220 EDIT - END
+
+/datum/map_template/interior/blackfoot
+	name = "blackfoot base"
+	interior_id = "blackfoot"
+
+/datum/map_template/interior/blackfoot_doorgun
+	name = "blackfoot doorgun"
+	interior_id = "blackfoot_doorgun"
+
+/datum/map_template/interior/blackfoot_transport
+	name = "blackfoot transport"
+	interior_id = "blackfoot_transport"

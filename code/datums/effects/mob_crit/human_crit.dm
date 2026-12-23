@@ -3,8 +3,8 @@
 	if(!.)
 		return FALSE
 
-	var/mob/living/carbon/affected_mob = affected_atom
-	if(affected_mob.health > HEALTH_THRESHOLD_CRIT)
+	var/mob/living/carbon/human/affected_mob = affected_atom // SS220 EDIT: access human crit threshold
+	if(affected_mob.health > affected_mob.endurance_crit_threshold()) // SS220 EDIT: match hard crit entry
 		qdel(src)
 		return FALSE
 	// Conscious but down: players can crawl and slowly use things, AI lies stunned

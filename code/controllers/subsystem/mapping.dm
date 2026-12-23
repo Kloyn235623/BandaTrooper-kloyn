@@ -11,6 +11,7 @@ SUBSYSTEM_DEF(mapping)
 	///Name of all shuttles
 	var/list/shuttle_templates = list()
 	var/list/all_shuttle_templates = list()
+	var/list/shuttle_roof_templates = list()
 	///map_id of all tents
 	var/list/tent_type_templates = list()
 
@@ -245,6 +246,7 @@ SUBSYSTEM_DEF(mapping)
 	if(ground_map.override_map)
 		ground_base_path = "data/"
 	Loadground(FailedZs, ground_map.map_name, ground_map.map_path, ground_map.map_file, ground_map.traits, ZTRAITS_GROUND, override_map_path = ground_base_path)
+	add_map_airspace(ground_start, ground_map.map_name, GROUND_MAP) // SS220 EDIT: extend the ground stack with airspace
 
 	if(!ground_map.disable_ship_map)
 		var/datum/map_config/ship_map = configs[SHIP_MAP]
@@ -252,7 +254,9 @@ SUBSYSTEM_DEF(mapping)
 		if(ship_map.override_map)
 			ship_base_path = "data/"
 		INIT_ANNOUNCE("Loading [ship_map.map_name]...")
+		var/first_ship_z = length(z_list) + 1 // SS220 EDIT: track the ship stack boundary
 		Loadship(FailedZs, ship_map.map_name, ship_map.map_path, ship_map.map_file, ship_map.traits, ZTRAITS_MAIN_SHIP, override_map_path = ship_base_path)
+		add_map_airspace(first_ship_z, ship_map.map_name, SHIP_MAP) // SS220 EDIT: extend the ship stack with airspace
 
 	if(LAZYLEN(FailedZs)) //but seriously, unless the server's filesystem is messed up this will never happen
 		var/msg = "RED ALERT! The following map files failed to load: [FailedZs[1]]"
@@ -289,6 +293,7 @@ SUBSYSTEM_DEF(mapping)
 
 	preloadShuttleTemplates()
 	preload_tent_templates()
+	preload_shuttle_roof_templates()
 
 /proc/generateMapList(filename)
 	. = list()
@@ -329,6 +334,11 @@ SUBSYSTEM_DEF(mapping)
 		shuttle_templates[S.shuttle_id] = S
 		all_shuttle_templates[item] = S
 		map_templates[S.shuttle_id] = S
+
+/datum/controller/subsystem/mapping/proc/preload_shuttle_roof_templates()
+	for(var/template in subtypesof(/datum/map_template/shuttle_roof))
+		var/datum/map_template/shuttle_roof/new_shuttle_roof = new template()
+		shuttle_roof_templates[new_shuttle_roof.roof_id] = new_shuttle_roof
 
 /datum/controller/subsystem/mapping/proc/preload_tent_templates()
 	for(var/template in subtypesof(/datum/map_template/tent))

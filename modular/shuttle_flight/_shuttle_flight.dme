@@ -2,3 +2,7 @@
 #include "airlock_support.dm"
 #include "airlock.dm"
 #include "airlock_tests.dm"
+
+#include "airspace.dm"
+#include "mohawk_ramp.dm"
+#include "blackfoot_support.dm"

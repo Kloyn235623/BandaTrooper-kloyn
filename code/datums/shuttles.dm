@@ -140,3 +140,11 @@
 	elevator_network = "garrow_cargo"
 	shuttle_id = MOBILE_SHUTTLE_SHIPMAP_ELEVATOR_CARGO
 	elevator_network = "ArrowCargo"
+
+/datum/map_template/shuttle_roof
+	name = "Base Shuttle Roof"
+	var/roof_id = "change this"
+
+/datum/map_template/shuttle_roof/New()
+	mappath = "maps/shuttles/dropship_[roof_id]_roof.dmm"
+	return ..()

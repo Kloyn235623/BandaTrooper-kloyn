@@ -287,6 +287,7 @@
 /datum/ammo/grenade_container/proc/drop_nade(obj/projectile/P)
 	var/turf/T = get_turf(P)
 	var/obj/item/explosive/grenade/G = new nade_type(T)
+	T.on_throw_end(G)
 	G.visible_message(SPAN_WARNING("\A [G] lands on [T]!"))
 	G.det_time = 0.5 SECONDS
 	G.cause_data = P.weapon_cause_data
@@ -311,6 +312,14 @@
 
 /datum/ammo/grenade_container/tank_glauncher
 	max_range = 8
+
+/datum/ammo/grenade_container/chimera_launcher
+	name = "starburst shell"
+	nade_type = /obj/item/explosive/grenade/high_explosive/starshell
+
+/datum/ammo/grenade_container/doorgun
+	name = "hornet shell"
+	nade_type = /obj/item/explosive/grenade/high_explosive/hornet
 
 /datum/ammo/hugger_container
 	name = "hugger shell"

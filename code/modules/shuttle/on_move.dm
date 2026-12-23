@@ -20,40 +20,41 @@ All ShuttleMove procs go here
 	if(!(. & (MOVE_TURF|MOVE_CONTENTS)))
 		return
 
-// var/shuttle_dir = shuttle.dir
-	for(var/i in contents)
-		var/atom/movable/thing = i
-		SEND_SIGNAL(thing, COMSIG_MOVABLE_SHUTTLE_CRUSH, shuttle)
-		if(ismob(thing))
-			if(isliving(thing))
-				var/mob/living/M = thing
+	for(var/atom/movable/thing as anything in contents)
+		shuttleCrushThing(thing, shuttle)
+
+/turf/proc/shuttleCrushThing(atom/movable/thing, obj/docking_port/mobile/shuttle)
+	SEND_SIGNAL(thing, COMSIG_MOVABLE_SHUTTLE_CRUSH, shuttle)
+	if(ismob(thing))
+		if(isliving(thing))
+			var/mob/living/M = thing
 // if(M.status_flags & INCORPOREAL)
 // continue // Ghost things don't splat
-				if(M.buckled)
-					M.buckled.unbuckle()//M, TRUE)
-				if(M.pulledby)
-					M.pulledby.stop_pulling()
-				M.stop_pulling()
-				M.visible_message(SPAN_WARNING("[shuttle] slams into [M]!"))
-				M.gib()
+			if(M.buckled)
+				M.buckled.unbuckle()//M, TRUE)
+			if(M.pulledby)
+				M.pulledby.stop_pulling()
+			M.stop_pulling()
+			M.visible_message(SPAN_WARNING("[shuttle] slams into [M]!"))
+			M.gib()
 
-		else //non-living mobs shouldn't be affected by shuttles, which is why this is an else
-			if(thing.anchored)
-				// Ordered by most likely:
-				if(istype(thing, /obj/structure/machinery/landinglight))
-					continue
-				if(istype(thing, /obj/docking_port))
-					continue
-				if(istype(thing, /obj/structure/machinery/camera))
-					continue
-				if(istype(thing, /obj/structure/machinery/floodlight/landing/floor))
-					continue
+	else //non-living mobs shouldn't be affected by shuttles, which is why this is an else
+		if(thing.anchored)
+			// Ordered by most likely:
+			if(istype(thing, /obj/structure/machinery/landinglight))
+				return
+			if(istype(thing, /obj/docking_port))
+				return
+			if(istype(thing, /obj/structure/machinery/camera))
+				return
+			if(istype(thing, /obj/structure/machinery/floodlight/landing/floor))
+				return
 
-				// SSshuttle also removes these in remove_ripples, but its timing is weird
-				if(!istype(thing, /obj/effect))
-					log_debug("[shuttle] deleted an anchored [thing]")
+			// SSshuttle also removes these in remove_ripples, but its timing is weird
+			if(!istype(thing, /obj/effect))
+				log_debug("[shuttle] deleted an anchored [thing]")
 
-			qdel(thing)
+		qdel(thing)
 
 // Called on the old turf to move the turf data
 /turf/proc/onShuttleMove(turf/newT, list/movement_force, move_dir)
@@ -77,6 +78,9 @@ All ShuttleMove procs go here
 	var/shuttle_boundary = baseturfs.Find(/turf/baseturf_skipover/shuttle)
 	if(shuttle_boundary)
 		oldT.ScrapeAway(length(baseturfs) - shuttle_boundary + 1)
+		var/turf/turf_above = SSmapping.get_turf_above(oldT)
+		if(turf_above)
+			turf_above.update_vis_contents()
 
 	if(rotation)
 		shuttleRotate(rotation) //see shuttle_rotate.dm
@@ -251,6 +255,13 @@ All ShuttleMove procs go here
 	if(. & MOVE_AREA)
 		. |= MOVE_CONTENTS
 
+/obj/structure/bed/chair/dropship/pilot/afterShuttleMove(turf/oldT, list/movement_force, shuttle_dir, shuttle_preferred_direction, move_dir, rotation)
+	. = ..()
+	if(buckled_mob)
+		buckled_mob.pixel_y = pixel_y
+		buckled_mob.pixel_x = pixel_x
+	handle_rotation()
+
 /*
 /obj/structure/ladder/beforeShuttleMove(turf/newT, rotation, move_mode, obj/docking_port/mobile/moving_dock)
 	. = ..()
@@ -292,3 +303,44 @@ All ShuttleMove procs go here
 	//timer so it only happens once
 	addtimer(CALLBACK(monitor, /datum/proximity_monitor/proc/SetRange, monitor.current_range, TRUE), 0, TIMER_UNIQUE)
 */
+
+/obj/effect/attach_point/fuel/afterShuttleMove(turf/oldT, list/movement_force, shuttle_dir, shuttle_preferred_direction, move_dir, rotation)
+	. = ..()
+	switch(dir)
+		if(NORTH)
+			if(initial(pixel_x))
+				pixel_x = -32
+			else
+				pixel_x = 0
+			pixel_y = 0
+		if(SOUTH)
+			if(initial(pixel_x))
+				pixel_x = 0
+			else
+				pixel_x = -32
+			pixel_y = -8
+		if(EAST)
+			if(initial(pixel_x))
+				pixel_y = 8
+			else
+				pixel_y = -24
+			pixel_x = -6
+		if(WEST)
+			if(initial(pixel_x))
+				pixel_y = -24
+			else
+				pixel_y = 8
+			pixel_x = -26
+	if(installed_equipment)
+		installed_equipment.setDir(dir)
+		installed_equipment.pixel_y = pixel_y
+		installed_equipment.pixel_x = pixel_x
+
+/obj/docking_port/mobile/marine_dropship/multiz/lateShuttleMove(turf/oldT, list/movement_force, move_dir)
+	. = ..()
+	if(is_reserved_level(src.z))
+		for(var/area/our_areas in shuttle_areas)
+			our_areas.set_base_lighting(our_areas.base_lighting_color, 255)
+	else
+		for(var/area/our_areas in shuttle_areas)
+			our_areas.set_base_lighting(our_areas.base_lighting_color, 0)

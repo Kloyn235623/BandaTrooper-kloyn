@@ -16,6 +16,9 @@
 	AddElement(/datum/element/strippable, GLOB.strippable_human_items, TYPE_PROC_REF(/mob/living/carbon/human, should_strip))
 	. = ..()
 
+	maxHealth = endurance_health() // SS220 EDIT: set initial Endurance health
+	health = maxHealth // SS220 EDIT: initialize at full effective health
+	update_cqc_actions() // SS220 EDIT: add initial CQC actions
 	prev_gender = gender // Debug for plural genders
 
 	if(SSticker?.mode?.hardcore)
