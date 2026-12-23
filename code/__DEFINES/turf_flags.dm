@@ -5,6 +5,12 @@
 #define UNUSED_RESERVATION_TURF (1<<1)
 /// If a turf is a reserved turf
 #define RESERVATION_TURF (1<<2)
+#define TURF_DEBRISED (1<<3)
+#define TURF_HULL (1<<4)
+#define TURF_BURNABLE (1<<5)
+#define TURF_BURNT (1<<6)
+#define TURF_BREAKABLE (1<<7)
+#define TURF_BROKEN (1<<8)
 
 //ChangeTurf options to change its behavior
 #define CHANGETURF_DEFER_CHANGE (1<<0)
@@ -13,6 +19,7 @@
 #define CHANGETURF_FORCEOP (1<<2)
 /// A flag for PlaceOnTop to just instance the new turf instead of calling ChangeTurf. Used for uninitialized turfs NOTHING ELSE
 #define CHANGETURF_SKIP (1<<3)
+
 
 // SS220 EDIT - START
 #define TURF_Z_TRANSPARENT_TRAIT "turf_z_transparent"

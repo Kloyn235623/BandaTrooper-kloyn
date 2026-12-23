@@ -55,6 +55,7 @@
 	stamina = new /datum/stamina(src)
 
 /mob/living/carbon/human/Destroy()
+	stop_eyelid_timers() // SS220 EDIT: timer ownership cleanup
 	SSround_recording.recorder.stop_tracking(src)
 	remove_from_all_mob_huds()
 	assigned_equipment_preset = null
@@ -119,6 +120,9 @@
 		if(assigned_squad.secondary_objective)
 			. += "Secondary Objective: [html_decode(assigned_squad.secondary_objective)]"
 	if(GLOB.RoleAuthority ? GLOB.RoleAuthority.is_shipside_role(job, TRUE) : (job in GLOB.ROLES_USCM))
+		. += ""
+		. += "<a href='byond://?MapView=1'>View Tactical Map</a>"
+	else if(istype(assigned_squad, /datum/squad/marine/rust_rat)) // SS220 EDIT: expose Status tacmap to Rust Rat members.
 		. += ""
 		. += "<a href='byond://?MapView=1'>View Tactical Map</a>"
 	if(mobility_aura)
@@ -417,7 +421,7 @@
 						if(stat == DEAD)
 							to_chat(usr, SPAN_NOTICE("You take [src]'s information tag, leaving the ID tag"))
 							DT.dogtag_taken = TRUE
-							DT.icon_state = "dogtag_taken"
+							DT.icon_state = DT.tags_taken_icon
 							var/obj/item/dogtag/D = new(loc)
 							D.fallen_names = list(DT.registered_name)
 							D.fallen_assgns = list(DT.assignment)
@@ -847,6 +851,10 @@
 	if(glasses)
 		number += glasses.eye_protection
 
+	// SS220 EDIT - START: voluntary safety squint from PR13216.
+	if(number == 0 && eyelids_status == EYELID_CLOSED_VOLUNTARILY)
+		return EYE_PROTECTION_FLAVOR
+	// SS220 EDIT - END
 	return number
 
 
@@ -1181,6 +1189,10 @@
 /mob/living/carbon/human/proc/locate_squad_leader(tracker_setting = TRACKER_SL)
 	if(!hud_used)
 		return
+	// SS220 EDIT - START: locate Rust Rat radio targets
+	if(tracker_setting in list(TRACKER_RUST_RAT_HANDLER, TRACKER_RUST_RAT_WARLORD, TRACKER_RUST_RAT_RIGHT_HAND))
+		return locate_rust_rat_member(tracker_setting)
+	// SS220 EDIT - END
 
 	var/mob/living/carbon/human/H
 	var/tracking_suffix = ""

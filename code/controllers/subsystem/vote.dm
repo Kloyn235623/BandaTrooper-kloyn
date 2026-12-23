@@ -146,6 +146,7 @@ SUBSYSTEM_DEF(vote)
 			text += "<br><b>Did not vote:</b> [length(GLOB.clients) - length(voted)]"
 	else
 		text += "<b>Vote Result: Inconclusive - No Votes!</b>"
+	text = varadero_display_vote_result(text) // SS220 EDIT - keep internal remap IDs out of player announcements.
 	log_vote(text)
 	remove_action_buttons()
 	to_chat(world, "<br><font color='purple'>[text]</font>")
@@ -290,7 +291,7 @@ SUBSYSTEM_DEF(vote)
 				var/list/maps = list()
 				for(var/i in config.maplist[GROUND_MAP])
 					var/datum/map_config/VM = config.maplist[GROUND_MAP][i]
-					if(VM.map_file == SSmapping.configs[GROUND_MAP].map_file)
+					if(VM.map_file == SSmapping.configs[GROUND_MAP].map_file && VM.map_path == SSmapping.configs[GROUND_MAP].map_path) // SS220 EDIT - remap is a distinct map
 						continue
 					if(!VM.voteweight)
 						continue
@@ -360,6 +361,7 @@ SUBSYSTEM_DEF(vote)
 		var/text = "[capitalize(mode)] vote started by [initiator]."
 		if(mode == "custom")
 			text += "<br>[question]"
+		text = varadero_display_vote_result(text) // SS220 EDIT - keep internal remap IDs out of player announcements.
 		log_vote(text)
 		var/vp = CONFIG_GET(number/vote_period)
 		SEND_SOUND(world, sound(vote_sound, channel = SOUND_CHANNEL_VOX, volume = vote_sound_vol))
@@ -444,6 +446,7 @@ SUBSYSTEM_DEF(vote)
 
 	.["vote_in_progress"] = mode
 	.["vote_choices"] = choices
+	.["vote_choice_labels"] = varadero_choice_labels() // SS220 EDIT - labels do not change vote keys.
 	.["vote_title"] = question
 
 	. += get_config_restrictions()

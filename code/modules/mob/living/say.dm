@@ -1,4 +1,5 @@
 GLOBAL_LIST_INIT(department_radio_keys, list(
+	":3" = SQUAD_LACN, ".3" = SQUAD_LACN, "#3" = SQUAD_LACN, // SS220 EDIT: source LACN radio prefix
 	":i" = RADIO_CHANNEL_INTERCOM, ".i" = RADIO_CHANNEL_INTERCOM, "#i" = RADIO_CHANNEL_INTERCOM,
 	":h" = RADIO_CHANNEL_DEPARTMENT, ".h" = RADIO_CHANNEL_DEPARTMENT, "#h" = RADIO_CHANNEL_DEPARTMENT,
 	":w" = RADIO_MODE_WHISPER, ".w" = RADIO_MODE_WHISPER, "#w" = RADIO_MODE_WHISPER,
@@ -20,7 +21,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	":o" = RADIO_CHANNEL_COLONY, ".o" = RADIO_CHANNEL_COLONY, "#o" = RADIO_CHANNEL_PMC_CCT,
 	":p" = RADIO_CHANNEL_MP , ".p" = RADIO_CHANNEL_MP , "#p" = RADIO_CHANNEL_PMC_GEN,
 	":q" = RADIO_CHANNEL_ROYAL_MARINE, ".q" = RADIO_CHANNEL_ROYAL_MARINE, "#q" = RADIO_CHANNEL_ROYAL_MARINE,
-	"#r" = RADIO_CHANNEL_YAUTJA, //r .r and :r reserved for Right hand
+	":r" = RADIO_CHANNEL_FREELANCER, ".r" = RADIO_CHANNEL_FREELANCER, "#r" = RADIO_CHANNEL_YAUTJA, // SS220 EDIT: Rust Rat Freelancer radio prefix; keep #r for Yautja
 	":s" = RADIO_CHANNEL_US_ARMY, ".s" = RADIO_CHANNEL_US_ARMY, "#s" = RADIO_CHANNEL_US_ARMY,
 	":t" = RADIO_CHANNEL_INTEL, ".t" = RADIO_CHANNEL_INTEL, "#t" = RADIO_CHANNEL_UPP_KDO,
 	":u" = RADIO_CHANNEL_REQ, ".u" = RADIO_CHANNEL_REQ, "#u" = RADIO_CHANNEL_UPP_GEN,
@@ -34,6 +35,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	":2" = RADIO_CHANNEL_REBEL_UA, ".2" = RADIO_CHANNEL_REBEL_UA, "#2" = RADIO_CHANNEL_REBEL_UA,
 	":3" = RADIO_CHANNEL_REBEL_TWE, ".3" = RADIO_CHANNEL_REBEL_TWE, "#3" = RADIO_CHANNEL_REBEL_TWE,
 	":4" = RADIO_CHANNEL_UPP_RCN, ".4" = RADIO_CHANNEL_UPP_RCN, "#4" = RADIO_CHANNEL_UPP_RCN,
+	"#5" = RADIO_CHANNEL_FREELANCER, // SS220 ADD: Rust Rat Freelancer channel prefix
 	":5" = RADIO_CHANNEL_IASF, ".5" = RADIO_CHANNEL_IASF, "#5" = RADIO_CHANNEL_IASF,
 	//5-9 available, CLF not in use, channels available for overwrite.
 ))
@@ -87,6 +89,11 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	overlays -= speech_bubble
 
 /mob/living/say(message, datum/language/speaking = null, verb="says", alt_name="", italics=0, message_range = GLOB.world_view_size, sound/speech_sound, sound_vol, nolog = 0, message_mode = null, bubble_type = bubble_icon)
+	// SS220 EDIT - START: imported authoritative warning shots force nearby speech to whisper.
+	if(world.time < varadero_hushed_until && !message_mode)
+		message_range = 1
+		verb = "whispers"
+	// SS220 EDIT - END
 	var/turf/T
 
 	if(SEND_SIGNAL(src, COMSIG_LIVING_SPEAK, message, speaking, verb, alt_name, italics, message_range, speech_sound, sound_vol, nolog, message_mode) & COMPONENT_OVERRIDE_SPEAK) return

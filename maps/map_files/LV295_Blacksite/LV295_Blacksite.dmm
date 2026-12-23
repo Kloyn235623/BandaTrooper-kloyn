@@ -176,9 +176,6 @@
 /area/lv295/indoors/maint)
 "aD" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -326,7 +323,6 @@
 /turf/open/floor/plating/icefloor,
 /area/shuttle/elevator2/ground)
 "aY" = (
-/obj/structure/platform,
 /turf/open/floor/prison/floor_plate,
 /area/lv295/outdoors/compound)
 "aZ" = (
@@ -473,9 +469,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_1)
 "bw" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -547,10 +540,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_1)
 "bG" = (
-/obj/structure/platform,
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/platform_decoration{
 	dir = 10;
 	layer = 3.51
@@ -657,12 +646,6 @@
 /turf/open/floor/plating/plating_catwalk/prison,
 /area/lv295/indoors/sublevel_2)
 "bU" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/platform_decoration{
 	dir = 5
 	},
@@ -916,9 +899,6 @@
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "cF" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
@@ -967,9 +947,6 @@
 /turf/open/floor/corsat/marked,
 /area/lv295/indoors/sublevel_3)
 "cM" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	pixel_y = 15
@@ -1229,7 +1206,6 @@
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "dE" = (
-/obj/structure/platform,
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "dF" = (
@@ -1925,12 +1901,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_3)
 "fC" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 9
 	},
@@ -1949,9 +1919,6 @@
 /turf/open/floor/prison/cell_stripe/east,
 /area/lv295/indoors/sublevel_1)
 "fE" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "4-8";
 	pixel_y = -7;
@@ -2041,9 +2008,6 @@
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "fR" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -2070,9 +2034,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "fV" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /turf/open/auto_turf/snow/brown_base/layer3,
 /area/lv295/outdoors/compound)
 "fY" = (
@@ -2394,9 +2355,6 @@
 	dir = 8;
 	light_color = "#dae2ff"
 	},
-/obj/structure/platform{
-	dir = 8
-	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "gW" = (
@@ -2441,10 +2399,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "hc" = (
-/obj/structure/platform{
-	dir = 4
-	},
-/obj/structure/platform,
 /obj/structure/platform_decoration{
 	dir = 6;
 	layer = 3.51
@@ -2700,9 +2654,6 @@
 	light_color = "#dae2ff";
 	dir = 4
 	},
-/obj/structure/platform{
-	dir = 4
-	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "hS" = (
@@ -2735,9 +2686,6 @@
 /turf/open/shuttle/dropship/light_grey_middle,
 /area/lv295/indoors/maint)
 "hW" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2
@@ -2854,7 +2802,6 @@
 /turf/open/floor/corsat/marked,
 /area/lv295/indoors/sublevel_3)
 "iq" = (
-/obj/structure/platform,
 /turf/open/auto_turf/snow/layer0,
 /area/lv295/outdoors/compound)
 "ir" = (
@@ -3073,9 +3020,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "ja" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2
@@ -3104,7 +3048,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/maint)
 "jd" = (
-/obj/structure/platform/stair_cut,
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
 	},
@@ -3268,11 +3211,9 @@
 /obj/structure/prop/invuln/dropship_parts/lifeboat{
 	icon_state = "1,0"
 	},
-/obj/structure/platform,
 /turf/open/floor/plating,
 /area/lv295/indoors/maint)
 "jG" = (
-/obj/structure/platform,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/perspective{
 	dir = 4;
@@ -3346,9 +3287,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_1)
 "jX" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/pipes/standard/simple/hidden/green,
 /turf/open/shuttle/escapepod/floor4,
@@ -3685,7 +3623,6 @@
 	icon_state = "26,1";
 	layer = 2.9
 	},
-/obj/structure/platform,
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
 "la" = (
@@ -3748,7 +3685,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_1)
 "li" = (
-/obj/structure/platform/strata,
 /turf/open/auto_turf/snow/brown_base/layer2,
 /area/lv295/outdoors/compound)
 "lj" = (
@@ -3884,7 +3820,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_1)
 "lM" = (
-/obj/structure/platform,
 /obj/effect/decal/cleanable/dirt,
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
@@ -3965,9 +3900,6 @@
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
 "mb" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
 	},
@@ -3981,9 +3913,6 @@
 /turf/open/floor/plating,
 /area/lv295/outdoors/compound)
 "md" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full"
@@ -3991,7 +3920,6 @@
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
 "mh" = (
-/obj/structure/platform/stair_cut,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/perspective{
 	dir = 4;
@@ -4085,7 +4013,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_1)
 "mw" = (
-/obj/structure/platform,
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
 	},
@@ -4416,11 +4343,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/outdoors/compound)
 "nz" = (
-/obj/structure/platform,
-/obj/structure/platform{
-	dir = 8;
-	layer = 2.8
-	},
 /obj/structure/platform_decoration{
 	dir = 10
 	},
@@ -4597,9 +4519,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_4)
 "oi" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "oj" = (
@@ -4712,9 +4631,6 @@
 /turf/open/floor/almayer/research/containment/corner/east,
 /area/lv295/indoors/sublevel_3)
 "oF" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -4730,10 +4646,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_4)
 "oH" = (
-/obj/structure/platform{
-	dir = 4
-	},
-/obj/structure/platform,
 /obj/structure/platform_decoration{
 	dir = 6
 	},
@@ -4982,10 +4894,6 @@
 /turf/open/floor/corsat/marked,
 /area/lv295/indoors/sublevel_1)
 "py" = (
-/obj/structure/platform,
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 6
 	},
@@ -5009,9 +4917,6 @@
 /turf/open/floor/prison/cell_stripe,
 /area/lv295/indoors/maint)
 "pC" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /turf/open/auto_turf/snow/layer0,
 /area/lv295/outdoors/compound)
 "pD" = (
@@ -5109,9 +5014,6 @@
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_4)
 "pO" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -5234,9 +5136,6 @@
 /turf/open/floor/prison/cell_stripe,
 /area/lv295/indoors/sublevel_1)
 "qi" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2
@@ -5253,7 +5152,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "ql" = (
-/obj/structure/platform,
 /obj/structure/cable/heavyduty{
 	icon_state = "4-8"
 	},
@@ -5344,7 +5242,6 @@
 /turf/open/floor/prison/cell_stripe/east,
 /area/lv295/indoors/maint)
 "qz" = (
-/obj/structure/platform,
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
@@ -5423,10 +5320,6 @@
 /turf/open/floor/plating,
 /area/lv295/outdoors/compound)
 "qO" = (
-/obj/structure/platform{
-	dir = 4
-	},
-/obj/structure/platform,
 /obj/structure/platform_decoration{
 	dir = 6
 	},
@@ -5504,9 +5397,6 @@
 /turf/open/floor/corsat/marked,
 /area/lv295/indoors/sublevel_1)
 "qZ" = (
-/obj/structure/platform/strata{
-	dir = 1
-	},
 /turf/open/auto_turf/snow/brown_base/layer2,
 /area/lv295/outdoors/compound)
 "ra" = (
@@ -5621,9 +5511,6 @@
 /turf/open/floor/plating,
 /area/lv295/outdoors/compound)
 "rv" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2"
 	},
@@ -5723,12 +5610,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_3)
 "rM" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 9
 	},
@@ -5813,9 +5694,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_1)
 "rY" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "4-8";
 	pixel_y = -7
@@ -5824,9 +5702,6 @@
 /area/lv295/indoors/maint)
 "rZ" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -5834,12 +5709,6 @@
 /turf/open/floor/plating,
 /area/lv295/indoors/sublevel_1)
 "sa" = (
-/obj/structure/platform/strata{
-	dir = 1
-	},
-/obj/structure/platform/strata{
-	dir = 4
-	},
 /turf/open/auto_turf/snow/brown_base/layer2,
 /area/lv295/outdoors/compound)
 "sb" = (
@@ -5992,9 +5861,6 @@
 	dir = 8;
 	icon_state = "p_stair_full"
 	},
-/obj/structure/platform/stair_cut{
-	icon_state = "platform_stair_alt"
-	},
 /turf/open/floor/prison,
 /area/lv295/outdoors/compound)
 "sx" = (
@@ -6111,9 +5977,6 @@
 /turf/open/floor/prison/cell_stripe/north,
 /area/lv295/indoors/sublevel_2)
 "sQ" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full"
 	},
@@ -6180,9 +6043,6 @@
 "th" = (
 /obj/structure/prop/invuln/dropship_parts/lifeboat{
 	icon_state = "26,5"
-	},
-/obj/structure/platform{
-	dir = 1
 	},
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
@@ -6619,10 +6479,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_1)
 "uC" = (
-/obj/structure/platform{
-	dir = 8
-	},
-/obj/structure/platform,
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2-4"
 	},
@@ -6744,9 +6600,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/outdoors/compound)
 "uZ" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /turf/open/floor/prison/cell_stripe,
 /area/lv295/outdoors/barrens)
 "vc" = (
@@ -6808,9 +6661,6 @@
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_4)
 "vn" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2;
@@ -7194,7 +7044,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_4)
 "wu" = (
-/obj/structure/platform,
 /turf/open/auto_turf/snow/brown_base/layer3,
 /area/lv295/outdoors/compound)
 "wv" = (
@@ -7264,9 +7113,6 @@
 /turf/open/floor/prison/bright_clean_marked,
 /area/lv295/indoors/sublevel_3)
 "wH" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full"
 	},
@@ -7466,12 +7312,6 @@
 /turf/open/floor/prison/cell_stripe,
 /area/lv295/indoors/sublevel_2)
 "xr" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 9
 	},
@@ -7578,9 +7418,6 @@
 /turf/open/floor/plating/plating_catwalk/prison,
 /area/lv295/indoors/sublevel_2)
 "xG" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
@@ -7913,9 +7750,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_1)
 "yE" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -8106,9 +7940,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/maint)
 "zc" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2
@@ -8168,9 +7999,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "zl" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -8260,9 +8088,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_3)
 "zu" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2
@@ -8330,12 +8155,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_1)
 "zy" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "0-8";
 	pixel_y = -7
@@ -8490,9 +8309,6 @@
 /turf/open/floor/prison/cell_stripe/north,
 /area/lv295/indoors/sublevel_1)
 "zU" = (
-/obj/structure/platform/strata{
-	dir = 4
-	},
 /turf/open/auto_turf/snow/brown_base/layer2,
 /area/lv295/outdoors/compound)
 "zW" = (
@@ -8559,10 +8375,6 @@
 /turf/open/floor/wood,
 /area/lv295/indoors/sublevel_1)
 "Af" = (
-/obj/structure/platform{
-	dir = 8
-	},
-/obj/structure/platform,
 /obj/structure/platform_decoration{
 	dir = 10;
 	layer = 3.51
@@ -8627,10 +8439,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_4)
 "Am" = (
-/obj/structure/platform,
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 6
 	},
@@ -8778,9 +8586,6 @@
 /turf/open/floor/corsat/marked,
 /area/lv295/indoors/sublevel_1)
 "AN" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2
@@ -9104,10 +8909,6 @@
 /turf/open/shuttle/black,
 /area/lv295/indoors/maint)
 "BI" = (
-/obj/structure/platform,
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/platform_decoration{
 	dir = 10;
 	layer = 3.51
@@ -9285,9 +9086,6 @@
 	dir = 4
 	},
 /obj/structure/pipes/standard/simple/hidden/green,
-/obj/structure/platform{
-	dir = 4
-	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "Ch" = (
@@ -9307,9 +9105,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_1)
 "Cl" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/pipes/standard/simple/hidden/green,
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
@@ -9366,9 +9161,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "Cs" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2"
 	},
@@ -9564,7 +9356,6 @@
 /area/lv295/outdoors/compound)
 "Df" = (
 /obj/effect/decal/cleanable/dirt,
-/obj/structure/platform,
 /turf/open/floor/plating,
 /area/lv295/indoors/sublevel_1)
 "Dg" = (
@@ -9613,9 +9404,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_3)
 "Dl" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full"
 	},
@@ -9930,10 +9718,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "En" = (
-/obj/structure/platform/strata{
-	dir = 4
-	},
-/obj/structure/platform/strata,
 /turf/open/auto_turf/snow/brown_base/layer2,
 /area/lv295/outdoors/compound)
 "Eo" = (
@@ -9981,12 +9765,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_4)
 "Ew" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 9
 	},
@@ -10048,9 +9826,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_1)
 "EE" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
 "EF" = (
@@ -10067,10 +9842,6 @@
 /turf/open/floor/almayer/plating/northeast,
 /area/lv295/indoors/sublevel_1)
 "EG" = (
-/obj/structure/platform,
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/platform_decoration{
 	dir = 10
 	},
@@ -10137,9 +9908,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_4)
 "ET" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
@@ -10221,12 +9989,6 @@
 /turf/open/floor/prison/cell_stripe/east,
 /area/lv295/indoors/sublevel_1)
 "Fi" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 9
 	},
@@ -10268,9 +10030,6 @@
 /turf/open/floor/prison/cell_stripe/west,
 /area/lv295/indoors/maint)
 "Fo" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /turf/open/auto_turf/snow/layer0,
 /area/lv295/outdoors/compound)
 "Fp" = (
@@ -10297,9 +10056,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_4)
 "Ft" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /turf/open/auto_turf/snow/brown_base/layer3,
 /area/lv295/outdoors/compound)
 "Fu" = (
@@ -10349,12 +10105,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_3)
 "Fz" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 9
 	},
@@ -10450,9 +10200,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_2)
 "FP" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full"
 	},
@@ -10509,10 +10256,6 @@
 /turf/open/floor/prison/floor_marked/southwest,
 /area/lv295/outdoors/compound)
 "FX" = (
-/obj/structure/platform{
-	dir = 8;
-	layer = 2.8
-	},
 /turf/open/floor/prison/cell_stripe/east,
 /area/lv295/outdoors/compound)
 "FY" = (
@@ -10580,10 +10323,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_2)
 "Gg" = (
-/obj/structure/platform/strata{
-	dir = 4
-	},
-/obj/structure/platform/strata,
 /obj/item/lightstick/red/spoke/planted{
 	pixel_y = 13;
 	pixel_x = -4
@@ -10857,9 +10596,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_3)
 "Ha" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2"
 	},
@@ -11171,9 +10907,6 @@
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_4)
 "HO" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 5
 	},
@@ -11207,10 +10940,6 @@
 /turf/open/floor/plating/plating_catwalk/prison,
 /area/lv295/indoors/sublevel_1)
 "HS" = (
-/obj/structure/platform,
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 6
 	},
@@ -11392,9 +11121,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_4)
 "Ip" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "4-8";
 	pixel_y = -7;
@@ -11458,9 +11184,6 @@
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "Iw" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2"
 	},
@@ -11671,9 +11394,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "Jb" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /turf/open/floor/prison/floor_plate,
 /area/lv295/outdoors/barrens)
 "Jc" = (
@@ -11687,9 +11407,6 @@
 "Jd" = (
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
-	},
-/obj/structure/platform{
-	dir = 1
 	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
@@ -11706,9 +11423,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_2)
 "Jf" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2
@@ -11840,7 +11554,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_2)
 "Jy" = (
-/obj/structure/platform/stair_cut,
 /obj/structure/stairs/perspective{
 	dir = 4;
 	icon_state = "p_stair_full"
@@ -11874,9 +11587,6 @@
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "JF" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full"
 	},
@@ -11954,9 +11664,6 @@
 /turf/open/floor/corsat/marked,
 /area/lv295/indoors/sublevel_1)
 "JR" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
@@ -11979,18 +11686,12 @@
 /turf/open/floor/wood/ship,
 /area/lv295/indoors/sublevel_2)
 "JW" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full"
 	},
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
 "JZ" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "4-8";
 	pixel_y = -7
@@ -12171,10 +11872,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "Kz" = (
-/obj/structure/platform{
-	dir = 8;
-	layer = 2.8
-	},
 /turf/open/floor/prison/floor_plate,
 /area/lv295/outdoors/compound)
 "KA" = (
@@ -12385,10 +12082,6 @@
 /turf/open/floor/corsat/marked,
 /area/lv295/indoors/sublevel_2)
 "Lk" = (
-/obj/structure/platform,
-/obj/structure/platform/strata{
-	dir = 4
-	},
 /turf/open/floor/prison/cell_stripe/north,
 /area/lv295/outdoors/compound)
 "Ll" = (
@@ -12489,7 +12182,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_4)
 "LB" = (
-/obj/structure/platform,
 /obj/structure/stairs/perspective{
 	dir = 4;
 	icon_state = "p_stair_full"
@@ -12537,12 +12229,6 @@
 /turf/open/floor/plating,
 /area/lv295/outdoors/compound)
 "LI" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/platform_decoration{
 	dir = 9;
 	layer = 3.51
@@ -12690,12 +12376,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_4)
 "Mi" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform/strata{
-	dir = 4
-	},
 /turf/open/auto_turf/snow/brown_base/layer3,
 /area/lv295/outdoors/compound)
 "Mj" = (
@@ -12704,10 +12384,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "Ml" = (
-/obj/structure/platform{
-	dir = 4
-	},
-/obj/structure/platform,
 /obj/structure/platform_decoration{
 	dir = 6
 	},
@@ -12792,10 +12468,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "Mv" = (
-/obj/structure/platform{
-	dir = 4;
-	layer = 2.8
-	},
 /turf/open/floor/prison/cell_stripe/west,
 /area/lv295/outdoors/barrens)
 "Mw" = (
@@ -12951,7 +12623,6 @@
 /turf/open/floor/prison/cell_stripe,
 /area/lv295/indoors/sublevel_2)
 "MR" = (
-/obj/structure/platform,
 /obj/structure/cable/heavyduty{
 	icon_state = "4-8";
 	pixel_x = -21
@@ -12994,17 +12665,11 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_1)
 "MW" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /turf/open/auto_turf/snow/layer0,
 /area/lv295/outdoors/compound)
 "MX" = (
 /obj/structure/prop/invuln/dropship_parts/lifeboat{
 	icon_state = "1,6"
-	},
-/obj/structure/platform{
-	dir = 1
 	},
 /turf/open/floor/plating,
 /area/lv295/indoors/maint)
@@ -13115,9 +12780,6 @@
 /turf/open/floor/plating,
 /area/lv295/outdoors/compound)
 "Nt" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -13178,9 +12840,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_1)
 "NC" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full"
 	},
@@ -13520,9 +13179,6 @@
 	light_color = "#dae2ff"
 	},
 /obj/structure/pipes/standard/simple/hidden/green,
-/obj/structure/platform{
-	dir = 8
-	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "Oz" = (
@@ -13603,9 +13259,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_1)
 "OM" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2
@@ -13733,9 +13386,6 @@
 	},
 /area/lv295/indoors/maint)
 "Pn" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2"
 	},
@@ -13890,7 +13540,6 @@
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "PU" = (
-/obj/structure/platform,
 /obj/structure/cable/heavyduty{
 	icon_state = "4-8"
 	},
@@ -14215,9 +13864,6 @@
 /area/lv295/indoors/maint)
 "QS" = (
 /obj/structure/pipes/standard/simple/hidden/green,
-/obj/structure/platform{
-	dir = 8
-	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "QT" = (
@@ -14315,12 +13961,6 @@
 /turf/open/floor/strata/white_cyan1/east,
 /area/lv295/indoors/sublevel_3)
 "Ri" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/platform_decoration{
 	dir = 5
 	},
@@ -14361,9 +14001,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_3)
 "Ro" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2"
 	},
@@ -14465,9 +14102,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/surface_lab)
 "RD" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
 "RE" = (
@@ -14517,9 +14151,6 @@
 /turf/open/floor/strata/white_cyan1,
 /area/lv295/indoors/sublevel_4)
 "RL" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full"
@@ -14533,9 +14164,6 @@
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
 	},
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/structure/platform_decoration{
 	dir = 4
 	},
@@ -14545,9 +14173,6 @@
 /turf/closed/wall/strata_outpost/reinforced/hull,
 /area/lv295/oob)
 "RQ" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/pipes/standard/simple/hidden/green,
 /turf/open/shuttle/escapepod/floor4,
@@ -14636,9 +14261,6 @@
 /turf/open_space,
 /area/tyrargo/indoors/engineering/upper)
 "Sc" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /turf/open/auto_turf/snow/brown_base/layer2,
 /area/lv295/outdoors/compound)
 "Sd" = (
@@ -14853,9 +14475,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_4)
 "SH" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
 	},
@@ -15309,9 +14928,6 @@
 /area/lv295/indoors/surface_lab)
 "TZ" = (
 /obj/structure/pipes/standard/simple/hidden/green,
-/obj/structure/platform{
-	dir = 4
-	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "Ua" = (
@@ -15333,7 +14949,6 @@
 /turf/open/floor/prison/kitchen,
 /area/lv295/indoors/sublevel_1)
 "Uc" = (
-/obj/structure/platform/stair_cut,
 /obj/structure/cable/heavyduty{
 	icon_state = "4-8";
 	pixel_y = -7
@@ -15375,9 +14990,6 @@
 "Uk" = (
 /obj/structure/machinery/light/double/blue{
 	light_color = "#dae2ff";
-	dir = 4
-	},
-/obj/structure/platform{
 	dir = 4
 	},
 /turf/open/floor/strata/white_cyan2,
@@ -15539,7 +15151,6 @@
 /turf/open/floor/plating/plating_catwalk/prison,
 /area/lv295/indoors/sublevel_2)
 "UF" = (
-/obj/structure/platform/stair_cut,
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 4
 	},
@@ -15627,9 +15238,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_2)
 "US" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/pipes/standard/simple/hidden/green,
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
@@ -15866,15 +15474,9 @@
 /obj/structure/pipes/standard/simple/hidden/green{
 	dir = 10
 	},
-/obj/structure/platform{
-	dir = 4
-	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "VL" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
 "VN" = (
@@ -15884,9 +15486,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/maint)
 "VO" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /turf/open/floor/strata/white_cyan2,
 /area/lv295/indoors/sublevel_3)
 "VQ" = (
@@ -16069,7 +15668,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_3)
 "Ww" = (
-/obj/structure/platform,
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
 "Wx" = (
@@ -16107,10 +15705,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_2)
 "WB" = (
-/obj/structure/platform,
-/obj/structure/platform{
-	dir = 1
-	},
 /turf/open/auto_turf/snow/brown_base/layer3,
 /area/lv295/outdoors/compound)
 "WC" = (
@@ -16340,9 +15934,6 @@
 /turf/open/floor/prison,
 /area/lv295/indoors/sublevel_1)
 "Xm" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/stairs/perspective{
 	icon_state = "p_stair_full";
 	dir = 1
@@ -16397,7 +15988,7 @@
 "Xs" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/surface/table/almayer,
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /turf/open/floor/prison/kitchen,
 /area/lv295/indoors/sublevel_1)
 "Xt" = (
@@ -16528,7 +16119,6 @@
 	dir = 8;
 	icon_state = "p_stair_full"
 	},
-/obj/structure/platform,
 /turf/open/floor/prison,
 /area/lv295/outdoors/compound)
 "XU" = (
@@ -16589,9 +16179,6 @@
 /turf/closed/wall/almayer/white/hull,
 /area/lv295/indoors/sublevel_3)
 "Yd" = (
-/obj/structure/platform{
-	dir = 4
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	pixel_y = -6
@@ -16671,7 +16258,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/maint)
 "Yn" = (
-/obj/structure/platform,
 /turf/open/floor/prison/cell_stripe/north,
 /area/lv295/outdoors/compound)
 "Yo" = (
@@ -16913,12 +16499,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/outdoors/compound)
 "YX" = (
-/obj/structure/platform{
-	dir = 1
-	},
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/platform_decoration{
 	dir = 5;
 	layer = 3.51
@@ -16927,9 +16507,6 @@
 /turf/open/shuttle/escapepod/floor4,
 /area/lv295/indoors/maint)
 "YY" = (
-/obj/structure/platform{
-	dir = 1
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "4-8";
 	pixel_y = -7
@@ -16951,20 +16528,9 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/sublevel_3)
 "Zb" = (
-/obj/structure/platform{
-	dir = 8;
-	layer = 2.8
-	},
-/obj/structure/platform{
-	dir = 4;
-	layer = 2.8
-	},
 /turf/open/auto_turf/snow/brown_base/layer3,
 /area/lv295/outdoors/compound)
 "Zc" = (
-/obj/structure/platform{
-	dir = 8
-	},
 /obj/structure/cable/heavyduty{
 	icon_state = "1-2";
 	layer = 2
@@ -17286,10 +16852,6 @@
 /turf/open/floor/prison/floor_plate,
 /area/lv295/indoors/surface_lab)
 "ZW" = (
-/obj/structure/platform{
-	dir = 4;
-	layer = 2.8
-	},
 /turf/open/floor/prison/floor_plate,
 /area/lv295/outdoors/barrens)
 "ZX" = (

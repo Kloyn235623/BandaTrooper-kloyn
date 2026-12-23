@@ -1248,6 +1248,10 @@ can cause issues with ammo types getting mixed up during the burst.
 
 /obj/item/weapon/gun/shotgun/pump/Initialize(mapload, spawn_empty)
 	. = ..()
+	// SS220 EDIT - original New Varadero choke, preserving this gun's existing attachment list.
+	if(!isnull(attachable_allowed))
+		attachable_allowed = attachable_allowed.Copy()
+		attachable_allowed |= /obj/item/attachable/shotgun_choke
 	pump_delay = FIRE_DELAY_TIER_8
 	additional_fire_group_delay += pump_delay
 

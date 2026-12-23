@@ -1129,6 +1129,7 @@ GLOBAL_LIST_INIT(apc_wire_descriptions, flatten_numeric_alist(alist(
 	var/perapc = 0
 	if(terminal && terminal.powernet)
 		perapc = terminal.powernet.perapc
+	perapc += varadero_generated_power() // SS220 EDIT: original portable generators supply their local APC.
 
 	if(debug)
 		log_debug( "Status: [main_status] - Excess: [excess] - Last Equip: [lastused_equip] - Last Light: [lastused_light]")
@@ -1146,6 +1147,8 @@ GLOBAL_LIST_INIT(apc_wire_descriptions, flatten_numeric_alist(alist(
 		var/power_drawn = 0
 		if(avail())
 			power_drawn = add_load(target_draw) //Get some power from the powernet
+
+		power_drawn += min(max(0, target_draw - power_drawn), varadero_generated_power()) // SS220 EDIT: consume local generator output before the cell.
 
 		//Figure out how much power is left over after meeting demand
 		power_excess = power_drawn - lastused_total

@@ -32995,7 +32995,7 @@
 /area/corsat/sigma/south/engineering)
 "qRl" = (
 /obj/structure/surface/table/almayer,
-/obj/item/book/manual/chef_recipes,
+/obj/item/chef_recipes,
 /turf/open/floor/corsat/sterileplate,
 /area/corsat/gamma/kitchen)
 "qRm" = (

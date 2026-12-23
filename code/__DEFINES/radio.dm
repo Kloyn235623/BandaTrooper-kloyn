@@ -74,6 +74,9 @@
 #define RADIO_CHANNEL_PMC_CCT "PMC CCT"
 #define RADIO_CHANNEL_WY_WO "SpecOps"
 
+//Hyperdyne Comms
+#define RADIO_CHANNEL_HYPERDYNE "Hyperdyne"
+
 //Listening Devices
 #define RADIO_CHANNEL_BUG_A "Listening Device A"
 #define RADIO_CHANNEL_BUG_B "Listening Device B"
@@ -86,6 +89,7 @@
 #define RADIO_CHANNEL_IASF "IASF"
 #define RADIO_CHANNEL_CIA "CIA"
 #define RADIO_CHANNEL_MERC "Mercenaries"
+#define RADIO_CHANNEL_FREELANCER "Freelancer" // SS220 ADD: dedicated Rust Rat radio channel
 #define RADIO_CHANNEL_fil "FIL"
 
 #define RADIO_CHANNEL_YAUTJA "Yautja"

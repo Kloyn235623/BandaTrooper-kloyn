@@ -30,4 +30,5 @@
 			new_data.ckey = M.mind.ckey
 		new_data.role = M.get_role_name()
 		new_data.faction = M.faction
+		GLOB.ref_mob_to_last_cause_data_time[new_data.weak_mob.reference] = world.time // SS220 EDIT: source CMTV combat weighting
 	return new_data

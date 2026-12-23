@@ -204,6 +204,13 @@
 //=======================================================================\\
 
 GLOBAL_LIST_INIT(allowed_helmet_items, list(
+	// SS220 EDIT - START: PR12387 packet garb in the native helmet storage API.
+	/obj/item/storage/fancy/cigarettes/belomor = "helmet_cig_belomor",
+	/obj/item/storage/fancy/cigarettes/red_star = "helmet_cig_redstar",
+	/obj/item/storage/fancy/cigarettes/air_force_one = "helmet_cig_elite",
+	/obj/item/storage/fancy/cigarettes/camel = "helmet_cig_camel",
+	/obj/item/storage/fancy/cigarettes/laika = "helmet_cig_laikapacket",
+	// SS220 EDIT - END
 	// TOBACCO-RELATED
 	/obj/item/tool/lighter/random = HELMET_GARB_RELAY_ICON_STATE,
 	/obj/item/tool/lighter/zippo = HELMET_GARB_RELAY_ICON_STATE,
@@ -217,7 +224,6 @@ GLOBAL_LIST_INIT(allowed_helmet_items, list(
 	/obj/item/storage/fancy/cigarettes/arcturian_ace = HELMET_GARB_RELAY_ICON_STATE,
 	/obj/item/storage/fancy/cigarettes/spirit = HELMET_GARB_RELAY_ICON_STATE,
 	/obj/item/storage/fancy/cigarettes/spirit/yellow = HELMET_GARB_RELAY_ICON_STATE,
-	/obj/item/storage/fancy/cigarettes/laika = HELMET_GARB_RELAY_ICON_STATE,
 	/obj/item/storage/fancy/cigarettes/lucky_strikes_4 = HELMET_GARB_RELAY_ICON_STATE,
 	/obj/item/storage/fancy/cigar/matchbook = HELMET_GARB_RELAY_ICON_STATE,
 	/obj/item/clothing/mask/cigarette/cigar = HELMET_GARB_RELAY_ICON_STATE,
@@ -2439,3 +2445,38 @@ GLOBAL_LIST_INIT(allowed_helmet_items, list(
 	item_state = "s_ghillie_coif"
 	flags_atom = NO_SNOW_TYPE|NO_NAME_OVERRIDE
 	min_cold_protection_temperature = ICE_PLANET_MIN_COLD_PROT
+/obj/item/clothing/head/helmet/marine/veteran/clf/riot
+	name = "\improper repainted RC6 helmet"
+	desc = "A Riot Control 6 helmet that has been repainted with a darker color scheme, and has been modified by its user. This custom model is used by the few professional members of the Colonial Liberation Front."
+	icon_state = "clf_riot"
+/obj/item/clothing/head/helmet/marine/veteran/royal_marine/medic
+	name = "\improper L5A2 ballistic medic helmet"
+	desc = "A High-cut ballistic helmet. Designed by Lindenthal-Ehrenfeld Militärindustrie it is intended to be used by Royal Marines Commando as part of the kestrel armour system. This one comes with an advanced medical HUD and a dark-green patch on the back, denoting that the wearer is a corpsman."
+	icon_state = "rmc_helm_medic"
+	item_state = "rmc_helm_medic"
+	built_in_visors = list(new /obj/item/device/helmet_visor/medical/advanced)
+	start_down_visor_type = /obj/item/device/helmet_visor/medical/advanced
+/obj/item/clothing/head/helmet/marine/veteran/abyssal_security
+	name = "security helmet"
+	desc = "Standard issue helmet issued to Con-Am security forces."
+	icon_state = "sec_helmet"
+	item_state = "sec_helmet"
+	flags_inv_hide = HIDETOPHAIR
+/obj/item/clothing/head/helmet/marine/veteran/upp/army
+	name = "\improper 6B77 combat helmet"
+	desc = "An older version of the UPP Army's 6B82 combat helmet, still worn by certain units on planets the UPP deems less important."
+	icon_state = "upp_army_helmet"
+
+/obj/item/clothing/head/helmet/marine/veteran/upp/sof // SS220 EDIT: add the UPP SOF helmet referenced by the Sorokyne survivor kit.
+	name = "\\improper CCC5-L composite helmet"
+	desc = "A UPP composite combat helmet with integrated communications and rebreather support."
+	icon_state = "sof_helmet"
+	armor_melee = CLOTHING_ARMOR_MEDIUMHIGH
+	armor_bullet = CLOTHING_ARMOR_HIGH
+	armor_energy = CLOTHING_ARMOR_MEDIUM
+	armor_bio = CLOTHING_ARMOR_MEDIUMHIGH
+	armor_bomb = CLOTHING_ARMOR_MEDIUM
+	armor_rad = CLOTHING_ARMOR_MEDIUM
+	armor_internaldamage = CLOTHING_ARMOR_HIGH
+	flags_inventory = COVEREYES|COVERMOUTH|BLOCKSHARPOBJ|ALLOWINTERNALS|BLOCKGASEFFECT|ALLOWREBREATH|ALLOWCPR
+	flags_inv_hide = HIDEEARS|HIDEALLHAIR

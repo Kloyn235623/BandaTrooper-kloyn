@@ -116,8 +116,13 @@
 #define ORDER_FOCUS_MAX_LEVEL   50
 
 //Human Overlays Indexes used in update_icons/////////
-#define BODYPARTS_LAYER 42
-#define DAMAGE_LAYER 41
+// SS220 EDIT - START: independent eye overlay from PR13216.
+//#define BODYPARTS_LAYER 42
+//#define DAMAGE_LAYER 41
+#define BODYPARTS_LAYER 43
+#define DAMAGE_LAYER 42
+#define EYES_LAYER 41
+// SS220 EDIT - END
 
 #define UNDERWEAR_LAYER 40
 #define UNDERSHIRT_LAYER 39
@@ -177,7 +182,8 @@
 /// If you're hit by an acid DoT
 #define EFFECTS_LAYER 1
 
-#define TOTAL_LAYERS 42
+//#define TOTAL_LAYERS 42
+#define TOTAL_LAYERS 43 // SS220 EDIT: eyelid overlay slot
 //////////////////////////////////
 
 //Synthetic Defines
@@ -216,3 +222,30 @@
 #define RELIGION_AGNOSTICISM "Agnostic"
 
 #define MAXIMUM_DROPPED_OBJECTS_REMEMBERED 2
+
+//--- body 'cosmetic' stuff ---//
+
+#define BODY_TYPE_NOMUSCLE "No Muscles"
+/// default body type
+#define BODY_TYPE_LEAN "Lean"
+#define BODY_TYPE_RIPPED "Ripped"
+
+#define BODY_SIZE_THIN "Thin"
+/// default body size
+#define BODY_SIZE_AVERAGE "Average"
+#define BODY_SIZE_LARGE "Large"
+
+/// default skin color
+#define SKIN_COLOR_PALE2 "Pale 2"
+
+//--- end ---//
+
+// SS220 EDIT - START: eyelid state contract.
+#define EYELID_OPEN "open"
+#define EYELID_CLOSED "closed"
+#define EYELID_CLOSED_VOLUNTARILY "closed_voluntarily"
+#define EYELID_SWITCH "switch"
+#define EYELID_FLAYED "flayed"
+#define EYELID_BLINK_CLOSED_TIME (0.15 SECONDS)
+#define EYELID_BLINK_OPEN_BASE 3
+// SS220 EDIT - END

@@ -45,7 +45,10 @@
 
 /datum/food_processor_process/meat
 	input = /obj/item/reagent_container/food/snacks/meat
-	output = /obj/item/reagent_container/food/snacks/rawmeatball
+// SS220 EDIT - START
+// 	output = /obj/item/reagent_container/food/snacks/rawmeatball
+	output = /obj/item/reagent_container/food/snacks/meat/ground_meat
+// SS220 EDIT - END
 
 /datum/food_processor_process/carpmeat
 	input = /obj/item/reagent_container/food/snacks/carpmeat

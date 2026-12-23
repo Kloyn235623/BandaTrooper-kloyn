@@ -172,6 +172,7 @@
 		return
 
 	var/medic_message = pick("Corpsman!", "Doc!", "Help!")
+	medic_message = ru_emote_message(medic_message) // SS220 EDIT: localize overhead call
 	user.langchat_speech(medic_message, group, GLOB.all_languages, skip_language_check = TRUE, animation_style = LANGCHAT_FAST_POP, additional_styles = list("langchat_bolded"))
 
 /datum/emote/living/carbon/human/moan
@@ -221,6 +222,8 @@
 	if(!.)
 		return FALSE
 
+	var/mob/living/carbon/human/human_user = user
+	human_user.move_eyelids(EYELID_CLOSED, 0.1, 4) // SS220 EDIT: pain blinking
 	user.show_speech_bubble("pain")
 
 /datum/emote/living/carbon/human/pain/run_langchat(mob/user, group)
@@ -228,6 +231,7 @@
 		return
 
 	var/pain_message = pick("OW!!", "AGH!!", "ARGH!!", "OUCH!!", "ACK!!", "OUF!")
+	pain_message = ru_emote_message(pain_message) // SS220 EDIT: localize overhead cry
 	user.langchat_speech(pain_message, group, GLOB.all_languages, skip_language_check = TRUE, animation_style = LANGCHAT_FAST_POP, additional_styles = list("langchat_yell"))
 /datum/emote/living/carbon/human/salute
 	key = "salute"
@@ -273,6 +277,7 @@
 		return
 
 	var/scream_message = pick("FUCK!!!", "AGH!!!", "ARGH!!!", "AAAA!!!", "HGH!!!", "NGHHH!!!", "NNHH!!!", "SHIT!!!")
+	scream_message = ru_emote_message(scream_message) // SS220 EDIT: localize overhead scream
 	user.langchat_speech(scream_message, group, GLOB.all_languages, skip_language_check = TRUE, animation_style = LANGCHAT_PANIC_POP, additional_styles = list("langchat_yell"))
 
 /datum/emote/living/carbon/human/shakehead

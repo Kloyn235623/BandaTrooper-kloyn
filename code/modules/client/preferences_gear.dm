@@ -5,6 +5,7 @@ GLOBAL_LIST_EMPTY_TYPED(gear_datums_by_name, /datum/gear)
 	var/datum/gear/G
 	for(var/gear_type in subtypesof(/datum/gear))
 		G = new gear_type()
+		G.allowed_origins = null // SS220 EDIT: all loadout gear is available to every faction
 		if(!G.display_name)
 			continue //Skipping parent types that are not actual items.
 		if(!G.category)
@@ -975,7 +976,15 @@ GLOBAL_LIST_EMPTY_TYPED(gear_datums_by_name, /datum/gear)
 	display_name = "Hyperdyne Corporation patch"
 	path = /obj/item/clothing/accessory/patch/loadout/hyperdyne_patch
 
-/datum/gear/patch/miscellaneous/hyperdyne
+/datum/gear/patch/miscellaneous/seegson_patch
+	display_name = "Seegson Conglomerate patch"
+	path = /obj/item/clothing/accessory/patch/seegson_patch
+
+/datum/gear/patch/miscellaneous/lasalle_patch
+	display_name = "Lasalle Bionational patch"
+	path = /obj/item/clothing/accessory/patch/lasalle_patch_alt
+
+/datum/gear/patch/miscellaneous/brazilian_patch
 	display_name = "Brazilian flag patch"
 	path = /obj/item/clothing/accessory/patch/brazil
 

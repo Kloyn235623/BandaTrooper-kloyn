@@ -62,6 +62,9 @@
 #define MOB_HUD_FACTION_IASF 27
 #define MOB_HUD_FACTION_LB 28 // SS220 EDIT: Fire Colony Lasalle survivor HUD
 #define MOB_HUD_MYCOTOXIN 29
+#define MOB_HUD_FACTION_HC 30 // SS220 EDIT: Hyperdyne faction HUD without colliding with local factions.
+#define MOB_HUD_FACTION_PAP 31 // SS220 EDIT: People's Armed Police HUD without colliding with local factions.
+#define MOB_HUD_FACTION_FREELANCER 32 // SS220 EDIT: Rust Rat squad HUD.
 
 //for SL/FTL/LZ targeting on locator huds
 #define TRACKER_SL "track_sl"
@@ -72,6 +75,9 @@
 #define TRACKER_CMP "track_cmp"
 #define TRACKER_CL "track_cl"
 #define TRACKER_PLTCO "track_pltco"
+#define TRACKER_RUST_RAT_HANDLER "track_rr_handler" // SS220 EDIT: Rust Rat headset targets.
+#define TRACKER_RUST_RAT_WARLORD "track_rr_warlord"
+#define TRACKER_RUST_RAT_RIGHT_HAND "track_rr_right_hand"
 
 #define TRACKER_ASL "_asl" // A-Section Leader
 #define TRACKER_BSL "_bsl" // B-Section Leader
@@ -96,3 +102,5 @@
 
 //These are used to manage the same HUD having multiple sources
 #define HUD_SOURCE_ADMIN "admin"
+
+#define MOB_HUD_FACTION_LACN 33 // SS220 EDIT: separate LACN HUD without renumbering existing slots.

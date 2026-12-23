@@ -396,6 +396,11 @@
 		mob_icon = item_icons[slot]
 	else
 		mob_icon = GLOB.default_onmob_icons[slot]
+	// SS220 EDIT - exact original inhand resources for imported survivor equipment.
+	if(slot == WEAR_L_HAND || slot == WEAR_R_HAND)
+		var/original_hand_icon = varadero_original_hand(slot, mob_state)
+		if(original_hand_icon)
+			mob_icon = original_hand_icon
 
 	var/image/overlay_img
 

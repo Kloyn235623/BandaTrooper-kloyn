@@ -173,7 +173,7 @@
 	else
 		icon_state = icon_tray
 
-/obj/structure/morgue_tray/clean_blood()
+/obj/structure/morgue_tray/clean_blood(cleaning_reagent) // SS220 EDIT
 	bloody = FALSE
 	update_icon()
 	. = ..()
@@ -285,6 +285,7 @@
 /obj/structure/morgue/sarcophagus
 	name = "sarcophagus"
 	desc = "Used to store fallen warriors."
+	icon = 'icons/obj/structures/props/hunter/sarcophagus.dmi'
 	icon_state = "sarcophagus1"
 	morgue_type = "sarcophagus"
 	tray_path = /obj/structure/morgue_tray/sarcophagus
@@ -296,6 +297,7 @@
  */
 
 /obj/structure/morgue_tray/sarcophagus
+	icon = 'icons/obj/structures/props/hunter/sarcophagus.dmi'
 	name = "sarcophagus tray"
 	desc = "Apply corpse before closing."
 	icon_state = "sarcomat"

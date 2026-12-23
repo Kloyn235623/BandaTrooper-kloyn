@@ -304,6 +304,8 @@
 	if(on_fire)
 		msg += SPAN_WARNING("[t_He] [t_is] on fire!\n")
 
+	if(eyelids_status == EYELID_CLOSED_VOLUNTARILY && !((head?.flags_inv_hide | wear_mask?.flags_inv_hide | glasses?.flags_inv_hide) & HIDEEYES)) // SS220 EDIT: visible closed eyes
+		msg += "[t_He] закрывает глаза.\n"
 	var/list/wound_flavor_text = list()
 	var/list/is_destroyed = list()
 	var/list/is_bleeding = list()
@@ -583,6 +585,8 @@
 		if(skillcheck(user, SKILL_MEDICAL, SKILL_MEDICAL_MEDIC) && locate(/obj/item/clothing/accessory/stethoscope) in human_user.w_uniform)
 			temp_msg += " <a href='byond://?src=\ref[src];use_stethoscope=1'>\[Use Stethoscope\]</a>"
 		msg += "\n<span class = 'deptradio'>Medical actions: [temp_msg]\n"
+
+	msg += gum_examine_face() // SS220 EDIT
 
 	var/flavor = print_flavor_text()
 	if(flavor)

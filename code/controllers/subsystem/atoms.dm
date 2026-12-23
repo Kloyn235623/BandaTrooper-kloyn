@@ -68,6 +68,8 @@ SUBSYSTEM_DEF(atoms)
 		if(QDELETED(A))
 			continue
 		A.LateInitialize()
+		if(!QDELETED(A))
+			A.varadero_finish_initialize() // SS220 EDIT - late-loaded source map art.
 
 	#ifdef TESTING
 	testing("Late initialized [length(late_loaders)] atoms")
@@ -127,6 +129,8 @@ SUBSYSTEM_DEF(atoms)
 	#endif
 
 	var/result = A.Initialize(arglist(arguments))
+	if(!QDELETED(A))
+		A.varadero_finish_initialize() // SS220 EDIT - source remap art is isolated from shared assets.
 
 	#ifdef UNIT_TESTS
 	if(start_tick != world.time)

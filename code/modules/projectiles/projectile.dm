@@ -122,6 +122,8 @@
 	_AddElement(entry)
 
 /obj/projectile/proc/give_bullet_traits(obj/projectile/to_give)
+	// SS220 EDIT - New Varadero choke modifiers belong to each projectile, never shared ammunition.
+	varadero_copy_pellet_modifiers(to_give)
 	for(var/list/entry in bullet_traits)
 		to_give.apply_bullet_trait(entry.Copy())
 
@@ -381,9 +383,10 @@
 		return TRUE
 
 	// Process on move effects
-	if(distance_travelled == floor(ammo.max_range / 2))
+	// SS220 EDIT - scoped projectile range, leaving shared ammunition unchanged.
+	if(distance_travelled == floor((ammo.max_range + varadero_range_add) / 2))
 		ammo.do_at_half_range(src)
-	if(distance_travelled >= ammo.max_range)
+	if(distance_travelled >= ammo.max_range + varadero_range_add) // SS220 EDIT - scoped projectile range
 		ammo.do_at_max_range(src)
 		speed = 0
 		return TRUE

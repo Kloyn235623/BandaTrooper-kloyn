@@ -131,12 +131,14 @@
 							SPAN_NOTICE("You direct [src] to [being]'s eyes."))
 
 		if(ishuman_strict(being)) //robots and aliens are unaffected
+			being.move_eyelids(EYELID_OPEN) // SS220 EDIT: pupil inspection
 			var/datum/internal_organ/eyes/eyes = being.internal_organs_by_name["eyes"]
 			var/datum/internal_organ/brain/brain = being.internal_organs_by_name["brain"]
 			if(being.stat == DEAD || being.sdisabilities & DISABILITY_BLIND || eyes.organ_status == ORGAN_BROKEN || brain.organ_status == ORGAN_BROKEN) //mob is dead, fully blind, or their eyes are
 				to_chat(user, SPAN_NOTICE("[being]'s pupils do not react to the light!"))
 			else //they're okay! Well, probably
 				being.flash_eyes()
+				being.emote("rapidblink", intentional = FALSE) // SS220 EDIT: flashlight blink
 				to_chat(user, SPAN_NOTICE("[being]'s pupils narrow."))
 				return
 	else
@@ -598,6 +600,22 @@
 	icon_state = "lantern"
 	desc = "A mining lantern."
 	light_range = 6 // luminosity when on
+
+/obj/item/device/flashlight/lantern/on
+	on = TRUE
+
+/obj/item/device/flashlight/lantern/yautja
+	name = "lantern"
+	icon_state = "yautja"
+	item_state = ""
+	light_range = 6 // luminosity when on
+	desc = "A rugged alien lantern with a metallic frame, emitting a steady red glow. Its light has an unsettling, otherworldly aura."
+	light_color = "#f03939"
+
+/obj/item/device/flashlight/lantern/yautja/on
+	name = "lantern"
+	desc = "A rugged alien lantern with a metallic frame, emitting a steady red glow. Its light has an unsettling, otherworldly aura."
+	on = TRUE
 
 //Signal Flare
 /obj/item/device/flashlight/flare/signal

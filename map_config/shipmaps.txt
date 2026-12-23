@@ -54,12 +54,6 @@ endmap
 map turing_base
 endmap
 
-map uscm_bunker
-endmap
-
-map upp_bunker
-endmap
-
 map uscm_blue_ridge
 	# default
 endmap
@@ -97,3 +91,12 @@ endmap
 
 map mi264_pudong_bunker
 endmap
+
+// SS220 EDIT: register the Rust Rat SS Petr ship map.
+map ss_petr
+endmap
+
+// SS220 EDIT - START: MARSOC ship
+map styx
+endmap
+// SS220 EDIT - END

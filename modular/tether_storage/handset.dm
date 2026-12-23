@@ -1,0 +1,160 @@
+
+
+
+/obj/item/handset
+	name = "telephone"
+	icon = 'icons/obj/items/misc.dmi'
+	icon_state = "rpb_phone"
+
+	w_class = SIZE_LARGE
+
+	flags_atom = FPRINT|USES_HEARING
+
+	var/datum/component/phone/phone_component
+
+	var/atom/holder
+
+	var/datum/effects/tethering/tether_effect
+
+	var/cord_range = PHONE_RANGE_SHORT
+	var/raised = FALSE
+
+/obj/item/handset/Initialize(mapload, phone_component, holder)
+	. = ..()
+
+	src.phone_component = phone_component
+	src.holder = holder
+	if(istype(holder, /obj/structure/phone_base))
+		var/obj/structure/phone_base/base = holder
+		cord_range = base.cord_range
+	attach_to(src.holder)
+
+/obj/item/handset/Destroy()
+	phone_component = null
+	holder = null
+	remove_attached()
+	return ..()
+
+/obj/item/handset/hear_talk(mob/living/talker, message, verb="says", datum/language/message_language, italics = 0)
+	. = ..()
+
+	if(!phone_component)
+		return
+
+	if(talker == loc)
+		phone_component.handle_speak(message, message_language, talker, direct_talking = TRUE)
+		return
+
+	var/distance = get_dist(src, talker)
+
+	if(distance > 1)
+		return
+
+	message = stars(message, (100 - (distance * 40 + rand(-15, 15))))
+
+	phone_component.handle_speak(message, message_language, talker, direct_talking = FALSE)
+
+/obj/item/handset/proc/attach_to(atom/to_attach)
+	if(!istype(to_attach))
+		return
+
+	remove_attached()
+
+	holder = to_attach
+
+/obj/item/handset/proc/remove_attached()
+	holder = null
+	reset_tether()
+
+/obj/item/handset/proc/reset_tether()
+	SIGNAL_HANDLER
+	if (tether_effect)
+		UnregisterSignal(tether_effect, COMSIG_PARENT_QDELETING)
+		if(!QDESTROYING(tether_effect))
+			qdel(tether_effect)
+		tether_effect = null
+	on_beam_removed()
+
+/obj/item/handset/attack_hand(mob/user)
+	if(holder && get_dist(user, holder) > cord_range)
+		return FALSE
+	return ..()
+
+/obj/item/handset/proc/on_beam_removed()
+	if(!holder)
+		return
+
+	if(!loc)
+		return
+
+	if(get_dist(holder, src) > cord_range || !tether_phone_same_level(holder, src))
+		phone_component.recall_handset()
+		return
+
+	var/atom/tether_to = get_atom_on_turf(src)
+
+	var/atom/tether_from = get_atom_on_turf(holder)
+
+	if(tether_from == tether_to)
+		return
+
+	var/list/tether_effects = apply_tether(tether_from, tether_to, range = cord_range, icon = "wire", always_face = FALSE)
+	tether_effect = tether_effects["tetherer_tether"]
+	RegisterSignal(tether_effect, COMSIG_PARENT_QDELETING, PROC_REF(reset_tether))
+
+/obj/item/handset/attack_self(mob/user)
+	..()
+
+	if(raised)
+		set_raised(FALSE, user)
+		to_chat(user, SPAN_NOTICE("You lower [src]."))
+	else
+		set_raised(TRUE, user)
+		to_chat(user, SPAN_NOTICE("You raise [src] to your ear."))
+
+/obj/item/handset/proc/set_raised(to_raise, mob/living/carbon/human/user)
+	if(!istype(user))
+		return
+
+	if(!to_raise)
+		raised = FALSE
+		item_state = icon_state
+	else
+		raised = TRUE
+		item_state = "[icon_state]_ear"
+
+	user.update_inv_r_hand()
+	user.update_inv_l_hand()
+
+/obj/item/handset/dropped(mob/user)
+	. = ..()
+	set_raised(FALSE, user)
+	reset_tether()
+
+/obj/item/handset/on_enter_storage(obj/item/storage/S)
+	. = ..()
+	if(phone_component)
+		phone_component.recall_handset()
+
+/obj/item/handset/forceMove(atom/dest)
+	. = ..()
+	if(.)
+		reset_tether()
+
+/obj/item/handset/moveToNullspace()
+	. = ..()
+	if(.)
+		reset_tether()
+
+/obj/item/handset/upp
+	icon_state = "rpb_phone" // SS220 EDIT: use the existing world sprite while keeping GroundSide inhands
+	item_state = "upp_rpb_phone" // SS220 EDIT: split GroundSide support inhands out of items_*_0.dmi
+	item_icons = list( // SS220 EDIT: split GroundSide support inhands out of items_*_0.dmi
+		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/items/groundside_support_lefthand.dmi',
+		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/items/groundside_support_righthand.dmi'
+	)
+
+
+/obj/item/handset/get_examine_text(mob/user)
+	. = ..()
+	. += tether_phone_cord_description(cord_range)

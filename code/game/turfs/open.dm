@@ -15,6 +15,7 @@
 
 /turf/open/Initialize(mapload, ...)
 	. = ..()
+	varadero_apply_area_construction() // SS220 EDIT - preserve original remap area construction rules.
 
 	update_icon()
 
@@ -157,6 +158,9 @@
 	mouse_opacity = FALSE
 	can_bloody = FALSE
 	supports_surgery = FALSE
+
+/turf/open/void/darkness
+	name = "darkness"
 
 /turf/open/void/vehicle
 	density = TRUE

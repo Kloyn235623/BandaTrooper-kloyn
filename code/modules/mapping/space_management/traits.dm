@@ -56,6 +56,9 @@
 	RETURN_TYPE(/turf)
 	if (!T)
 		return
+	var/datum/turf_reservation/reservation = SSmapping.used_turfs[T]
+	if(reservation)
+		return reservation.get_turf_below(T)
 	var/offset = level_trait(T.z, ZTRAIT_DOWN)
 	if (!offset)
 		return
@@ -66,6 +69,9 @@
 	RETURN_TYPE(/turf)
 	if (!T)
 		return
+	var/datum/turf_reservation/reservation = SSmapping.used_turfs[T]
+	if(reservation)
+		return reservation.get_turf_above(T)
 	var/offset = level_trait(T.z, ZTRAIT_UP)
 	if (!offset)
 		return

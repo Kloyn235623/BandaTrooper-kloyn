@@ -74,6 +74,7 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 #define YAUT_FREQ 1205
 #define DUT_FREQ 1210
 #define MERC_FREQ 1212
+#define FREELANCER_FREQ 1221 // SS220 ADD: dedicated Rust Rat radio frequency
 #define VAI_FREQ 1215
 #define RMC_FREQ 1216
 #define IASF_FREQ 1218
@@ -121,6 +122,8 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 #define CANC_MED_FREQ 1303
 #define CANC_SOF_FREQ 1304
 #define LB_FREQ 1401 // SS220 EDIT: Fire Colony survivor radio
+//Hyperdyne channels (1331-1399)
+#define HDC_FREQ 1331
 
 //General Radio
 #define MIN_FREQ 1460 // ------------------------------------------------------
@@ -133,6 +136,7 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 #define PVST_FREQ 1473
 #define CBRN_FREQ 1474
 #define FORECON_FREQ 1475
+#define LACN_FREQ 1477 // SS220 EDIT: LACN survivor radio
 
 //Ship department channels
 #define SENTRY_FREQ 1480
@@ -167,6 +171,7 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 #define MAX_FREE_FREQ 1599 // -------------------------------------------------
 
 GLOBAL_LIST_INIT(radiochannels, list(
+	SQUAD_LACN = LACN_FREQ, // SS220 EDIT: LACN radio channel
 	RADIO_CHANNEL_LASALLE_BIONATIONAL = LB_FREQ, // SS220 EDIT: Fire Colony survivor radio
 	RADIO_CHANNEL_YAUTJA = YAUT_FREQ,
 	RADIO_CHANNEL_VAI = VAI_FREQ,
@@ -180,6 +185,7 @@ GLOBAL_LIST_INIT(radiochannels, list(
 	RADIO_CHANNEL_IASF = IASF_FREQ,
 	RADIO_CHANNEL_CIA = CIA_FREQ,
 	RADIO_CHANNEL_MERC = MERC_FREQ,
+	RADIO_CHANNEL_FREELANCER = FREELANCER_FREQ, // SS220 ADD: dedicated Rust Rat radio channel
 
 	RADIO_CHANNEL_HIGHCOM = HC_FREQ,
 	RADIO_CHANNEL_PROVOST = PVST_FREQ,
@@ -214,6 +220,7 @@ GLOBAL_LIST_INIT(radiochannels, list(
 
 	RADIO_CHANNEL_COLONY = COLONY_FREQ,
 
+	RADIO_CHANNEL_HYPERDYNE = HDC_FREQ,
 
 	RADIO_CHANNEL_WY = WY_FREQ,
 	RADIO_CHANNEL_PMC_GEN = PMC_FREQ,
@@ -247,10 +254,11 @@ GLOBAL_LIST_INIT(radiochannels, list(
 
 	RADIO_CHANNEL_REBEL_UA = PFA_FREQ,
 	RADIO_CHANNEL_REBEL_TWE = JSC_FREQ,
+	RADIO_CHANNEL_FREELANCER = FREELANCER_FREQ, // SS220 ADD: dedicated Rust Rat radio channel
 ))
 
 // Response Teams
-#define ERT_FREQS list(VAI_FREQ, DUT_FREQ, YAUT_FREQ, CMB_FREQ, RMC_FREQ, MERC_FREQ, IASF_FREQ, FIL_FREQ)
+#define ERT_FREQS list(VAI_FREQ, DUT_FREQ, YAUT_FREQ, CMB_FREQ, RMC_FREQ, MERC_FREQ, IASF_FREQ, FIL_FREQ, FREELANCER_FREQ) // SS220 EDIT: relay Freelancer radio traffic
 
 // UPP Frequencies
 #define UPP_FREQS list(UPP_FREQ, UPP_CMD_FREQ, UPP_ENGI_FREQ, UPP_MED_FREQ, UPP_CCT_FREQ, UPP_KDO_FREQ, UPP_GRD_FREQ, UPP_FORECON_FREQ)
@@ -309,6 +317,7 @@ SUBSYSTEM_DEF(radio)
 	var/list/tcomm_machines_almayer = list()
 
 	var/static/list/freq_to_span = list(
+		"[LACN_FREQ]" = "lacnradio", // SS220 EDIT: LACN radio color
 		"[COMM_FREQ]" = "comradio",
 		"[AI_FREQ]" = "airadio",
 		"[SEC_FREQ]" = "secradio",
@@ -329,6 +338,7 @@ SUBSYSTEM_DEF(radio)
 		"[ARM_FREQ]" = "armyradio",
 		"[GRD_FREQ]" = "guardradio",
 		"[MERC_FREQ]" = "mercradio",
+		"[FREELANCER_FREQ]" = "freelancerradio", // SS220 ADD: gray Rust Rat radio text
 		"[ALPHA_FREQ]" = "alpharadio",
 		"[BRAVO_FREQ]" = "bravoradio",
 		"[CHARLIE_FREQ]" = "charlieradio",
@@ -362,6 +372,7 @@ SUBSYSTEM_DEF(radio)
 		"[CANC_SOF_FREQ]" = "cancradio",
 		"[PFA_FREQ]" = "pfaradio",
 		"[JSC_FREQ]" = "jscradio",
+		"[HDC_FREQ]" = "hdcradio",
 	)
 
 /datum/controller/subsystem/radio/proc/add_object(obj/device as obj, new_frequency as num, filter = null as text|null)

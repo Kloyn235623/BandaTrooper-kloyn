@@ -53,7 +53,9 @@ em {font-style: normal; font-weight: bold;}
 .jtacradio {color: #702963;}
 .intelradio {color: #027D02;}
 .wyradio {color: #FE9B24;}
+.hdcradio {color: #FEE6C2;}
 .pmcradio {color: #A13852;}
+.lacnradio {color: #3EB489;} /* SS220 EDIT - original LACN radio color */
 
 .clfradio {color: #6f679c}
 

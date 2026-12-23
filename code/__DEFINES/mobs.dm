@@ -228,6 +228,10 @@
 #define SPECIAL_BONEBREAK (1<<13) //species do not get their bonebreak chance modified by endurance
 #define NO_SHRAPNEL (1<<14)
 #define HAS_HARDCRIT (1<<15)
+// SS220 EDIT - START: species eyelid contract.
+#define HAS_MOUTH (1<<17)
+#define HAS_EYELIDS (1<<18)
+// SS220 EDIT - END
 
 //=================================================
 
@@ -304,6 +308,10 @@
 #define EMOTING_HEADBUTT   (1<<2)
 #define EMOTING_TAIL_SWIPE (1<<3)
 #define EMOTING_ROCK_PAPER_SCISSORS (1<<4)
+#define EMOTING_WALL_BOOSTING (1<<5) // SS220 EDIT: mark a helper holding position during a wall boost.
+
+#define BUSY_ICON_CLIMBING 18 // SS220 EDIT: climbing progress icon used by multiz traversal.
+#define EMOTE_ICON_WALLBOOSTING 19 // SS220 EDIT: helper progress icon for assisted climbing.
 
 //forcesay types
 #define SUDDEN 0

@@ -76,6 +76,22 @@
 GLOBAL_LIST_INIT(job_squad_roles, JOB_SQUAD_ROLES_LIST)
 
 #define JOB_COLONIST "Colonist"
+#define JOB_HC_SEC "HC Security Guard"
+#define JOB_HC_SEC_SYNTH "HC Security Guard Synthetic"
+#define JOB_HC_TRAINEE "Corporate Trainee"
+#define JOB_HC_JUNIOR_EXECUTIVE "Corporate Junior Executive"
+#define JOB_HC_CORPORATE_LIAISON "Corporate Liaison"
+#define JOB_HC_EXECUTIVE "Corporate Executive"
+#define JOB_HC_SENIOR_EXECUTIVE "Corporate Senior Executive"
+#define JOB_HC_EXECUTIVE_SPECIALIST "Corporate Executive Specialist"
+#define JOB_HC_LEGAL_SPECIALIST "Corporate Legal Specialist"
+#define JOB_HC_EXECUTIVE_SUPERVISOR "Corporate Executive Supervisor"
+#define JOB_HC_LEGAL_SUPERVISOR "Corporate Legal Supervisor"
+#define JOB_HC_ASSISTANT_MANAGER "Corporate Assistant Manager"
+#define JOB_HC_DIVISION_MANAGER "Corporate Division Manager"
+#define JOB_HC_CHIEF_EXECUTIVE "Corporate Chief Executive"
+#define JOB_HC_DEPUTY_DIRECTOR "HC Deputy Director"
+#define JOB_HC_DIRECTOR "HC Director"
 // SS220 EDIT - START: PR #1283 Movie-ish Sections — Civilian Advisor job
 #define JOB_ADVISOR "Civilian Advisor"
 // SS220 EDIT - END
@@ -358,6 +374,44 @@ GLOBAL_LIST_INIT(job_command_roles, JOB_COMMAND_ROLES_LIST)
 // SS220 EDIT - END
 
 
+//-------- Con-Amalagated --------//
+
+#define JOB_CA_SEC "HC Security Guard"
+#define JOB_CA_SEC_SYNTH "HC Security Guard Synthetic"
+#define JOB_CA_TRAINEE "Corporate Trainee"
+#define JOB_CA_JUNIOR_EXECUTIVE "Corporate Junior Executive"
+#define JOB_CA_CORPORATE_LIAISON "Corporate Liaison"
+#define JOB_CA_EXECUTIVE "Corporate Executive"
+#define JOB_CA_SENIOR_EXECUTIVE "Corporate Senior Executive"
+#define JOB_CA_EXECUTIVE_SPECIALIST "Corporate Executive Specialist"
+#define JOB_CA_LEGAL_SPECIALIST "Corporate Legal Specialist"
+#define JOB_CA_EXECUTIVE_SUPERVISOR "Corporate Executive Supervisor"
+#define JOB_CA_LEGAL_SUPERVISOR "Corporate Legal Supervisor"
+#define JOB_CA_ASSISTANT_MANAGER "Corporate Assistant Manager"
+#define JOB_CA_DIVISION_MANAGER "Corporate Division Manager"
+#define JOB_CA_CHIEF_EXECUTIVE "Corporate Chief Executive"
+#define JOB_CA_DEPUTY_DIRECTOR "HC Deputy Director"
+#define JOB_CA_DIRECTOR "HC Director"
+
+//-------- Con-Amalagated --------//
+
+#define JOB_CA_SEC "HC Security Guard"
+#define JOB_CA_SEC_SYNTH "HC Security Guard Synthetic"
+#define JOB_CA_TRAINEE "Corporate Trainee"
+#define JOB_CA_JUNIOR_EXECUTIVE "Corporate Junior Executive"
+#define JOB_CA_CORPORATE_LIAISON "Corporate Liaison"
+#define JOB_CA_EXECUTIVE "Corporate Executive"
+#define JOB_CA_SENIOR_EXECUTIVE "Corporate Senior Executive"
+#define JOB_CA_EXECUTIVE_SPECIALIST "Corporate Executive Specialist"
+#define JOB_CA_LEGAL_SPECIALIST "Corporate Legal Specialist"
+#define JOB_CA_EXECUTIVE_SUPERVISOR "Corporate Executive Supervisor"
+#define JOB_CA_LEGAL_SUPERVISOR "Corporate Legal Supervisor"
+#define JOB_CA_ASSISTANT_MANAGER "Corporate Assistant Manager"
+#define JOB_CA_DIVISION_MANAGER "Corporate Division Manager"
+#define JOB_CA_CHIEF_EXECUTIVE "Corporate Chief Executive"
+#define JOB_CA_DEPUTY_DIRECTOR "HC Deputy Director"
+#define JOB_CA_DIRECTOR "HC Director"
+
 //---- Contractors ----//
 #define JOB_CONTRACTOR "VAIPO Mercenary"
 #define JOB_CONTRACTOR_ST "VAIPO Mercenary"
@@ -628,3 +682,31 @@ GLOBAL_LIST_INIT(job_command_roles, JOB_COMMAND_ROLES_LIST)
 ///For denying certain traits being applied to people. ie. bad leg
 ///'Grunt' lists are for people who wouldn't logically get the bad leg trait, ie. UPP marine counterparts.
 #define JOB_ERT_GRUNT_LIST list(DUTCH_JOB_LIST, RIOT_JOB_LIST, PROVOST_JOB_LIST, CMB_GRUNT_LIST, CLF_JOB_LIST, UPP_JOB_GRUNT_LIST, UPP_COMMANDO_JOB_LIST, CONTRACTOR_JOB_LIST, ROLES_WY_GOONS, ROLES_WY_PMC_ALL)
+
+// SS220 EDIT - START: CM-PVE PR1322 MARSOC role identifiers
+#define SQUAD_MRR "Void Seekers"
+#define JOB_SQUAD_ELEMENT_LEADER_MARSOC "MARSOC Element Lead"
+#define JOB_SQUAD_ASSISTANT_ELEMENT_LEAD_MARSOC "MARSOC Assistant Element Lead"
+#define JOB_SQUAD_SARC_MARSOC "MARSOC Amphibious Reconnaissance Corpsman"
+#define JOB_SQUAD_HEAVY_WEAPONS_OPERATOR_MARSOC "MARSOC Heavy Weapons Operator"
+#define JOB_SQUAD_SPECIAL_WEAPONS_OPERATOR_MARSOC "MARSOC Special Weapons Operator"
+#define JOB_SQUAD_SAPPER_MARSOC "MARSOC Sapper"
+#define JOB_SQUAD_ELEMENT_MEMBER_MARSOC "MARSOC Element Member"
+// SS220 EDIT - END
+
+// SS220 EDIT - START: New Varadero LACN identifiers
+#define SQUAD_LACN "LACN"
+#define JOB_LACN_MARINE "LACN Fusilier"
+#define JOB_LACN_MEDIC "LACN Medico"
+#define JOB_LACN_ENGI "LACN Tecnico de combate"
+#define JOB_LACN_SL "LACN Lider de escuadra"
+#define JOB_LACN_PILOT "LACN Pilot"
+#define JOB_LACN_COMMANDER "LACN Comandante"
+#define JOB_LACN_GROUND "LACN Personal de Tierra"
+#define JOB_LACN_POLICE "LACN Policia"
+#define JOB_LACN_TANK "LACN Tripulante de vehiculo"
+#define JOB_LACN_FIREFIGHTER "LACN Bombero del aeropuerto"
+#define JOB_LACN_DOCTOR "LACN Tecnico medico"
+#define JOB_LACN_SYN "LACN persona sintetica"
+#define JOB_LACN_LIST list(JOB_LACN_COMMANDER, JOB_LACN_PILOT, JOB_LACN_POLICE, JOB_LACN_GROUND, JOB_LACN_DOCTOR, JOB_LACN_TANK, JOB_LACN_FIREFIGHTER, JOB_LACN_SYN, JOB_LACN_SL, JOB_LACN_ENGI, JOB_LACN_MEDIC, JOB_LACN_MARINE)
+// SS220 EDIT - END

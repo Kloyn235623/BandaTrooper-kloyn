@@ -138,13 +138,13 @@
 		return
 	return ..()
 
-/obj/item/storage/belt/gun/xm52/proc/unsling()
+/obj/item/storage/belt/gun/xm52/unsling()
 	if(!magneted_xm)
 		return
 	magneted_xm.RemoveElement(/datum/element/drop_retrieval/xm52, src)
 	magneted_xm = null
 
-/obj/item/storage/belt/gun/xm52/proc/sling_return(mob/living/carbon/human/user)
+/obj/item/storage/belt/gun/xm52/sling_return(mob/living/carbon/human/user)
 	if(!magneted_xm || !magneted_xm.loc)
 		return FALSE
 	if(magneted_xm.loc == user)
@@ -158,14 +158,14 @@
 			to_chat(user, SPAN_NOTICE("[magneted_xm] snaps back into [src]."))
 		return TRUE
 
-/obj/item/storage/belt/gun/xm52/proc/attempt_retrieval(mob/living/carbon/human/user)
+/obj/item/storage/belt/gun/xm52/attempt_retrieval(mob/living/carbon/human/user)
 	if(sling_return(user))
 		return
 	unsling()
 	if(user && src.loc == user)
 		to_chat(user, SPAN_WARNING("The sling of your [src] snaps back empty!"))
 
-/obj/item/storage/belt/gun/xm52/proc/handle_retrieval(mob/living/carbon/human/user)
+/obj/item/storage/belt/gun/xm52/handle_retrieval(mob/living/carbon/human/user)
 	if(magneted_xm && magneted_xm.loc == src)
 		return
 	addtimer(CALLBACK(src, PROC_REF(attempt_retrieval), user), 0.3 SECONDS, TIMER_UNIQUE|TIMER_NO_HASH_WAIT)

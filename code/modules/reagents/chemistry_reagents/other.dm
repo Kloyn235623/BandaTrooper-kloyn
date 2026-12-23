@@ -532,42 +532,45 @@
 /datum/reagent/space_cleaner/reaction_obj(obj/O, volume)
 	if(istype(O, /obj/effect/decal/cleanable))
 		var/obj/effect/decal/cleanable/C = O
-		C.cleanup_cleanable()
+		C.cleanup_cleanable("cleaner")
 	else if(O)
-		O.clean_blood()
+		O.clean_blood(cleaning_reagent = "cleaner")
 
 /datum/reagent/space_cleaner/reaction_turf(turf/T, volume)
 	if(volume >= 1 && istype(T))
-		T.clean_cleanables()
+		T.clean_cleanables("cleaner")
 
 /datum/reagent/space_cleaner/reaction_mob(mob/M, method=TOUCH, volume, permeable)
+	if(ishuman(M)) // SS220 EDIT: popped gum
+		var/mob/living/carbon/human/gummy_human = M
+		gummy_human.gum_clean_face("cleaner")
 	if(iscarbon(M))
 		var/mob/living/carbon/C = M
 		if(C.r_hand)
-			C.r_hand.clean_blood()
+			C.r_hand.clean_blood(cleaning_reagent = "cleaner")
 		if(C.l_hand)
-			C.l_hand.clean_blood()
+			C.l_hand.clean_blood(cleaning_reagent = "cleaner")
 		if(C.wear_mask)
-			if(C.wear_mask.clean_blood())
+			if(C.wear_mask.clean_blood(cleaning_reagent = "cleaner"))
 				C.update_inv_wear_mask(0)
 		if(ishuman(M))
 			var/mob/living/carbon/human/H = C
 			if(H.head)
-				if(H.head.clean_blood())
+				if(H.head.clean_blood(cleaning_reagent = "cleaner"))
 					H.update_inv_head(0)
 			if(H.wear_suit)
-				if(H.wear_suit.clean_blood())
+				if(H.wear_suit.clean_blood(cleaning_reagent = "cleaner"))
 					H.update_inv_wear_suit(0)
 			else if(H.w_uniform)
-				if(H.w_uniform.clean_blood())
+				if(H.w_uniform.clean_blood(cleaning_reagent = "cleaner"))
 					H.update_inv_w_uniform(0)
 			if(H.shoes)
-				if(H.shoes.clean_blood())
+				if(H.shoes.clean_blood(cleaning_reagent = "cleaner"))
 					H.update_inv_shoes(0)
 			else
-				H.clean_blood(1)
+				H.clean_blood(1, "cleaner")
 				return
-		M.clean_blood()
+		M.clean_blood(cleaning_reagent = "cleaner")
 
 /datum/reagent/cryptobiolin
 	name = "Cryptobiolin"

@@ -75,7 +75,7 @@
 	assignment = "United Americas Riot Officer"
 
 /datum/equipment_preset/corpse/wy
-	//name = "Corpse - Corporate Supervisor"
+	name = "Corpse - Corporate Supervisor"
 	//rank = JOB_WY_MANAGER
 	assignment = "Colony Supervisor"
 

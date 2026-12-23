@@ -23,6 +23,7 @@ require only minor tweaks.
 #define ZTRAIT_STATION "Station"
 #define ZTRAIT_RESERVED "Transit/Reserved"
 #define ZTRAIT_GROUND "Ground"
+#define ZTRAIT_AIRSPACE "Airspace" // SS220 EDIT: map airspace above the authored stack
 #define ZTRAIT_MARINE_MAIN_SHIP "Marine Main Ship"
 #define ZTRAIT_ADMIN "Admin"
 #define ZTRAIT_AWAY  "Away"
@@ -48,7 +49,6 @@ require only minor tweaks.
 
 // numeric offsets - e.g. {"Down": -1} means that chasms will fall to z - 1 rather than oblivion
 #define ZTRAIT_UP "Up"
-#define ZTRAIT_AIRSPACE "Airspace" // SS220 EDIT: map airspace above the authored stack
 #define ZTRAIT_DOWN "Down"
 
 // enum - how space transitions should affect this level
@@ -121,3 +121,8 @@ require only minor tweaks.
 
 /// A map key that corresponds to being one exclusively for Space.
 #define SPACE_KEY "space"
+
+#define SENTRY_TOP_LEFT "top_left"
+#define SENTRY_TOP_RIGHT "top_right"
+#define SENTRY_BOTTOM_LEFT "bottom_left"
+#define SENTRY_BOTTOM_RIGHT "bottom_right"

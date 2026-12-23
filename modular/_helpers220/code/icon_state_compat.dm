@@ -46,6 +46,9 @@
 /obj/structure/platform/metal/stair_cut/strata_left
 	icon = 'modular/_helpers220/icons/obj/structures/props/platforms.dmi'
 
+/obj/structure/platform/metal/stair_cut/strata_left/alt
+	icon = 'icons/obj/structures/props/platforms.dmi'
+
 /obj/structure/platform/metal/stair_cut/strata_right
 	icon = 'modular/_helpers220/icons/obj/structures/props/platforms.dmi'
 

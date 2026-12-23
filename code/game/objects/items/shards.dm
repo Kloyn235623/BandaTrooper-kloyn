@@ -26,6 +26,8 @@
 
 /obj/item/shard/Initialize()
 	. = ..()
+	if(varadero_initialize_shard()) // SS220 EDIT - original source random-size rules for remap shards.
+		return .
 	shardsize = pick("large", "medium", "small")
 	switch(shardsize)
 		if("small")
