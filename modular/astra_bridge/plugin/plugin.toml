@@ -1,0 +1,25 @@
+[plugin]
+id = "astra-bandatrooper-bridge"
+name = "Astra — BandaTroopers"
+version = "0.1.0"
+description = "Use a local server mailbox to observe and move the consenting Astra rifleman."
+author = "BandaTroopers"
+
+[entry]
+command = "python"
+args = ["-m", "src.plugin"]
+runtimes = ["python"]
+
+[capabilities]
+tools = true
+
+[bundle]
+schema = "astra.bundle/2"
+target = "noarch"
+
+[config]
+schema = """
+{"type":"object","properties":{
+  "mailbox":{"type":"string","title":"Папка моста на сервере","description":"Полный локальный путь к data/astra_bridge на машине Dream Daemon."}
+}}
+"""

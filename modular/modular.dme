@@ -43,6 +43,7 @@
 #include "cm_pve/_cm_pve.dme"
 #include "bastion/_bastion.dme"
 #include "localization/_localization.dme"
+#include "astra_bridge/bridge.dm"
 
 #include "upp_camouflage/_upp_camouflage.dme"
 
