@@ -3,6 +3,27 @@
 	var/turf/rail_light_target
 	var/rail_light_aim_pending = FALSE
 
+/obj/item/weapon/gun
+	var/rail_light_tracks_cursor = TRUE
+
+/atom/movable/screen/gun/rail_light
+	desc = "Click to switch the flashlight on or off. Shift-click to toggle between cursor aim and weapon facing."
+
+/atom/movable/screen/gun/rail_light/clicked(mob/user, list/mods)
+	if(user && mods?[SHIFT_CLICK] && mods?[LEFT_CLICK])
+		var/obj/item/weapon/gun/gun = user.get_held_item()
+		if(istype(gun) && !user.is_mob_incapacitated() && length(gun.light_sources()))
+			gun.rail_light_tracks_cursor = !gun.rail_light_tracks_cursor
+			var/datum/component/overlay_lighting/light = gun.GetComponent(/datum/component/overlay_lighting)
+			if(light?.current_holder == user && gun.light_on)
+				light.rail_aim_holder = null
+				light.cast_rail_flashlight(TRUE)
+				if(gun.rail_light_tracks_cursor)
+					user.client?.apply_rail_light_aim()
+			to_chat(user, SPAN_NOTICE(gun.rail_light_tracks_cursor ? "The weapon flashlight now follows the cursor." : "The weapon flashlight now points where the weapon faces."))
+		return TRUE
+	return ..()
+
 /client/MouseMove(object, location, control, params)
 	. = ..()
 	queue_rail_light_aim(control, params, location)
@@ -16,7 +37,7 @@
 		return
 	var/obj/item/weapon/gun/left = mob.l_hand
 	var/obj/item/weapon/gun/right = mob.r_hand
-	if(!(istype(left) && (left.flags_gun_features & GUN_FLASHLIGHT_ON)) && !(istype(right) && (right.flags_gun_features & GUN_FLASHLIGHT_ON)))
+	if(!(istype(left) && left.rail_light_tracks_cursor && (left.flags_gun_features & GUN_FLASHLIGHT_ON)) && !(istype(right) && right.rail_light_tracks_cursor && (right.flags_gun_features & GUN_FLASHLIGHT_ON)))
 		return
 
 	var/list/modifiers = params2list(params)
@@ -44,7 +65,7 @@
 	if(abs(dx) < 2 && abs(dy) < 2)
 		return
 	for(var/obj/item/weapon/gun/gun in mob.get_hands())
-		if(!(gun.flags_gun_features & GUN_FLASHLIGHT_ON) || !gun.light_on)
+		if(!(gun.flags_gun_features & GUN_FLASHLIGHT_ON) || !gun.light_on || !gun.rail_light_tracks_cursor)
 			continue
 		var/datum/component/overlay_lighting/light = gun.GetComponent(/datum/component/overlay_lighting)
 		if(light?.current_holder != mob)
@@ -110,7 +131,7 @@
 	var/turf/origin = get_turf(current_holder)
 	if(!is_lit || !origin)
 		return FALSE
-	if(current_holder != rail_aim_holder || gun.loc != rail_aim_holder)
+	if(!gun.rail_light_tracks_cursor || current_holder != rail_aim_holder || gun.loc != rail_aim_holder)
 		rail_aim_holder = null
 	var/angle = rail_aim_holder ? rail_aim_angle : dir2angle(current_direction)
 	var/aim_x = sin(angle)
@@ -131,7 +152,7 @@
 	current_holder.underlays -= cone
 	cone.icon = 'modular/weapon_lighting/icons/muzzle_beam.dmi'
 	var/stretch = reach * world.icon_size / 63
-	var/beam_width = 1.16
+	var/beam_width = 1.55
 	// The north-pointing sprite starts at its center, so rotation keeps its tip at the muzzle.
 	cone.transform = matrix(aim_y * beam_width, aim_x * stretch, source_x - 48, -aim_x * beam_width, aim_y * stretch, source_y - 48)
 	current_holder.underlays += cone

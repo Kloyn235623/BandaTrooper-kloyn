@@ -689,6 +689,10 @@
 			qdel(src)
 			return
 
+	var/turf/open/surface = loc
+	if(istype(surface)) // SS220 EDIT: existing flames can ignite combustible scenery.
+		surface.ignite_colony_fire(weapon_cause_data)
+
 	if(fire_spread_amount > 0)
 		var/datum/flameshape/FS = GLOB.flameshapes[flameshape]
 		if(!FS)
@@ -886,6 +890,10 @@
 		qdel(src)
 		return
 
+	var/turf/open/surface = T
+	if(istype(surface)) // SS220 EDIT: use separate, non-opaque smoke for environmental fire.
+		surface.add_colony_smoke(26)
+
 	update_flame()
 
 	for(var/atom/thing in loc)
@@ -902,7 +910,8 @@
 	var/area/A = get_area(src)
 	if(!A)
 		return
-	if(SSweather.is_weather_event && locate(A) in SSweather.weather_areas)
+	var/turf/surface = get_turf(src)
+	if(SSweather.is_weather_event && (A in SSweather.weather_areas) && (!is_scene_raining() || surface?.is_outdoor_rain_surface())) // SS220 EDIT: rain cannot reach fire under a roof.
 		weather_smothering_strength = SSweather.weather_event_instance.fire_smothering_strength
 	else
 		weather_smothering_strength = 0

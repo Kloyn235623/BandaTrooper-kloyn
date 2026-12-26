@@ -169,6 +169,9 @@
 	var/obj/effect/particle_effect/water/W = new /obj/effect/particle_effect/water(T)
 	W.create_reagents(5)
 	reagents.trans_to(W, 1)
+	if(!W.reagents.total_volume) // SS220 EDIT: an empty jet cannot cool a fire.
+		qdel(W)
+		return
 	for(var/b in 0 to (5-1))
 		step_towards(W, target)
 		if (!W || QDELETED(W))
@@ -176,6 +179,9 @@
 		else if (!W.reagents || get_turf(W) == T)
 			break
 		W.reagents.reaction(get_turf(W))
+		var/turf/open/surface = get_turf(W)
+		if(istype(surface))
+			surface.cool_colony_fire(power) // SS220 EDIT: cool fire and embers hit by the water.
 		for(var/atom/atm in get_turf(W))
 			if(!W)
 				return

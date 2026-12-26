@@ -56,6 +56,7 @@
 #include "gas_mask_visor/_gas_mask_visor.dme"
 #include "blast_concussion/_blast_concussion.dme"
 #include "scene_visuals/_scene_visuals.dme"
+#include "colony_fire/_colony_fire.dme"
 #include "weapon_lighting/rail_flashlight.dm"
 #include "weapon_lighting/muzzle_effects.dm"
 
