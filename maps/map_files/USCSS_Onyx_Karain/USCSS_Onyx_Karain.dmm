@@ -30584,15 +30584,15 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/corsat/purple/north,
 /area/firefly/medical)
-"zzD" = (
+"ayZ" = (
 /obj/structure/closet/secure_closet/onyx_dogcatcher,
 /turf/open/floor/corsat/cargo,
 /area/firefly/squad_omega)
-"zzI" = (
+"aza" = (
 /obj/structure/closet/secure_closet/marine_personal/pmc/onyx_commando/engineer,
 /turf/open/floor/corsat/plate,
 /area/firefly/cryo_cell)
-"zzX" = (
+"azb" = (
 /obj/effect/landmark/start/marine/pmc/small/dogcatcher,
 /obj/effect/decal/warning_stripes{
 	icon_state = "S"
@@ -30603,7 +30603,7 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/corsat/plate,
 /area/firefly/cryo_cell)
-"zzZ" = (
+"azc" = (
 /obj/structure/machinery/cm_vending/gear/onyx_commando/engineer,
 /turf/open/floor/corsat/squares,
 /area/firefly/briefing)
@@ -35682,7 +35682,7 @@ fDZ
 fDZ
 adw
 opK
-zzX
+azb
 abY
 aew
 vSk
@@ -36496,7 +36496,7 @@ aoE
 anL
 avE
 adA
-zzI
+aza
 aKv
 adW
 anL
@@ -42648,7 +42648,7 @@ aeg
 axl
 axe
 ayf
-zzD
+ayZ
 axb
 awt
 awt
@@ -44104,7 +44104,7 @@ snQ
 aev
 rNE
 sQd
-zzZ
+azc
 aev
 rNE
 sQd
