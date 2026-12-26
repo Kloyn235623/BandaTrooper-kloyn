@@ -4825,7 +4825,7 @@
 	},
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /turf/open/floor/plating/asteroidfloor/north,
 /area/Suburb_lv759/outdoors/landing_zone_1)
@@ -7660,7 +7660,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /obj/structure/prop/hybrisa/misc/machinery/screens/telescreen{
 	pixel_y = 32
@@ -19467,7 +19467,7 @@
 "gRj" = (
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /turf/open/floor/kutjevo/colors/red/inner_corner/east,
 /area/Suburb_lv759/indoors/wy_research_complex/securityarmory)
@@ -31668,7 +31668,7 @@
 	},
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,
@@ -31980,7 +31980,7 @@
 	},
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating/asteroidfloor/north,
@@ -40267,7 +40267,7 @@
 "oPm" = (
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /turf/open/floor/kutjevo/colors/red/inner_corner,
 /area/Suburb_lv759/indoors/wy_research_complex/securityarmory)
@@ -46388,7 +46388,7 @@
 	},
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating/asteroidfloor/north,
@@ -64656,7 +64656,7 @@
 	},
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /obj/effect/decal/cleanable/dirt,
 /obj/effect/decal/cleanable/dirt,

@@ -3588,7 +3588,7 @@
 "yC" = (
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /turf/open/floor/prison/bright_clean/southwest,
 /area/turing/base/barracks)
@@ -5413,7 +5413,7 @@
 /obj/effect/decal/cleanable/dirt,
 /obj/structure/machinery/light{
 	dir = 8;
-	light_power = .25
+	light_power = 0.25
 	},
 /turf/open/floor/prison/bright_clean/southwest,
 /area/turing/base/barracks)
