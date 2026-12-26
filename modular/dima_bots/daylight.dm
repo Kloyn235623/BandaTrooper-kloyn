@@ -81,6 +81,7 @@ SUBSYSTEM_DEF(dima_daylight)
 	selected_profile = profile
 	active_profile = settings
 	active_facade_light = facade_light
+	update_doorway_lights(settings)
 	return TRUE
 
 /datum/controller/subsystem/dima_daylight
@@ -124,15 +125,19 @@ SUBSYSTEM_DEF(dima_daylight)
 		var/turf/closed/wall/neighbor = get_step(changed, direction)
 		if(istype(neighbor))
 			neighbor.apply_daylight_facade(active_facade_light)
+	for(var/obj/structure/machinery/door/door in range(3, changed))
+		if(door in GLOB.doorway_light_sources)
+			door.refresh_doorway_daylight()
 
 /client
 	var/dima_shadow_profile
 	var/list/dima_shadow_images
 
 /image/dima_daylight_shadow
-	var/list/body_parts
+	var/list/silhouette_layers
 	var/matrix/pose
 	var/source_pixel_x
+	var/source_pixel_y
 
 /datum/controller/subsystem/dima_daylight/proc/refresh_visible_shadows(client/viewer)
 	var/list/previous = viewer.dima_shadow_images || list()
@@ -165,31 +170,45 @@ SUBSYSTEM_DEF(dima_daylight)
 
 /datum/controller/subsystem/dima_daylight/proc/cache_shadow(atom/movable/caster, client/viewer, list/previous, list/visible)
 	var/image/dima_daylight_shadow/projected = previous[caster]
-	var/list/body_parts = shadow_body_parts(caster)
-	if(projected && viewer.dima_shadow_profile == selected_profile && projected.dir == caster.dir && projected.icon == caster.icon && projected.icon_state == caster.icon_state && projected.alpha == round(active_profile.shadow_alpha * caster.alpha / 255) && projected.body_parts == body_parts && projected.pose ~= caster.transform && projected.source_pixel_x == caster.pixel_x)
+	var/list/silhouette = shadow_silhouette(caster)
+	if(projected && viewer.dima_shadow_profile == selected_profile && projected.dir == caster.dir && projected.icon == caster.icon && projected.icon_state == caster.icon_state && projected.alpha == round(active_profile.shadow_alpha * caster.alpha / 255) && projected.pose ~= caster.transform && projected.source_pixel_x == caster.pixel_x && projected.source_pixel_y == caster.pixel_y && same_shadow_layers(projected.silhouette_layers, silhouette))
 		previous -= caster
 	else
-		projected = create_shadow(caster, active_profile)
+		projected = create_shadow(caster, active_profile, silhouette)
 		if(projected)
 			viewer.images += projected
 	if(projected)
 		visible[caster] = projected
 
-/datum/controller/subsystem/dima_daylight/proc/shadow_body_parts(atom/movable/caster)
-	if(ishuman(caster))
-		var/mob/living/carbon/human/person = caster
-		return person.overlays_standing?[BODYPARTS_LAYER]
+/datum/controller/subsystem/dima_daylight/proc/shadow_silhouette(atom/movable/caster)
+	if(!ishuman(caster))
+		return
+	var/mob/living/carbon/human/person = caster
+	return person.get_daylight_shadow_art()
 
-/datum/controller/subsystem/dima_daylight/proc/create_shadow(atom/movable/caster, datum/dima_light_profile/settings)
-	var/list/body_parts = shadow_body_parts(caster)
-	if(!caster.icon && !length(body_parts))
+/datum/controller/subsystem/dima_daylight/proc/same_shadow_layers(list/previous, list/current)
+	if(length(previous) != length(current))
+		return FALSE
+	for(var/index in 1 to length(current))
+		if(previous[index] != current[index])
+			return FALSE
+	return TRUE
+
+/datum/controller/subsystem/dima_daylight/proc/create_shadow(atom/movable/caster, datum/dima_light_profile/settings, list/silhouette = null)
+	if(isnull(silhouette) && ishuman(caster))
+		silhouette = shadow_silhouette(caster)
+	if(!caster.icon && !length(silhouette))
 		return
 	var/image/dima_daylight_shadow/projected = new(caster.icon, caster, caster.icon_state, ABOVE_TURF_LAYER, caster.dir)
-	projected.body_parts = body_parts
-	if(length(body_parts))
-		projected.overlays += body_parts
+	projected.silhouette_layers = silhouette
+	for(var/image/part in silhouette)
+		var/mutable_appearance/shadow_part = new(part)
+		shadow_part.appearance_flags &= ~(RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM)
+		shadow_part.plane = FLOAT_PLANE
+		projected.overlays += shadow_part
 	projected.pose = caster.transform
 	projected.source_pixel_x = caster.pixel_x
+	projected.source_pixel_y = caster.pixel_y
 	projected.plane = FLOOR_PLANE
 	projected.appearance_flags = KEEP_TOGETHER|RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM
 	projected.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
@@ -200,6 +219,11 @@ SUBSYSTEM_DEF(dima_daylight)
 	if(istype(caster, /obj/structure/fence))
 		projection.Scale(1, min(0.22, settings.shadow_length))
 		projection.Translate(0, -7)
+	else if(ishuman(caster))
+		projection.Translate(0, 12)
+		projection.Scale(0.94, settings.shadow_length)
+		projection.Multiply(matrix(1, sin(settings.shadow_angle) * 0.6, 0, 0, 1, 0))
+		projection.Translate(settings.shadow_offset + caster.pixel_x, caster.pixel_y - 12)
 	else
 		projection.Scale(0.94, settings.shadow_length)
 		projection.Multiply(matrix(1, sin(settings.shadow_angle) * 0.6, 0, 0, 1, 0))

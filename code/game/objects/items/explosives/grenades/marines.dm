@@ -362,11 +362,7 @@
 	if(isturf(hit_atom) && hit_atom.density && !rebounding)
 		detonate = FALSE
 	if(active && detonate) // Active, and we reached our destination.
-		if(explosion_power)
-			cell_explosion(loc, explosion_power, explosion_falloff, falloff_mode, last_move_dir, cause_data)
-		if(shrapnel_count)
-			create_shrapnel(loc, shrapnel_count, , ,shrapnel_type, cause_data)
-		qdel(src)
+		detonate_impact(last_move_dir) // SS220 EDIT: share the impact blast with vehicle shells.
 
 /obj/item/explosive/grenade/high_explosive/impact/frag
 	name = "\improper 40mm frag grenade"

@@ -110,7 +110,7 @@
 /datum/element/drop_retrieval/storage/proc/item_equipped(datum/source, mob/user, slot)
 	SIGNAL_HANDLER // this is here to prevent duplicates of the abilities when both are present in the user
 
-	if(unsling_storage && unsling_storage.owner == user)
+	if(unsling_storage && unsling_storage.owner == user && !istype(container, /obj/item/storage/pouch/pistol))
 		unsling_storage.hide_from(user)
 
 /datum/element/drop_retrieval/storage/proc/on_container_deleted(datum/source)
@@ -245,6 +245,9 @@
 /datum/action/item_action/break_tether/action_activate()
 	. = ..()
 	if(!storage_item || !target)
+		return
+	if(istype(storage_item, /obj/item/storage/pouch/pistol) && storage_item.loc == owner)
+		storage_item.tether_storage_self(owner)
 		return
 
 	var/delay = 1.5 SECONDS

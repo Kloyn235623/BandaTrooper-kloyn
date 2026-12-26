@@ -1,3 +1,5 @@
+#define GM_LAPTOP_TEXT_LIMIT 1024
+
 /obj/item/disk/gm_data
 	name = "накопитель"
 	desc = "Переносной накопитель для файлов задания."
@@ -52,7 +54,20 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "GMLaptop", name)
-		ui.open()
+		if(ui.open())
+			open_lid()
+
+/obj/item/device/laptop_prop/gm/proc/open_lid()
+	icon_state = "remoteflightcomp"
+
+/obj/item/device/laptop_prop/gm/ui_close(mob/user)
+	. = ..()
+	// tgui unregisters the closing window after calling this proc.
+	if(length(SStgui.open_uis_by_src[REF(src)]) <= 1)
+		icon_state = initial(icon_state)
+
+/obj/item/device/laptop_prop/gm/ui_static_data(mob/user)
+	return list("text_limit" = GM_LAPTOP_TEXT_LIMIT)
 
 /obj/item/device/laptop_prop/gm/attackby(obj/item/item, mob/user)
 	if(data_terminal && istype(item, /obj/item/disk/gm_data))
@@ -67,6 +82,15 @@
 
 /obj/item/device/laptop_prop/gm/ui_data(mob/user)
 	return list("title" = file_title, "body" = file_body, "data_terminal" = data_terminal, "has_files" = has_files, "disk" = !!inserted_disk, "disk_data" = inserted_disk?.has_data, "transfer" = transfer_direction, "progress" = transfer_direction ? clamp(round((world.time - transfer_started) / (10 MINUTES) * 100), 0, 100) : 0, "admin" = (user.client && check_rights_for(user.client, R_ADMIN)))
+
+/obj/item/device/laptop_prop/gm/proc/edit_document(title, body)
+	if(transfer_direction || !istext(title) || !istext(body))
+		return FALSE
+	if(length_char(title) > GM_LAPTOP_TEXT_LIMIT || length_char(body) > GM_LAPTOP_TEXT_LIMIT)
+		return FALSE
+	file_title = title
+	file_body = body
+	return TRUE
 
 /obj/item/device/laptop_prop/gm/proc/start_transfer(direction)
 	if(transfer_direction || !(direction in list("download", "upload")))
@@ -104,15 +128,8 @@
 	var/mob/user = ui.user
 	if(!can_configure(user) && (!user.Adjacent(src) || user.is_mob_incapacitated()))
 		return
-	if(action == "edit" && can_configure(user) && !transfer_direction)
-		var/title = tgui_input_text(user, "Заголовок", "Настройка ноутбука", file_title, max_length = 100)
-		if(isnull(title))
-			return
-		var/body = tgui_input_text(user, "Информация", "Настройка ноутбука", file_body, max_length = 12000, multiline = TRUE)
-		if(!isnull(body) && !QDELETED(src) && can_configure(user) && !transfer_direction)
-			file_title = title
-			file_body = body
-		return TRUE
+	if(action == "edit" && can_configure(user))
+		return edit_document(params["title"], params["body"])
 	if(!data_terminal)
 		return
 	if(action == "download" || action == "upload")
@@ -150,3 +167,5 @@
 	log_admin("[key_name(user)] placed a mission laptop at [AREACOORD(place)].")
 	current_click_intercept_action = null
 	return TRUE
+
+#undef GM_LAPTOP_TEXT_LIMIT

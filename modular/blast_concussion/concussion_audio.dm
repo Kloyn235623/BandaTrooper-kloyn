@@ -53,6 +53,10 @@
 			blast_deferred_environment = sound(audio)
 			return
 
+	if(!audio.channel && audio.file)
+		audio = sound(audio)
+		audio.channel = get_free_channel()
+
 	if(audio.channel)
 		var/channel_key = "[audio.channel]"
 		if(audio.file)
@@ -90,18 +94,12 @@
 /client/proc/set_blast_concussion_audio(new_grade)
 	if(blast_concussion_audio == new_grade)
 		return
-	var/old_grade = blast_concussion_audio
 	blast_concussion_audio = new_grade
 	src << sound(null, wait = FALSE, channel = SOUND_CHANNEL_BLAST_TINNITUS)
 	if(new_grade != BLAST_CONCUSSION_DIRECT && blast_deferred_environment)
 		src << blast_deferred_environment
 		blast_deferred_environment = null
-	if(new_grade == BLAST_CONCUSSION_DIRECT || old_grade == BLAST_CONCUSSION_DIRECT)
-		var/sound/all_channels = sound()
-		all_channels.status = SOUND_UPDATE
-		if(new_grade == BLAST_CONCUSSION_DIRECT || mob?.ear_deaf || (mob?.sdisabilities & DISABILITY_DEAF))
-			all_channels.status |= SOUND_MUTE
-		src << all_channels
+	// Mute the tracked game channels individually so the ringing channel stays audible.
 	refresh_blast_sound_channels()
 
 	if(new_grade)
@@ -109,6 +107,10 @@
 
 /client/proc/update_blast_ringing()
 	var/sound/ringing = make_blast_ringing(blast_concussion_audio, prefs.volume_preferences[VOLUME_SFX])
+	if(blast_concussion_audio == BLAST_CONCUSSION_DIRECT && ishuman(mob))
+		var/mob/living/carbon/human/person = mob
+		if(person.blast_concussion)
+			ringing.volume *= person.blast_concussion.recovery_intensity()
 	ringing.file = null
 	ringing.status = SOUND_UPDATE
 	src << ringing
@@ -117,7 +119,7 @@
 	var/severe = grade == BLAST_CONCUSSION_DIRECT
 	var/sample = severe ? 'modular/blast_concussion/sound/tinnitus_severe.wav' : 'modular/blast_concussion/sound/tinnitus.wav'
 	var/sound/ringing = sound(sample, repeat = TRUE, wait = FALSE, channel = SOUND_CHANNEL_BLAST_TINNITUS)
-	ringing.volume = (severe ? 48 : 4) * sfx_volume
+	ringing.volume = (severe ? 64 : 4) * sfx_volume
 	ringing.status = 0
 	return ringing
 

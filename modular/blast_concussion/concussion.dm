@@ -2,6 +2,7 @@
 #define BLAST_CONCUSSION_DIRECT 2
 #define BLAST_CONCUSSION_MILD_TIME (30 SECONDS)
 #define BLAST_CONCUSSION_SEVERE_TIME (4 MINUTES)
+#define BLAST_CONCUSSION_RECOVERY_TIME (30 SECONDS)
 
 /proc/apply_nearby_blast_concussion(turf/epicenter, power, falloff)
 	if(!epicenter || power <= 0)
@@ -31,7 +32,7 @@
 /datum/status_effect/blast_concussion
 	id = "blast_concussion"
 	alert_type = null
-	tick_interval = -1
+	tick_interval = 1 SECONDS
 	remove_on_fullheal = TRUE
 	var/grade
 
@@ -61,11 +62,23 @@
 /datum/status_effect/blast_concussion/proc/update_grade(new_grade)
 	if(new_grade < grade)
 		return
-	var/upgraded = new_grade > grade
+	var/restart_presentation = new_grade > grade || recovery_intensity() < 1
 	grade = new_grade
 	update_duration(grade == BLAST_CONCUSSION_DIRECT ? BLAST_CONCUSSION_SEVERE_TIME : BLAST_CONCUSSION_MILD_TIME)
-	if(upgraded)
+	if(restart_presentation)
 		refresh_presentation()
+
+/datum/status_effect/blast_concussion/proc/recovery_intensity()
+	if(grade != BLAST_CONCUSSION_DIRECT)
+		return 1
+	var/remaining = get_duration_left()
+	if(remaining < 0)
+		return 1 // Initial application happens before the status timer is set.
+	return clamp(remaining / BLAST_CONCUSSION_RECOVERY_TIME, 0, 1)
+
+/datum/status_effect/blast_concussion/tick(seconds_between_ticks)
+	if(owner.client && grade == BLAST_CONCUSSION_DIRECT && recovery_intensity() < 1)
+		owner.client.update_blast_recovery(recovery_intensity())
 
 /datum/status_effect/blast_concussion/proc/refresh_presentation()
 	if(owner.client)
@@ -74,9 +87,21 @@
 /client/proc/sync_blast_concussion()
 	var/mob/living/carbon/human/person = mob
 	var/grade = istype(person) ? person.blast_concussion?.grade : null
+	var/ringing_already_started = blast_concussion_audio == BLAST_CONCUSSION_DIRECT && grade == BLAST_CONCUSSION_DIRECT
 	set_blast_concussion_audio(grade || 0)
+	update_blast_recovery(grade == BLAST_CONCUSSION_DIRECT ? person.blast_concussion.recovery_intensity() : 0, update_ringing = ringing_already_started)
+
+/client/proc/update_blast_recovery(intensity, update_ringing = TRUE)
 	var/atom/movable/plane_master_controller/game_plane = mob?.hud_used?.plane_master_controllers?[PLANE_MASTERS_GAME]
-	if(grade == BLAST_CONCUSSION_DIRECT)
-		game_plane?.add_filter("blast_concussion", 2, gauss_blur_filter(2))
+	if(blast_concussion_audio == BLAST_CONCUSSION_DIRECT)
+		if(intensity > 0.05)
+			if(intensity < 1 && game_plane?.get_filter("blast_concussion"))
+				game_plane.transition_filter("blast_concussion", list("size" = 2 * intensity), 1 SECONDS)
+			else
+				game_plane?.add_filter("blast_concussion", 2, gauss_blur_filter(2 * intensity))
+		else
+			game_plane?.remove_filter("blast_concussion")
+		if(update_ringing)
+			update_blast_ringing()
 	else
 		game_plane?.remove_filter("blast_concussion")

@@ -52,15 +52,40 @@
 
 /datum/action/human_action/activable/cqc/can_use_action()
 	var/mob/living/carbon/human/human = owner
-	return ..() && human.species?.type == /datum/species/human && human.skills?.get_skill_level(SKILL_CQC) >= minimum_skill && human.body_position != LYING_DOWN && !human.get_active_hand() && !human.is_mob_restrained()
+	return !hidden && ..() && human.species?.type == /datum/species/human && human.skills?.get_skill_level(SKILL_CQC) >= minimum_skill && human.body_position != LYING_DOWN && !human.is_mob_restrained()
+
+/datum/action/human_action/activable/cqc/action_activate()
+	. = ..()
+	var/mob/living/carbon/human/human = owner
+	if(human?.selected_ability == src)
+		to_chat(human, SPAN_NOTICE("You can also left-click a target in harm intent with an empty active hand."))
+
+/mob/living/carbon/human/proc/try_cqc_click(atom/target, list/mods, ability_bind)
+	if(!isliving(target) || target == src || interactee || throw_mode)
+		return FALSE
+	if(!ability_bind)
+		if(a_intent != INTENT_HARM || get_active_hand() || !mods[LEFT_CLICK] || mods[MIDDLE_CLICK] || mods[RIGHT_CLICK] || mods[SHIFT_CLICK] || mods[CTRL_CLICK] || mods[ALT_CLICK])
+			return FALSE
+	selected_ability.use_ability(target)
+	return TRUE
 
 /datum/action/human_action/activable/cqc/use_ability(mob/living/victim)
 	var/mob/living/carbon/human/human = owner
-	if(!can_use_action() || !action_cooldown_check() || !istype(victim) || victim == human || victim.stat == DEAD)
+	if(!can_use_action() || !istype(victim) || victim == human || victim.stat == DEAD || HAS_TRAIT(human, TRAIT_WOUNDED_DOWN))
 		return FALSE
-	if(!human.Adjacent(victim) || human.get_target_lock(victim.faction_group) || HAS_TRAIT(victim, TRAIT_NESTED))
+	if(!action_cooldown_check())
+		to_chat(human, SPAN_WARNING("[name] is still on cooldown."))
+		return FALSE
+	if(human.get_active_hand())
+		to_chat(human, SPAN_WARNING("Keep your active hand empty to use [name]."))
+		return FALSE
+	if(!human.Adjacent(victim))
+		to_chat(human, SPAN_WARNING("You need to be next to [victim] to use [name]."))
+		return FALSE
+	if(HAS_TRAIT(victim, TRAIT_NESTED))
 		return FALSE
 	if(victim.handle_barriers(human) != victim)
+		to_chat(human, SPAN_WARNING("Something blocks your reach to [victim]."))
 		return FALSE
 	if(!strike(human, victim))
 		return FALSE
@@ -92,6 +117,8 @@
 	human.flick_attack_overlay(victim, "punch")
 	human.visible_message(SPAN_DANGER("[human] hits [victim] with [lowertext(name)]!"))
 	playsound(victim, attack.attack_sound, 50, TRUE)
+	victim.last_damage_data = create_cause_data(lowertext(name), human)
+	log_attack("[key_name(human)] used [name] on [key_name(victim)] at [AREACOORD(victim)].")
 	victim.apply_armoured_damage(damage, ARMOR_MELEE, BRUTE, zone)
 	return TRUE
 
@@ -121,9 +148,16 @@
 	minimum_skill = 4
 
 /datum/action/human_action/activable/cqc/neck_snap/strike(mob/living/carbon/human/human, mob/living/carbon/human/victim)
-	if(!ishuman(victim) || human.action_busy || victim.pulledby != human)
+	if(!ishuman(victim) || human.action_busy)
+		return FALSE
+	if(human.get_target_lock(victim.faction_group))
+		to_chat(human, SPAN_WARNING("You cannot use [name] on an ally."))
+		return FALSE
+	if(victim.pulledby != human)
+		to_chat(human, SPAN_WARNING("Grab [victim] before using [name]."))
 		return FALSE
 	if(!(victim.dir == human.dir && victim.loc == get_step(human, human.dir)) && victim.body_position != LYING_DOWN && !victim.handcuffed)
+		to_chat(human, SPAN_WARNING("You need to be behind [victim] unless they are down or restrained."))
 		return FALSE
 	if(HAS_TRAIT_FROM(victim, TRAIT_IMMOBILIZED, THROATSLIT_TRAIT))
 		return FALSE
@@ -134,7 +168,7 @@
 	if(QDELETED(victim))
 		return FALSE
 	REMOVE_TRAIT(victim, TRAIT_IMMOBILIZED, THROATSLIT_TRAIT)
-	if(!completed || victim.pulledby != human || victim.stat == DEAD || !can_use_action())
+	if(!completed || victim.pulledby != human || victim.stat == DEAD || !can_use_action() || human.get_active_hand() || human.get_target_lock(victim.faction_group))
 		return FALSE
 	human.visible_message(SPAN_DANGER("[human] snaps [victim]'s neck!"))
 	victim.death(create_cause_data("neck snap", human))

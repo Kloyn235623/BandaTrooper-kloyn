@@ -1,6 +1,47 @@
 /obj/structure/bed/chair/comfy/vehicle/driver/proc/can_drive_vehicle(mob/driver)
 	return skillcheck(driver, SKILL_VEHICLE, required_skill)
 
+/obj/item/explosive/grenade/high_explosive/impact/proc/detonate_impact(direction)
+	if(explosion_power)
+		cell_explosion(get_turf(src), explosion_power, explosion_falloff, falloff_mode, direction, cause_data)
+	if(shrapnel_count)
+		create_shrapnel(loc, shrapnel_count, , ,shrapnel_type, cause_data)
+	qdel(src)
+
+/datum/ammo/grenade_container/doorgun
+	flags_ammo_behavior = AMMO_EXPLOSIVE | AMMO_STRIKES_SURFACE
+
+/datum/ammo/grenade_container/doorgun/on_hit_mob(mob/target, obj/projectile/projectile)
+	detonate_shell(get_turf(target), projectile)
+
+/datum/ammo/grenade_container/doorgun/on_hit_turf(turf/target, obj/projectile/projectile)
+	detonate_shell(target, projectile)
+
+/datum/ammo/grenade_container/doorgun/drop_nade(obj/projectile/projectile)
+	detonate_shell(get_turf(projectile), projectile)
+
+/datum/ammo/grenade_container/doorgun/proc/detonate_shell(turf/impact, obj/projectile/projectile)
+	if(!impact)
+		return
+	var/obj/item/explosive/grenade/high_explosive/impact/grenade = new nade_type(impact)
+	grenade.cause_data = projectile.weapon_cause_data
+	grenade.detonate_impact(projectile.dir)
+
+/obj/item/hardpoint/proc/resolve_blackfoot_surface(atom/target)
+	var/turf/destination = get_turf(target)
+	while(istype(destination, /turf/open_space))
+		var/turf/below = SSmapping.get_turf_below(destination)
+		if(!below || below.z >= destination.z)
+			return
+		destination = below
+	return destination
+
+/obj/item/hardpoint/secondary/doorgun/get_origin_turf()
+	var/turf/origin = ..()
+	if(istype(origin, /turf/open_space/colony_airspace))
+		return resolve_blackfoot_surface(origin)
+	return origin
+
 /obj/structure/bed/chair/comfy/vehicle/driver/blackfoot/can_drive_vehicle(mob/driver)
 	return skillcheck(driver, SKILL_PILOT, required_skill)
 

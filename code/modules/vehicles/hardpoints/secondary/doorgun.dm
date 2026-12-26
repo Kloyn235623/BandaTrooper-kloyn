@@ -56,6 +56,12 @@
 		reload(user)
 		return
 
+	// SS220 EDIT - START: align the airborne grenade with the colony surface.
+	if(istype(get_turf(target), /turf/open_space/colony_airspace))
+		target = resolve_blackfoot_surface(target)
+	if(!target || !get_origin_turf())
+		return
+	// SS220 EDIT - END
 	return ..()
 
 // Just removes the sleep because it sucks

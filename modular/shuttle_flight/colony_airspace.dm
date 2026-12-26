@@ -44,7 +44,13 @@
 			break
 		var/area/location = get_area(below)
 		if(istype(below, /turf/open) && !istype(below, /turf/open/space) && location?.ceiling > CEILING_GLASS)
-			LAZYADD(projections, new /obj/vis_contents_holder/colony_roof(src, null, depth, FALSE))
+			var/roof_type = /obj/vis_contents_holder/colony_roof
+			switch(location.ceiling)
+				if(CEILING_UNDERGROUND_ALLOW_CAS, CEILING_UNDERGROUND_BLOCK_CAS, CEILING_DEEP_UNDERGROUND, CEILING_UNDERGROUND_METAL_ALLOW_CAS, CEILING_UNDERGROUND_METAL_BLOCK_CAS, CEILING_DEEP_UNDERGROUND_METAL)
+					roof_type = /obj/vis_contents_holder/colony_roof/rock
+				if(CEILING_SANDSTONE_ALLOW_CAS)
+					roof_type = /obj/vis_contents_holder/colony_roof/sandstone
+			LAZYADD(projections, new roof_type(src, null, depth, FALSE))
 			break
 		LAZYADD(projections, new /obj/vis_contents_holder(src, below, depth, FALSE))
 		if(!istransparentturf(below))
@@ -55,6 +61,16 @@
 	icon = 'icons/turf/floors/floors.dmi'
 	icon_state = "plating"
 	color = "#606c73"
+
+/obj/vis_contents_holder/colony_roof/rock
+	icon = 'icons/turf/walls/jungle_soro_rock_walls.dmi'
+	icon_state = "strata_jungle"
+	color = "#b2ada3"
+
+/obj/vis_contents_holder/colony_roof/sandstone
+	icon = 'icons/turf/walls/kutjevo/kutjevo.dmi'
+	icon_state = "rock_border"
+	color = "#c8ac89"
 
 SUBSYSTEM_DEF(colony_airview)
 	name = "Colony airspace view"

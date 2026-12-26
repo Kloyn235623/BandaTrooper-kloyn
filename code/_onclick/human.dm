@@ -24,7 +24,12 @@
 			if(mods[RIGHT_CLICK])
 				use_ability = TRUE
 
-	if(selected_ability && use_ability)
+	// SS220 EDIT - START: target CQC without intercepting HUD or vehicle controls.
+	if(istype(selected_ability, /datum/action/human_action/activable/cqc))
+		if(try_cqc_click(A, mods, use_ability))
+			return TRUE
+	// SS220 EDIT - END
+	else if(selected_ability && use_ability)
 		selected_ability.use_ability(A)
 		return TRUE
 

@@ -558,6 +558,7 @@
 /obj/docking_port/stationary/marine_dropship/on_prearrival(obj/docking_port/mobile/arriving_shuttle)
 	. = ..()
 	turn_on_landing_lights()
+	show_mohawk_rotor_wash(arriving_shuttle) // SS220 EDIT
 
 /obj/docking_port/stationary/marine_dropship/on_arrival(obj/docking_port/mobile/arriving_shuttle)
 	. = ..()

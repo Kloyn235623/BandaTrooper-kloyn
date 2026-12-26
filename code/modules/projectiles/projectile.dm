@@ -1176,6 +1176,8 @@
 		return
 
 	if(!P || !density)
+		if(P)
+			show_surface_impact(src, P) // SS220 EDIT: ground impacts can throw material debris.
 		return //It's just an empty turf
 
 	bullet_ping(P)
@@ -1256,10 +1258,15 @@
 
 //This is where the bullet bounces off.
 /atom/proc/bullet_ping(obj/projectile/P, pixel_x_offset = 0, pixel_y_offset = 0)
-	if(!P || !P.ammo.ping)
+	if(!P)
+		return
+	var/material_impact = show_surface_impact(src, P, pixel_x_offset, pixel_y_offset) // SS220 EDIT
+	if(!P.ammo.ping && !material_impact)
 		return
 
 	if(P.ammo.sound_bounce) playsound(src, P.ammo.sound_bounce, 30)
+	if(material_impact) // SS220 EDIT
+		return
 	var/image/I = image('icons/obj/items/weapons/projectiles.dmi', src, P.ammo.ping, 10)
 	var/offset_x = clamp(P.pixel_x + pixel_x_offset, -10, 10)
 	var/offset_y = clamp(P.pixel_y + pixel_y_offset, -10, 10)

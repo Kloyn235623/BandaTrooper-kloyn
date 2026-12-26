@@ -1104,6 +1104,8 @@
 	species.handle_post_spawn(src)
 
 	INVOKE_ASYNC(src, PROC_REF(regenerate_icons))
+	update_endurance_blood() // SS220 EDIT: refresh capacity before restoring blood for the new species.
+	update_cqc_actions() // SS220 EDIT: refresh human-only techniques after changing species.
 	INVOKE_ASYNC(src, PROC_REF(restore_blood))
 	INVOKE_ASYNC(src, PROC_REF(update_body), 1, 0)
 	if(!(species.flags & HAS_UNDERWEAR))

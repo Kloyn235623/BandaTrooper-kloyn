@@ -19,6 +19,19 @@
 
 	///Display code pulled from belt.dm gun belt. Can shave quite a lot off because this pouch can only hold one item at a time.
 
+/obj/item/storage/pouch/pistol/clicked(mob/user, list/mods)
+	if(mods[CTRL_CLICK] && mods[ALT_CLICK] && loc == user && !user.is_mob_incapacitated() && tether_storage_self(user))
+		return TRUE
+	return ..()
+
+/mob/proc/detach_slot_holster_cord(slot_id)
+	var/obj/item/storage/pouch/pistol/holster = get_item_by_slot(slot_id)
+	return istype(holster) && holster.loc == src && holster.tether_storage_self(src)
+
+/obj/item/storage/pouch/pistol/get_examine_text(mob/user)
+	. = ..()
+	if(slung_item && loc == user)
+		. += SPAN_NOTICE("Ctrl + Alt + Click the holster to detach the cord while wearing it.")
 
 /obj/item/storage/pouch/pistol/command
 	name = "command pouch"

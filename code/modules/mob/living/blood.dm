@@ -26,7 +26,7 @@
 	blood_volume = initial(blood_volume)
 
 /mob/living/carbon/human/restore_blood()
-	blood_volume = BLOOD_VOLUME_NORMAL
+	blood_volume = max_blood // SS220 EDIT: restore the Endurance-adjusted normal volume.
 
 
 /*
