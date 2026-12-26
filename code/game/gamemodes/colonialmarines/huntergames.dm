@@ -200,7 +200,7 @@
 		to_world("And you are both the hunter and the hunted!")
 		to_world("Be the <B>last survivor</b> and <B>win glory</B>! Fight in any way you can! Team up or be a loner, it's up to you.")
 		to_world("Be warned though - if someone hasn't died in 3 minutes, the watching Predators get irritated!")
-		world << sound('sound/effects/siren.ogg')
+		sound_to(world, sound('sound/effects/siren.ogg')) // SS220 EDIT
 
 	spawn(1000)
 		loop_package()
@@ -311,7 +311,7 @@
 			to_world(SPAN_ROUNDBODY("One lucky contestant should prepare for a supply drop in 60 seconds."))
 			for(var/mob/dead/D in GLOB.dead_mob_list)
 				to_chat(D, SPAN_ROUNDBODY("Now is your chance to vote for a supply drop beneficiary! Go to Ghost tab, Spectator Vote!"))
-			world << sound('sound/effects/alert.ogg')
+			sound_to(world, sound('sound/effects/alert.ogg')) // SS220 EDIT
 			last_drop = world.time
 			waiting_for_drop_votes = 1
 			sleep(600)
@@ -323,7 +323,7 @@
 				var/mob/living/carbon/human/winner = pick(supply_votes) //Way it works is, more votes = more odds of winning. But not guaranteed.
 				if(istype(winner) && !winner.stat)
 					to_world(SPAN_ROUNDBODY("The spectator and Predator votes have been tallied, and the supply drop recipient is <B>[winner.real_name]</B>! Congrats!"))
-					world << sound('sound/effects/alert.ogg')
+					sound_to(world, sound('sound/effects/alert.ogg')) // SS220 EDIT
 					to_world(SPAN_ROUNDBODY("The package will shortly be dropped off at: [get_area(winner.loc)]."))
 					var/turf/drop_zone = locate(winner.x + rand(-2,2),winner.y + rand(-2,2),winner.z)
 					if(istype(drop_zone))
@@ -331,7 +331,7 @@
 						place_drop(drop_zone,"god", 1)
 				else
 					to_world(SPAN_ROUNDBODY("The spectator and Predator votes have been talled, and the supply drop recipient is dead or dying<B>. Bummer.</b>"))
-					world << sound('sound/misc/sadtrombone.ogg')
+					sound_to(world, sound('sound/misc/sadtrombone.ogg')) // SS220 EDIT
 				supply_votes = list()
 				waiting_for_drop_votes = 0
 		sleep(5000)
@@ -356,11 +356,11 @@
 	if(C < last_tally)
 		if(last_tally - C == 1)
 			to_world(SPAN_ROUNDBODY("A contestant has died! There are now [C] contestants remaining!"))
-			world << sound('sound/effects/explosionfar.ogg')
+			sound_to(world, sound('sound/effects/explosionfar.ogg')) // SS220 EDIT
 		else
 			var/diff = last_tally - C
 			to_world(SPAN_ROUNDBODY("Multiple contestants have died! [diff] in fact. [C] are left!"))
-			spawn(7) world << sound('sound/effects/explosionfar.ogg')
+			spawn(7) sound_to(world, sound('sound/effects/explosionfar.ogg')) // SS220 EDIT
 
 	last_tally = C
 	if(last_tally == 1 || ismob(last_tally))

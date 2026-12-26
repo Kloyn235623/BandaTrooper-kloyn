@@ -1,0 +1,82 @@
+#define BLAST_CONCUSSION_NEARBY 1
+#define BLAST_CONCUSSION_DIRECT 2
+#define BLAST_CONCUSSION_MILD_TIME (30 SECONDS)
+#define BLAST_CONCUSSION_SEVERE_TIME (4 MINUTES)
+
+/proc/apply_nearby_blast_concussion(turf/epicenter, power, falloff)
+	if(!epicenter || power <= 0)
+		return
+	var/radius = clamp(ceil(power / max(falloff, 1)) + 2, 3, 12)
+	for(var/mob/living/carbon/human/person in range(radius, epicenter))
+		person.apply_blast_concussion(FALSE)
+
+/mob/living/carbon/human
+	var/datum/status_effect/blast_concussion/blast_concussion
+
+/mob/proc/has_blast_deafness()
+	return FALSE
+
+/mob/living/carbon/human/has_blast_deafness()
+	return blast_concussion?.grade == BLAST_CONCUSSION_DIRECT
+
+/mob/living/carbon/human/proc/apply_blast_concussion(direct)
+	if(stat == DEAD || (species?.flags & IS_SYNTHETIC))
+		return
+	var/grade = direct ? BLAST_CONCUSSION_DIRECT : BLAST_CONCUSSION_NEARBY
+	if(blast_concussion)
+		blast_concussion.update_grade(grade)
+		return
+	apply_status_effect(/datum/status_effect/blast_concussion, grade)
+
+/datum/status_effect/blast_concussion
+	id = "blast_concussion"
+	alert_type = null
+	tick_interval = -1
+	remove_on_fullheal = TRUE
+	var/grade
+
+/datum/status_effect/blast_concussion/on_creation(mob/living/carbon/human/person, new_grade)
+	grade = new_grade
+	duration = grade == BLAST_CONCUSSION_DIRECT ? BLAST_CONCUSSION_SEVERE_TIME : BLAST_CONCUSSION_MILD_TIME
+	return ..()
+
+/datum/status_effect/blast_concussion/on_apply()
+	var/mob/living/carbon/human/person = owner
+	person.blast_concussion = src
+	RegisterSignal(owner, COMSIG_MOB_DEATH, PROC_REF(on_owner_death))
+	refresh_presentation()
+	return TRUE
+
+/datum/status_effect/blast_concussion/on_remove()
+	UnregisterSignal(owner, COMSIG_MOB_DEATH)
+	var/mob/living/carbon/human/person = owner
+	if(person.blast_concussion == src)
+		person.blast_concussion = null
+		refresh_presentation()
+
+/datum/status_effect/blast_concussion/proc/on_owner_death()
+	SIGNAL_HANDLER
+	qdel(src)
+
+/datum/status_effect/blast_concussion/proc/update_grade(new_grade)
+	if(new_grade < grade)
+		return
+	var/upgraded = new_grade > grade
+	grade = new_grade
+	update_duration(grade == BLAST_CONCUSSION_DIRECT ? BLAST_CONCUSSION_SEVERE_TIME : BLAST_CONCUSSION_MILD_TIME)
+	if(upgraded)
+		refresh_presentation()
+
+/datum/status_effect/blast_concussion/proc/refresh_presentation()
+	if(owner.client)
+		owner.client.sync_blast_concussion()
+
+/client/proc/sync_blast_concussion()
+	var/mob/living/carbon/human/person = mob
+	var/grade = istype(person) ? person.blast_concussion?.grade : null
+	set_blast_concussion_audio(grade || 0)
+	var/atom/movable/plane_master_controller/game_plane = mob?.hud_used?.plane_master_controllers?[PLANE_MASTERS_GAME]
+	if(grade == BLAST_CONCUSSION_DIRECT)
+		game_plane?.add_filter("blast_concussion", 2, gauss_blur_filter(2))
+	else
+		game_plane?.remove_filter("blast_concussion")

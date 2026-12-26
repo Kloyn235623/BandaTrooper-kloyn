@@ -53,7 +53,7 @@
 			playtitlemusic()
 	else
 		to_chat(src, SPAN_BOLDNOTICE("You will no longer hear music in the game lobby."))
-		src << sound(null, repeat = 0, wait = 0, volume = 85, channel = SOUND_CHANNEL_LOBBY) // stop the jamsz
+		sound_to(src, sound(null, repeat = 0, wait = 0, volume = 85, channel = SOUND_CHANNEL_LOBBY)) // stop the jamsz
 
 /client/verb/togglerebootsound()
 	set name = "Hear/Silence Reboot Sound"
@@ -125,8 +125,8 @@
 			soundOutput.update_ambience(null, null, TRUE)
 	else
 		to_chat(src,SPAN_BOLDNOTICE( "You will no longer hear ambient sounds."))
-		src << sound(null, repeat = 0, wait = 0, volume = 0, channel = SOUND_CHANNEL_AMBIENCE)
-		src << sound(null, repeat = 0, wait = 0, volume = 0, channel = SOUND_CHANNEL_SOUNDSCAPE)
+		sound_to(src, sound(null, repeat = 0, wait = 0, volume = 0, channel = SOUND_CHANNEL_AMBIENCE)) // SS220 EDIT
+		sound_to(src, sound(null, repeat = 0, wait = 0, volume = 0, channel = SOUND_CHANNEL_SOUNDSCAPE)) // SS220 EDIT
 
 /client/verb/toggle_roundstart_flash()
 	set name = "Toggle Roundstart Flash"

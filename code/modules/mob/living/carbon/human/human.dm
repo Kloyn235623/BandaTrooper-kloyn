@@ -160,6 +160,9 @@
 		player_survival_log_damage_block("ex_act", damage, BRUTE, severity, cause_data)
 		return
 
+	if(damage > 0)
+		apply_blast_concussion(TRUE)
+
 	var/anti_gib_triggered = (severity >= EXPLOSION_THRESHOLD_GIB || damage >= EXPLOSION_THRESHOLD_GIB)
 	if(anti_gib_triggered && player_survival_apply_non_gib_fallback(last_damage_data, damage, severity, TRUE))
 		return

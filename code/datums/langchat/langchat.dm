@@ -116,7 +116,7 @@
 
 	langchat_listeners = listeners
 	for(var/mob/M in langchat_listeners)
-		if(langchat_client_enabled(M) && !M.ear_deaf && (skip_language_check || M.say_understands(src, language)))
+		if(langchat_client_enabled(M) && !isdeaf(M) && (skip_language_check || M.say_understands(src, language))) // SS220 EDIT
 			M.client.images += langchat_image
 
 	if(isturf(src) || isturf(loc))
@@ -163,7 +163,7 @@
 
 	langchat_listeners = listeners
 	for(var/mob/M in langchat_listeners)
-		if(langchat_client_enabled(M) && !M.ear_deaf && M.say_understands(src, language))
+		if(langchat_client_enabled(M) && !isdeaf(M) && M.say_understands(src, language)) // SS220 EDIT
 			M.client.images += langchat_image
 
 	if(isturf(loc))

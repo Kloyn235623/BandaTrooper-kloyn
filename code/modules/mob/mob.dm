@@ -123,7 +123,7 @@
 			else
 				msg = alt
 				type = alt_type
-		if(type & SHOW_MESSAGE_AUDIBLE && (sdisabilities & DISABILITY_DEAF || ear_deaf))//Hearing related
+		if(type & SHOW_MESSAGE_AUDIBLE && isdeaf(src)) // SS220 EDIT: include blast deafness.
 			if(!alt)
 				return
 			else

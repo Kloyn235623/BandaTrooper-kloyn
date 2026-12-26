@@ -40,7 +40,7 @@
 		message = "<i>[message]</i>"
 
 
-	if(sdisabilities & DISABILITY_DEAF || ear_deaf)
+	if(isdeaf(src)) // SS220 EDIT
 		if(speaker == src)
 			to_chat(src, SPAN_WARNING("You cannot hear yourself speak!"))
 		else
@@ -120,7 +120,7 @@
 		if(3)
 			fontsize_style = "large"
 
-	if(sdisabilities & DISABILITY_DEAF || ear_deaf)
+	if(isdeaf(src)) // SS220 EDIT
 		if(prob(20))
 			to_chat(src, SPAN_WARNING("You feel your headset vibrate but can hear nothing from it!"), type = MESSAGE_TYPE_RADIO)
 	else if(track)
@@ -172,7 +172,7 @@
 	if(!say_understands(speaker, language))
 		clear_char_probability = 25
 
-	if(sdisabilities & DISABILITY_DEAF || ear_deaf)
+	if(isdeaf(src)) // SS220 EDIT
 		if(speaker == src)
 			to_chat(src, SPAN_WARNING("You cannot hear yourself speak!"))
 		else

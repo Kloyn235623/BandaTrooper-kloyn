@@ -261,9 +261,9 @@
 
 
 	for (var/mob/O in hearers(GLOB.world_view_size, M))
-		O << sound('sound/effects/Heart Beat.ogg', repeat = 1, wait = 0, volume = 100, channel = 2) //play on same channel as ambience
+		sound_to(O, sound('sound/effects/Heart Beat.ogg', repeat = 1, wait = 0, volume = 100, channel = 2)) //play on same channel as ambience
 		spawn(kill_delay)
-			O << sound(, , , , channel = 2) //cut sound
+			sound_to(O, sound(, , , , channel = 2)) //cut sound
 
 
 	spawn(kill_delay) //OMAE WA MOU SHINDEIRU

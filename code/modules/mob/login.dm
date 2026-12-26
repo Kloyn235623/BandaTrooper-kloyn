@@ -65,3 +65,4 @@
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_MOB_LOGGED_IN, src)
 	SEND_SIGNAL(client, COMSIG_CLIENT_MOB_LOGGED_IN, src)
 	SEND_SIGNAL(src, COMSIG_MOB_LOGGED_IN)
+	client.sync_blast_concussion() // SS220 EDIT: restore concussion effects on reconnect or clear them on body switch.
