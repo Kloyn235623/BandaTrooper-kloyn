@@ -74,11 +74,14 @@
 	var/remaining = get_duration_left()
 	if(remaining < 0)
 		return 1 // Initial application happens before the status timer is set.
-	return clamp(remaining / BLAST_CONCUSSION_RECOVERY_TIME, 0, 1)
+	var/intensity = clamp(remaining / BLAST_CONCUSSION_RECOVERY_TIME, 0, 1)
+	return intensity * intensity * (3 - 2 * intensity)
 
 /datum/status_effect/blast_concussion/tick(seconds_between_ticks)
-	if(owner.client && grade == BLAST_CONCUSSION_DIRECT && recovery_intensity() < 1)
-		owner.client.update_blast_recovery(recovery_intensity())
+	if(owner.client && grade == BLAST_CONCUSSION_DIRECT)
+		var/intensity = recovery_intensity()
+		if(intensity < 1)
+			owner.client.update_blast_recovery(intensity)
 
 /datum/status_effect/blast_concussion/proc/refresh_presentation()
 	if(owner.client)
@@ -94,7 +97,7 @@
 /client/proc/update_blast_recovery(intensity, update_ringing = TRUE)
 	var/atom/movable/plane_master_controller/game_plane = mob?.hud_used?.plane_master_controllers?[PLANE_MASTERS_GAME]
 	if(blast_concussion_audio == BLAST_CONCUSSION_DIRECT)
-		if(intensity > 0.05)
+		if(intensity > 0)
 			if(intensity < 1 && game_plane?.get_filter("blast_concussion"))
 				game_plane.transition_filter("blast_concussion", list("size" = 2 * intensity), 1 SECONDS)
 			else

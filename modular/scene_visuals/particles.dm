@@ -13,6 +13,12 @@
 /turf/closed/wall/mineral/sandstone/projectile_surface_material()
 	return "stone"
 
+/turf/closed/wall/ancient_temple/sandstone/projectile_surface_material()
+	return "stone"
+
+/turf/closed/mineral/projectile_surface_material()
+	return "stone"
+
 /turf/open/asphalt/projectile_surface_material()
 	return "stone"
 
@@ -25,7 +31,13 @@
 /turf/open/floor/plating/projectile_surface_material()
 	return "metal"
 
-/turf/open/floor/wood/projectile_surface_material()
+/turf/open/floor/projectile_surface_material()
+	if(is_wood_floor())
+		return "wood"
+	if(is_plasteel_floor())
+		return "metal"
+
+/turf/open/floor/hybrisa/wood/projectile_surface_material()
 	return "wood"
 
 /obj/structure/barricade/wooden/projectile_surface_material()
@@ -65,11 +77,23 @@
 	friction = 0.13
 	spin = generator(GEN_NUM, -18, 18)
 
+/particles/scene_visuals/stone
+	lifespan = 10
+	fade = 8
+	scale = generator(GEN_NUM, 0.6, 0.95)
+	grow = 0.08
+	spin = 0
+
+/particles/scene_visuals/wood
+	lifespan = 7
+	fade = 4
+	spin = generator(GEN_NUM, -30, 30)
+
 /particles/scene_visuals/rotor
 	count = 18
 	spawning = 6
-	lifespan = 11
-	fade = 8
+	lifespan = 16
+	fade = 11
 	scale = generator(GEN_NUM, 0.65, 1.15)
 	grow = 0.035
 	friction = 0.10
@@ -78,7 +102,7 @@
 	name = "surface particles"
 	randomdir = FALSE
 	duration = 0.6 SECONDS
-	plane = GAME_PLANE
+	plane = ABOVE_GAME_PLANE
 
 /obj/effect/temp_visual/scene_particles/Initialize(mapload, particle_kind, angle, origin_x = 0, origin_y = 0)
 	pixel_x = origin_x
@@ -87,15 +111,30 @@
 	if(rotor_wash)
 		duration = 1.7 SECONDS
 		layer = ABOVE_LYING_MOB_LAYER
+	else
+		icon = 'modular/scene_visuals/icons/particles.dmi'
+		icon_state = particle_kind
+		addtimer(CALLBACK(src, PROC_REF(clear_impact_flash)), 0.25 SECONDS)
 	. = ..()
-	particles = rotor_wash ? new /particles/scene_visuals/rotor : new /particles/scene_visuals
+	switch(particle_kind)
+		if("rotor_dust", "rotor_mist")
+			particles = new /particles/scene_visuals/rotor
+		if("stone")
+			particles = new /particles/scene_visuals/stone
+		if("wood")
+			particles = new /particles/scene_visuals/wood
+		else
+			particles = new /particles/scene_visuals
 	particles.icon_state = particle_kind
-	var/speed = rotor_wash ? 4.5 : (particle_kind == "metal" ? 3.2 : 1.7)
+	var/speed = rotor_wash ? 4.5 : (particle_kind == "stone" ? 1.3 : 3.2)
 	var/spread = rotor_wash ? 1.8 : 1.15
 	var/dx = sin(angle) * speed
 	var/dy = cos(angle) * speed
 	particles.velocity = generator(GEN_VECTOR, list(dx - spread, dy - spread), list(dx + spread, dy + spread))
-	addtimer(CALLBACK(src, PROC_REF(stop_scene_particles)), rotor_wash ? 0.5 SECONDS : 0.1 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(stop_scene_particles)), rotor_wash ? 0.6 SECONDS : 0.25 SECONDS)
+
+/obj/effect/temp_visual/scene_particles/proc/clear_impact_flash()
+	icon = null
 
 /obj/effect/temp_visual/scene_particles/proc/stop_scene_particles()
 	particles.spawning = 0
@@ -123,6 +162,10 @@
 		if(!istype(surface) || surface.density || istype(surface, /turf/open/space) || !daylight_exposed(get_area(surface)))
 			continue
 		var/kind = surface.rotor_wash_kind()
+		if(!kind)
+			var/turf/open/inner_surface = get_step(surface, get_dir(surface, center))
+			if(istype(inner_surface) && !inner_surface.density && daylight_exposed(get_area(inner_surface)))
+				kind = inner_surface.rotor_wash_kind()
 		if(kind)
 			new /obj/effect/temp_visual/scene_particles(surface, kind, delta_to_angle(sample_x - center.x, sample_y - center.y))
 			emitted++

@@ -15,19 +15,25 @@
 /turf/open/proc/wet_ground_state(raining)
 	if(istype(src, /turf/open/space) || density)
 		return
-	var/variant = (x + y * 3) % 5
+	var/variant = (x * 23 + y * 17 + x * y * 7) % 19
 	var/turf/open/gm/river/water = src
 	if(istype(water) && !water.covered)
-		return raining && variant < 2 ? "ripples[variant]" : "water"
-	if(get_dirt_type() != NO_DIRT || istype(src, /turf/open/floor/wood))
-		return "earth"
-	if(istype(src, /turf/open/floor) || istype(src, /turf/open/asphalt))
-		if(variant == 0)
+		return raining && variant < 8 ? "ripples[variant % 2]" : "water"
+	var/material = projectile_surface_material()
+	if(get_dirt_type() != NO_DIRT)
+		if(variant < 2)
 			return raining ? "puddle_rain" : "puddle"
-		return projectile_surface_material() == "stone" ? "earth" : "metal"
+		return "earth"
+	if(material == "wood")
+		return "earth"
+	if(istype(src, /turf/open/floor) || material == "stone")
+		if(variant < 3)
+			return raining ? "puddle_rain" : "puddle"
+		return material == "stone" ? "earth" : "metal"
 
 /image/wet_ground
 	var/last_exposed_at
+	var/last_exposed_wetness
 
 /client
 	var/list/wet_ground_images
@@ -72,22 +78,26 @@ SUBSYSTEM_DEF(wet_ground)
 			var/exposed = ground.is_outdoor_rain_surface()
 			if(!exposed && !patch)
 				continue
-			var/amount = exposed ? wetness : wetness * max(0, 1 - (world.time - patch.last_exposed_at) / WET_GROUND_DRY_TIME)
+			var/last_exposed = patch?.last_exposed_at
+			var/last_exposed_wetness = patch?.last_exposed_wetness
+			var/amount = exposed ? wetness : max(0, last_exposed_wetness - (world.time - last_exposed) / WET_GROUND_DRY_TIME)
 			var/state = ground.wet_ground_state(raining && exposed)
-			var/opacity = round(amount * 255, 17)
+			var/puddle = state == "puddle" || state == "puddle_rain"
+			var/opacity = round(clamp(amount * (puddle ? 400 : 255), 0, 255), 17)
 			if(!state || opacity <= 0)
 				continue
 			if(!patch || patch.icon_state != state)
 				if(patch)
 					images -= patch
-				var/last_exposed = patch?.last_exposed_at
-				patch = new('modular/scene_visuals/icons/wet_ground.dmi', ground, state, ABOVE_TURF_LAYER + 0.005)
+				patch = new('modular/scene_visuals/icons/wet_ground.dmi', ground, state, ABOVE_WEED_LAYER - 0.004)
 				patch.last_exposed_at = last_exposed
+				patch.last_exposed_wetness = last_exposed_wetness
 				patch.plane = FLOOR_PLANE
 				patch.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 				images += patch
 			if(exposed)
 				patch.last_exposed_at = world.time
+				patch.last_exposed_wetness = wetness
 			if(patch.alpha != opacity)
 				patch.alpha = opacity
 			LAZYSET(current, ground, patch)

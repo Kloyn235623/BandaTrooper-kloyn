@@ -467,6 +467,8 @@
 		if(T && T.loc)
 			T.bullet_act(src)
 		return TRUE
+	if(T == original && T == target_turf)
+		show_surface_impact(T, src) // SS220 EDIT: show material feedback when aiming at a bare floor tile.
 	return FALSE
 
 /obj/projectile/proc/handle_object(obj/O)
