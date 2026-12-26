@@ -55,6 +55,7 @@
 #include "dima_bots/_dima_bots.dme"
 #include "gas_mask_visor/_gas_mask_visor.dme"
 #include "weapon_lighting/rail_flashlight.dm"
+#include "weapon_lighting/muzzle_effects.dm"
 
 #include "eyelids/_eyelids.dme"
 

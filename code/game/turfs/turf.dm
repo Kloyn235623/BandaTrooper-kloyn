@@ -478,6 +478,7 @@
 	if(thisarea.lighting_effect)
 		W.overlays += thisarea.lighting_effect
 
+	SSdima_daylight?.refresh_facade_at(W) // SS220 EDIT: recompute exterior wall light after construction or demolition.
 	W.levelupdate()
 	return W
 

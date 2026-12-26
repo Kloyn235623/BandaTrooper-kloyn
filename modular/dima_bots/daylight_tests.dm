@@ -5,6 +5,7 @@
 /datum/unit_test/dima_daylight/Run()
 	var/area/open_air
 	var/area/roofed
+	var/turf/closed/wall/facade
 	for(var/area/candidate as anything in GLOB.all_areas)
 		if(!is_ground_level(candidate.z))
 			continue
@@ -12,7 +13,12 @@
 			open_air = candidate
 		else
 			roofed = candidate
-		if(open_air && roofed)
+			if(!facade)
+				for(var/turf/closed/wall/wall in candidate)
+					if(wall.is_daylight_facade())
+						facade = wall
+						break
+		if(open_air && roofed && facade)
 			break
 	if(!open_air || !roofed)
 		return Fail("Need outdoor and sheltered ground areas", __FILE__, __LINE__)
@@ -32,6 +38,8 @@
 			return Fail("Ambient lighting failed for [profile]", __FILE__, __LINE__)
 		if(roofed.base_lighting_color != roofed_color || roofed.base_lighting_alpha != roofed_alpha)
 			return Fail("An outdoor preset modified a roofed area", __FILE__, __LINE__)
+		if(facade && (!facade.daylight_facade || !facade.luminosity || !facade.opacity))
+			return Fail("The perimeter wall lost its daylight or stopped occluding the interior", __FILE__, __LINE__)
 		for(var/atom/movable/caster in list(person, table))
 			var/image/projection = SSdima_daylight.create_shadow(caster, settings)
 			if(projection.loc != caster || projection.plane != FLOOR_PLANE || projection.alpha <= 0)
@@ -46,6 +54,9 @@
 	focus = TRUE
 
 /datum/unit_test/dima_shadow_and_rail_light/Run()
+	var/list/north_cursor = rail_light_cursor_offset("map:8:16,11:16", 7, 0, 0)
+	if(length(north_cursor) != 2 || north_cursor[1] != 0 || north_cursor[2] != 96)
+		return Fail("A cursor north of the holder did not resolve on the main map", __FILE__, __LINE__)
 	var/mob/living/carbon/human/person = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
 	var/mob/living/carbon/xenomorph/runner/runner = allocate(/mob/living/carbon/xenomorph/runner, run_loc_floor_top_right)
 	var/obj/item/weapon/gun/rifle/m41a/rifle = allocate(/obj/item/weapon/gun/rifle/m41a, run_loc_floor_bottom_left)
@@ -83,6 +94,25 @@
 	attachment.turn_light(person, FALSE, forced = TRUE)
 	if(rifle.light_on || length(person.underlays) != underlays_before)
 		return Fail("Switching the flashlight off did not remove the cone immediately", __FILE__, __LINE__)
+
+/datum/unit_test/gun_muzzle_emission
+	focus = TRUE
+
+/datum/unit_test/gun_muzzle_emission/Run()
+	var/turf/destination = run_loc_floor_bottom_left
+	var/mob/living/carbon/human/person = allocate(/mob/living/carbon/human, destination)
+	var/obj/item/weapon/gun/rifle/m41a/rifle = allocate(/obj/item/weapon/gun/rifle/m41a, destination)
+	rifle.set_gun_user(person)
+	var/original_range = rifle.light_range
+	rifle.muzzle_flash(90)
+	var/obj/effect/temp_visual/gun_muzzle_emission/emission = locate() in destination
+	if(!emission?.particles || !emission.light_on || emission.pixel_x != 13 || emission.pixel_y != 0)
+		return Fail("The shot did not create its own lit powder smoke at the muzzle", __FILE__, __LINE__)
+	if(rifle.light_on || rifle.light_range != original_range || !(rifle.muzzle_flash in person.vis_contents))
+		return Fail("The muzzle flash modified the gun light or did not attach to its holder", __FILE__, __LINE__)
+	emission.stop_emission()
+	if(emission.light_on || emission.particles.spawning || emission.density || emission.opacity)
+		return Fail("The shot emitter did not stop cleanly as a cosmetic effect", __FILE__, __LINE__)
 
 /datum/unit_test/dima_fence_junction
 	focus = TRUE
