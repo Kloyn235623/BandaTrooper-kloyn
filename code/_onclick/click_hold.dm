@@ -74,6 +74,7 @@
 		SEND_SIGNAL(src, COMSIG_CLIENT_LMB_UP, A, params)
 
 /client/MouseDrag(atom/src_obj, atom/over_obj, turf/src_loc, turf/over_loc, src_ctl, over_ctl, params)
+	queue_rail_light_aim(over_ctl, params) // SS220 EDIT: keep aiming the flashlight during mouse drag.
 	if(!over_obj)
 		return
 

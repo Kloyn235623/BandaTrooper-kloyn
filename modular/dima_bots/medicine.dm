@@ -66,9 +66,9 @@
 	return patient && !QDELETED(patient) && patient.stat != DEAD && !issynth(patient) && (patient.getBruteLoss() > 5 || patient.getFireLoss() > 5 || patient.getToxLoss() > 5 || patient.getOxyLoss() > 5 || patient.is_bleeding() || patient.has_broken_limbs() || has_internal_wounds(patient) || (medic_operation?.target == patient && patient.incision_depths[medic_operation.location] != SURGERY_DEPTH_SURFACE))
 
 /datum/dima_bot/proc/treatment_valid(mob/living/carbon/human/patient, generation)
-	if(role == "medic" && (brain.current_target || brain.in_combat))
+	if((role == "medic" || patient == bot) && (brain.current_target || brain.in_combat))
 		return FALSE
-	return bot && !QDELETED(bot) && bot.stat == CONSCIOUS && !bot.client && generation == order_generation && patient && !QDELETED(patient) && patient.stat != DEAD && bot.Adjacent(patient) && brain.faction_check(patient)
+	return bot && !QDELETED(bot) && bot.stat == CONSCIOUS && !bot.client && generation == order_generation && patient && !QDELETED(patient) && patient.stat != DEAD && (patient == bot || (bot.Adjacent(patient) && is_ally(patient)))
 
 /datum/dima_bot/proc/hold_medical_item(obj/item/item)
 	if(item == bot.get_active_hand())
@@ -163,7 +163,7 @@
 	brain.primary_weapon?.set_target(null)
 	bot.a_intent_change(INTENT_HELP)
 	var/list/items = owned_items()
-	if(last_scanned_patient != patient || world.time >= scan_valid_until)
+	if(patient != bot && (last_scanned_patient != patient || world.time >= scan_valid_until))
 		var/obj/item/device/healthanalyzer/scanner = locate() in items
 		if(!scanner || !hold_medical_item(scanner))
 			return FALSE

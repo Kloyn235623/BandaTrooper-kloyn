@@ -116,7 +116,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	brain.hold_position = FALSE
 	brain.grenading_allowed = FALSE
 	brain.action_whitelist = null
-	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/dima_demolition, /datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/dima_weapon_recovery, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_awareness, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
+	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/dima_demolition, /datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload/dima, /datum/ai_action/dima_weapon_recovery, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_awareness, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
 	RegisterSignal(bot, COMSIG_PARENT_QDELETING, PROC_REF(on_bot_deleted))
 	RegisterSignal(bot, COMSIG_MOB_DEATH, PROC_REF(on_bot_death))
 	RegisterSignal(bot, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(check_move))
@@ -167,6 +167,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 		if(controls?.pending_transfer == src)
 			controls.pending_transfer = null
 	commander = null
+	commander_last_turf = null
 
 /datum/dima_bot/proc/on_commander_lost()
 	SIGNAL_HANDLER
@@ -195,6 +196,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	bot.resisting = TRUE
 	clear_commander()
 	commander = player
+	commander_last_turf = get_turf(player)
 	reset_tactics()
 	RegisterSignal(player, COMSIG_PARENT_QDELETING, PROC_REF(on_commander_lost))
 	RegisterSignal(player, COMSIG_MOB_DEATH, PROC_REF(on_commander_lost))
@@ -213,7 +215,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 	select_initial_weapon()
 	brain.hold_position = TRUE
 	brain.action_whitelist = null
-	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/dima_demolition, /datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload, /datum/ai_action/dima_weapon_recovery, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_support, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_awareness, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
+	brain.action_blacklist = GLOB.AI_actions.Copy() - list(/datum/ai_action/dima_demolition, /datum/ai_action/fire_at_target/dima, /datum/ai_action/dima_launcher, /datum/ai_action/select_primary, /datum/ai_action/reload/dima, /datum/ai_action/dima_weapon_recovery, /datum/ai_action/resist_burning, /datum/ai_action/dima_orders, /datum/ai_action/dima_support, /datum/ai_action/dima_rescue, /datum/ai_action/dima_medical_lock, /datum/ai_action/dima_awareness, /datum/ai_action/dima_repairs, /datum/ai_action/dima_tactics, /datum/ai_action/dima_cargo_hands, /datum/ai_action/dima_escape_fire)
 	bot.face_atom(player)
 	if(announce)
 		bot.say(pick("Перехожу под ваше командование.", "Что от меня требуется.", "А?", "Слушаю сэр."))
@@ -384,10 +386,7 @@ GLOBAL_DATUM(dima_bot_registry, /datum/dima_bot_registry)
 		controller.flank(brain.current_target)
 		return ONGOING_ACTION_COMPLETED
 	if(controller.order == "follow")
-		if(controller.commander.stat == DEAD || controller.commander.z != controller.bot.z)
-			controller.finish_work("Ожидаю новых приказов.")
-		else if(get_dist(controller.bot, controller.commander) > 2)
-			controller.move_for_order(get_turf(controller.commander))
+		controller.follow_commander()
 	else if(controller.order == "guard")
 		controller.patrol()
 	return ONGOING_ACTION_COMPLETED

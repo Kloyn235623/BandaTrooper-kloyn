@@ -20,6 +20,8 @@
 #include "consumables.dm"
 #include "repairs.dm"
 #include "equipment_templates.dm"
+#include "daylight.dm"
+#include "daylight_tests.dm"
 #include "game_master.dm"
 #include "tests.dm"
 
@@ -37,3 +39,5 @@
 
 #include "ib_consent.dm"
 
+
+#include "tests_followup.dm"

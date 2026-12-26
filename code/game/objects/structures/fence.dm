@@ -219,6 +219,7 @@
 
 /obj/structure/fence/Destroy()
 	density = FALSE
+	forms_junctions = FALSE // SS220 EDIT: neighbors must stop joining to this fence before deletion.
 	update_nearby_icons()
 	. = ..()
 
@@ -227,11 +228,21 @@
 	. = ..()
 	setDir(ini_dir)
 
+// SS220 EDIT - START: refresh both sides of a moved fence.
+/obj/structure/fence/Moved(atom/oldloc, direction, Forced)
+	. = ..()
+	if(forms_junctions && oldloc != loc)
+		if(isturf(oldloc))
+			update_nearby_icons(oldloc)
+		if(isturf(loc))
+			update_nearby_icons(loc)
+// SS220 EDIT - END
+
 //This proc is used to update the icons of nearby windows.
-/obj/structure/fence/proc/update_nearby_icons()
+/obj/structure/fence/proc/update_nearby_icons(turf/origin = get_turf(src)) // SS220 EDIT
 	update_icon()
 	for(var/direction in GLOB.cardinals)
-		for(var/obj/structure/fence/fence in get_step(src, direction))
+		for(var/obj/structure/fence/fence in get_step(origin, direction)) // SS220 EDIT
 			if(fence.forms_junctions)
 				fence.update_icon()
 
@@ -240,21 +251,15 @@
 	if(door)
 		icon_state = cut ? "brokendoor" : "door_closed" // SS220 EDIT: don't replace chainlink door states with a missing fence junction state.
 		return
-	//A little cludge here, since I don't know how it will work with slim windows. Most likely VERY wrong.
-	//this way it will only update full-tile ones
-	//This spawn is here so windows get properly updated when one gets deleted.
-	spawn(2)
-		if(!src)
-			return
-		for(var/obj/structure/fence/fence in orange(src, 1))
-			if(!fence.forms_junctions)
-				continue
-			if(abs(x - fence.x) - abs(y - fence.y)) //Doesn't count grilles, placed diagonally to src
-				junction |= get_dir(src, fence)
-		if(cut)
-			icon_state = "broken[basestate][junction]"
-		else
-			icon_state = "[basestate][junction]"
+	// SS220 EDIT - START: rebuild junctions from current cardinal neighbors.
+	junction = 0
+	for(var/direction in GLOB.cardinals)
+		for(var/obj/structure/fence/fence in get_step(src, direction))
+			if(fence.forms_junctions && !QDELETED(fence))
+				junction |= direction
+				break
+	icon_state = cut ? "broken[basestate][junction]" : "[basestate][junction]"
+	// SS220 EDIT - END
 
 /obj/structure/fence/fire_act(exposed_temperature, exposed_volume)
 	if(exposed_temperature > T0C + 800)

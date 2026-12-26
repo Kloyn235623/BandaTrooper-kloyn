@@ -1,0 +1,114 @@
+/client
+	var/rail_light_screen_loc
+	var/rail_light_aim_pending = FALSE
+
+/client/MouseMove(object, location, control, params)
+	. = ..()
+	queue_rail_light_aim(control, params)
+
+/client/proc/queue_rail_light_aim(control, params)
+	if((control != "mapwindow.map" && control != "map") || !mob || (eye && eye != mob))
+		return
+	var/obj/item/weapon/gun/left = mob.l_hand
+	var/obj/item/weapon/gun/right = mob.r_hand
+	if(!(istype(left) && (left.flags_gun_features & GUN_FLASHLIGHT_ON)) && !(istype(right) && (right.flags_gun_features & GUN_FLASHLIGHT_ON)))
+		return
+
+	var/list/modifiers = params2list(params)
+	rail_light_screen_loc = modifiers[SCREEN_LOC]
+	if(rail_light_screen_loc && !rail_light_aim_pending)
+		rail_light_aim_pending = TRUE
+		addtimer(CALLBACK(src, PROC_REF(apply_rail_light_aim)), 0.1 SECONDS)
+
+/client/proc/apply_rail_light_aim()
+	rail_light_aim_pending = FALSE
+	if(!mob || (eye && eye != mob))
+		return
+	var/list/coordinates = splittext(rail_light_screen_loc, ",")
+	if(length(coordinates) != 2)
+		return
+	var/list/horizontal = splittext(coordinates[1], ":")
+	var/list/vertical = splittext(coordinates[2], ":")
+	if(length(horizontal) != 2 || length(vertical) != 2)
+		return
+
+	var/list/view_size = getviewsize(view)
+	var/dx = (text2num(horizontal[1]) - 1 - view_size[1] / 2) * world.icon_size + text2num(horizontal[2]) + pixel_x
+	var/dy = (text2num(vertical[1]) - 1 - view_size[2] / 2) * world.icon_size + text2num(vertical[2]) + pixel_y
+	if(abs(dx) < 2 && abs(dy) < 2)
+		return
+	for(var/obj/item/weapon/gun/gun in mob.get_hands())
+		if(!(gun.flags_gun_features & GUN_FLASHLIGHT_ON) || !gun.light_on)
+			continue
+		var/datum/component/overlay_lighting/light = gun.GetComponent(/datum/component/overlay_lighting)
+		if(light?.current_holder != mob)
+			continue
+		var/list/emitter = light.rail_light_muzzle(gun)
+		var/angle = round(delta_to_angle(dx - emitter[1], dy - emitter[2]) + 2.5, 5) % 360
+		if(light.rail_aim_holder == mob && light.rail_aim_angle == angle)
+			continue
+		light.rail_aim_holder = mob
+		light.rail_aim_angle = angle
+		light.cast_rail_flashlight(TRUE)
+
+/datum/component/overlay_lighting
+	var/atom/movable/rail_aim_holder
+	var/rail_aim_angle
+	var/rail_cone_active = FALSE
+
+/datum/component/overlay_lighting/proc/uses_rail_flashlight()
+	var/obj/item/weapon/gun/gun = parent
+	return istype(gun) && (gun.flags_gun_features & GUN_FLASHLIGHT_ON)
+
+/datum/component/overlay_lighting/proc/rail_light_muzzle(obj/item/weapon/gun/gun)
+	var/mob/carrier = current_holder
+	if(!istype(carrier) || gun.loc != carrier)
+		return list(0, 0)
+	// Match the in-hand muzzle flash position in each direction.
+	var/muzzle_x = (current_direction & EAST) ? 13 : ((current_direction & WEST) ? -12 : 0)
+	var/muzzle_y = (current_direction & NORTH) ? 13 : ((current_direction & SOUTH) ? -12 : 0)
+	if(current_direction == SOUTHEAST)
+		muzzle_y = -10
+	return list(muzzle_x, muzzle_y)
+
+/datum/component/overlay_lighting/proc/cast_rail_flashlight(is_lit)
+	var/obj/item/weapon/gun/gun = parent
+	if(!uses_rail_flashlight())
+		if(rail_cone_active)
+			current_holder.underlays -= cone
+			cone.icon = 'icons/effects/light_overlays/light_cone.dmi'
+			cone.dir = SOUTH
+			cone.transform = matrix().Translate(-32, -32)
+			rail_cone_active = FALSE
+			rail_aim_holder = null
+		return FALSE
+
+	var/turf/origin = get_turf(current_holder)
+	if(!is_lit || !origin)
+		return FALSE
+	if(current_holder != rail_aim_holder || gun.loc != rail_aim_holder)
+		rail_aim_holder = null
+	var/angle = rail_aim_holder ? rail_aim_angle : dir2angle(current_direction)
+	var/aim_x = sin(angle)
+	var/aim_y = cos(angle)
+	var/list/emitter = rail_light_muzzle(gun)
+	var/source_x = emitter[1]
+	var/source_y = emitter[2]
+	var/reach = clamp(round(range) + 2, 1, 10)
+	for(var/distance in 1 to reach)
+		var/tile_x = round(0.5 + source_x / world.icon_size + distance * aim_x)
+		var/tile_y = round(0.5 + source_y / world.icon_size + distance * aim_y)
+		var/turf/ahead = locate(origin.x + tile_x, origin.y + tile_y, origin.z)
+		if(!ahead || IS_OPAQUE_TURF(ahead))
+			reach = max(0.5, distance - 0.5)
+			break
+
+	current_holder.underlays -= visible_mask
+	current_holder.underlays -= cone
+	cone.icon = 'modular/weapon_lighting/icons/muzzle_beam.dmi'
+	var/stretch = reach * world.icon_size / 63
+	// The north-pointing sprite starts at its center, so rotation keeps its tip at the muzzle.
+	cone.transform = matrix(aim_y, aim_x * stretch, source_x - 48, -aim_x, aim_y * stretch, source_y - 48)
+	current_holder.underlays += cone
+	rail_cone_active = TRUE
+	return TRUE

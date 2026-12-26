@@ -61,13 +61,13 @@
 /datum/dima_bot/proc/medical_call(list/lines, radio = FALSE)
 	if(world.time < next_medical_call)
 		return
-	next_medical_call = world.time + 10 SECONDS
+	next_medical_call = world.time + 2 MINUTES
 	var/line = pick(lines)
 	bot.say(radio ? ";[line]" : line)
 
 /// Slow, bounded local perception. Healthy soldiers do not scan the entire world.
 /datum/dima_bot/proc/update_rescue()
-	if(role == "medic" && (brain.current_target || brain.in_combat))
+	if(brain.current_target || brain.in_combat)
 		clear_rescue()
 		return
 	if(world.time < next_rescue_scan || working || carried_wounded || (order in list("haul", "resupply", "reinforce", "carry_wounded", "carry_corpse")))
@@ -77,11 +77,8 @@
 		clear_rescue()
 	if(casualty)
 		return
-	if(needs_treatment(bot))
-		nearby_medic = find_medic(bot)
-		if(nearby_medic && (within_orders(nearby_medic) || bot.Adjacent(nearby_medic)))
-			rescue_stage = "seek_medic"
-			return
+	if(role != "medic" && prepare_self_aid())
+		return
 	rescue_stage = null
 	var/best_distance = brain.view_distance + 1
 	for(var/mob/living/carbon/human/human in view(brain.view_distance, bot))
@@ -96,6 +93,20 @@
 		casualty_origin = get_turf(casualty)
 		rescue_deadline = world.time + 45 SECONDS
 		rescue_stage = "approach"
+	else if(role == "medic")
+		prepare_self_aid()
+
+/datum/dima_bot/proc/prepare_self_aid()
+	if(!needs_treatment(bot))
+		return FALSE
+	nearby_medic = find_medic(bot)
+	if(nearby_medic && (within_orders(nearby_medic) || bot.Adjacent(nearby_medic)))
+		rescue_stage = "seek_medic"
+		return TRUE
+	if(!nearby_medic && world.time >= next_aid_attempt)
+		rescue_stage = "self_aid"
+		return TRUE
+	return FALSE
 
 /// Pick an actual walkable refuge five tiles from the casualty's incident position.
 /// Edges, occupied cells and enemy firing lines are rejected; never forceMove a casualty.
@@ -123,6 +134,11 @@
 	return best
 
 /datum/dima_bot/proc/rescue_step()
+	if(rescue_stage == "self_aid")
+		rescue_stage = null
+		if(!working && needs_treatment(bot) && !find_medic(bot))
+			rescue_treatment(bot)
+		return
 	if(rescue_stage == "seek_medic")
 		if(!nearby_medic || QDELETED(nearby_medic) || nearby_medic.stat != CONSCIOUS || (!within_orders(nearby_medic) && !bot.Adjacent(nearby_medic)))
 			rescue_stage = null
@@ -163,13 +179,13 @@
 			bot.stop_pulling()
 		rescue_stage = "treat"
 	if(!working && world.time >= next_aid_attempt)
-		rescue_treatment()
+		rescue_treatment(casualty)
 
-/datum/dima_bot/proc/rescue_treatment()
+/datum/dima_bot/proc/rescue_treatment(mob/living/carbon/human/patient)
 	set waitfor = FALSE
 	working = TRUE
 	var/generation = order_generation
-	var/success = treat_patient(casualty, generation, role != "medic")
+	var/success = treat_patient(patient, generation, role != "medic" || patient == bot)
 	working = FALSE
 	if(!success)
 		next_aid_attempt = world.time + 5 SECONDS
@@ -189,7 +205,7 @@
 	var/datum/dima_bot/controller = brain?.dima_controller
 	if(!controller?.rescue_stage)
 		return ONGOING_ACTION_COMPLETED
-	if(controller.role == "medic" && (brain.current_target || brain.in_combat))
+	if(brain.current_target || brain.in_combat)
 		controller.clear_rescue()
 		return ONGOING_ACTION_COMPLETED
 	controller.rescue_step()

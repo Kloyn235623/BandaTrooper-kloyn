@@ -374,59 +374,96 @@ export const GameMasterRecordPanel = (props, context) => {
 // SS220 EDIT - START: modular player-commanded bots.
 const DimaBotPanel = (props, context) => {
   const { data, act } = useBackend();
+  const [section, setSection] = useLocalState('dimaSection', 'bots');
   return (
     <Section title="Боты Димы — USCM">
-      <Stack vertical>
-        {[
-          ['rifleman', 'Стрелок'],
-          ['medic', 'Медик'],
-          ['technician', 'Техник'],
-        ].map(([role, label]) => (
-          <Stack.Item key={role}>
+      <Tabs>
+        <Tabs.Tab selected={section === 'bots'} onClick={() => setSection('bots')}>
+          Боты
+        </Tabs.Tab>
+        <Tabs.Tab
+          selected={section === 'daylight'}
+          onClick={() => setSection('daylight')}
+        >
+          Освещение
+        </Tabs.Tab>
+      </Tabs>
+      {section === 'daylight' && <DimaDaylightPanel />}
+      {section === 'bots' && (
+        <Stack vertical>
+          {[
+            ['rifleman', 'Стрелок'],
+            ['medic', 'Медик'],
+            ['technician', 'Техник'],
+          ].map(([role, label]) => (
+            <Stack.Item key={role}>
+              <Button
+                selected={data.dima_bot_role === role}
+                onClick={() => act('select_dima_bot', { role })}
+              >
+                {label}
+              </Button>
+            </Stack.Item>
+          ))}
+          <Stack.Item>
             <Button
-              selected={data.dima_bot_role === role}
-              onClick={() => act('select_dima_bot', { role })}
+              icon="crosshairs"
+              selected={data.dima_bot_click_spawn}
+              onClick={() => act('place_dima_bot')}
             >
-              {label}
+              Разместить на карте
             </Button>
           </Stack.Item>
-        ))}
-        <Stack.Item>
-          <Button
-            icon="crosshairs"
-            selected={data.dima_bot_click_spawn}
-            onClick={() => act('place_dima_bot')}
-          >
-            Разместить на карте
-          </Button>
-        </Stack.Item>
-        <Stack.Item>
-          ЛКМ по свободной клетке — создать. ПКМ — отменить.
-        </Stack.Item>
-        <Stack.Item>
-          Игрок указывает на бота и нажимает Y. Нужен Leadership 1 и прямая
-          видимость командира.
-        </Stack.Item>
-        <Stack.Item>
-          Приказы: следовать, стоять, охранять 5 тайлов; лечение у медика,
-          оборона у техника.
-        </Stack.Item>
-        <Stack.Item>
-          <Section title="Готовые пресеты">
-            <Button onClick={() => act('dima_choose_preset')}>Выбрать пресет</Button>
-            <Button onClick={() => act('dima_default_equipment')}>По роли</Button>
-          </Section>
-        </Stack.Item>
-        <Stack.Item>
-          <Section title="Собственные комплекты — между раундами">
-            <Button onClick={() => act('dima_save_custom')}>Сохранить с бота</Button>
-            <Button onClick={() => act('dima_choose_custom')}>Выбрать</Button>
-            <Button color="bad" onClick={() => act('dima_delete_custom')}>Удалить</Button>
-          </Section>
-        </Stack.Item>
-        <Stack.Item>Комплект: {data.dima_equipment_name || 'По роли'}</Stack.Item>
-        <Stack.Item>Активных ботов: {data.dima_bot_count}</Stack.Item>
-      </Stack>
+          <Stack.Item>
+            ЛКМ по свободной клетке — создать. ПКМ — отменить.
+          </Stack.Item>
+          <Stack.Item>
+            Игрок указывает на бота и нажимает U. Нужен Leadership 1 и прямая
+            видимость командира.
+          </Stack.Item>
+          <Stack.Item>
+            Приказы: следовать, стоять, охранять 5 тайлов; лечение у медика,
+            оборона у техника.
+          </Stack.Item>
+          <Stack.Item>
+            <Section title="Готовые пресеты">
+              <Button onClick={() => act('dima_choose_preset')}>Выбрать пресет</Button>
+              <Button onClick={() => act('dima_default_equipment')}>По роли</Button>
+            </Section>
+          </Stack.Item>
+          <Stack.Item>
+            <Section title="Собственные комплекты — между раундами">
+              <Button onClick={() => act('dima_save_custom')}>Сохранить с бота</Button>
+              <Button onClick={() => act('dima_choose_custom')}>Выбрать</Button>
+              <Button color="bad" onClick={() => act('dima_delete_custom')}>Удалить</Button>
+            </Section>
+          </Stack.Item>
+          <Stack.Item>Комплект: {data.dima_equipment_name || 'По роли'}</Stack.Item>
+          <Stack.Item>Активных ботов: {data.dima_bot_count}</Stack.Item>
+        </Stack>
+      )}
+    </Section>
+  );
+};
+
+const DimaDaylightPanel = () => {
+  const { data, act } = useBackend();
+  return (
+    <Section title="Свет на открытой местности">
+      {[
+        ['day', 'День'],
+        ['dawn', 'Рассвет'],
+        ['sunset', 'Закат'],
+        ['night', 'Ночь'],
+      ].map(([profile, label]) => (
+        <Button
+          key={profile}
+          selected={data.dima_daylight === profile}
+          onClick={() => act('dima_set_daylight', { profile })}
+        >
+          {label}
+        </Button>
+      ))}
     </Section>
   );
 };

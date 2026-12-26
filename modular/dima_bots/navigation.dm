@@ -1,4 +1,6 @@
 /datum/dima_bot
+	var/turf/commander_last_turf
+	var/next_follow_retry = 0
 	var/turf/navigation_position
 	var/turf/navigation_goal
 	var/navigation_progress_time = 0
@@ -8,6 +10,7 @@
 /datum/dima_bot/proc/reset_order_navigation()
 	navigation_position = null
 	navigation_goal = null
+	next_follow_retry = 0
 	navigation_progress_time = world.time
 	navigation_generation = order_generation
 	navigation_visits.Cut()
@@ -17,6 +20,12 @@
 		return FALSE
 	orders_blocked = TRUE
 	wait_reason = reason || "Путь заблокирован. Жду нового приказа."
+	if(order == "follow" && !reason)
+		orders_blocked = FALSE
+		reset_order_navigation()
+		brain.clear_navigation_path()
+		next_follow_retry = world.time + 2 SECONDS
+		return FALSE
 	if(reason)
 		bot.say(reason)
 	else
@@ -33,7 +42,7 @@
 /datum/dima_bot/proc/move_for_order(turf/destination)
 	if(!bot || QDELETED(bot) || !destination || destination.z != bot.z)
 		return order_blocked("Не могу добраться до цели на этом уровне. Жду нового приказа.")
-	if(order == "hold")
+	if(order == "hold" || bot.action_busy)
 		return FALSE
 	if(navigation_generation != order_generation)
 		reset_order_navigation()
@@ -54,7 +63,43 @@
 		return order_blocked()
 	if(locate(/obj/flamer_fire) in range(6, bot))
 		return safe_fire_route(destination)
+	if(order == "follow" && try_follow_climb(destination))
+		return TRUE
 	return brain.move_to_next_turf(destination)
+
+/datum/dima_bot/proc/follow_commander()
+	if(QDELETED(commander) || commander.stat == DEAD)
+		return
+	var/turf/leader_turf = get_turf(commander)
+	var/same_level = leader_turf && leader_turf.z == bot.z
+	if(same_level)
+		commander_last_turf = leader_turf
+	var/turf/destination = commander_last_turf
+	if(!destination || destination.z != bot.z || get_dist(bot, destination) <= (same_level ? 2 : 0))
+		return
+	if(world.time >= next_follow_retry)
+		move_for_order(destination)
+
+/datum/dima_bot/proc/try_follow_climb(turf/destination)
+	if(bot.pulling || !isturf(bot.loc))
+		return FALSE
+	var/turf/next = get_step(bot, get_dir(bot, destination))
+	if(!istype(next, /turf/open) || next.density || istype(next, /turf/open/space))
+		return FALSE
+	var/list/blockers = LinkBlocked(bot, bot.loc, next, list(bot), TRUE)
+	if(length(blockers) != 1)
+		return FALSE
+	var/obj/structure/obstacle = blockers[1]
+	if(!istype(obstacle) || !obstacle.climbable)
+		return FALSE
+	var/obj/structure/barricade/barricade = obstacle
+	if(istype(barricade) && barricade.is_wired)
+		return FALSE
+	if(!obstacle.can_climb(bot))
+		return FALSE
+	if(brain.can_move_and_apply_move_delay())
+		INVOKE_ASYNC(obstacle, TYPE_PROC_REF(/obj/structure, do_climb), bot)
+	return TRUE
 
 /datum/dima_bot/proc/fire_at(turf/tile)
 	for(var/obj/flamer_fire/fire in tile)
