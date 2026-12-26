@@ -1,6 +1,6 @@
 /obj/item/hardpoint/secondary/doorgun
-	name = "\improper Doorgun"
-	desc = ""
+	name = "\improper Blackfoot M866 Grenade Launcher" // SS220 EDIT: identify the supported aircraft.
+	desc = "The Blackfoot's aft gun, fed by 30-round HEAP drums."
 
 	icon = 'icons/obj/vehicles/hardpoints/blackfoot.dmi'
 	icon_state = "doorgun-module"

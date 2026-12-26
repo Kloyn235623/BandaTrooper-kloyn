@@ -31,7 +31,7 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 	if(!cleanable_turf)
 		return FALSE
 	var/turf/above = SSmapping.get_turf_above(cleanable_turf)
-	return istype(above, /turf/open_space)
+	return istype(above, /turf/open_space) && !istype(above, /turf/open_space/colony_airspace)
 
 /// Map cleanables may have become turf overlays before the Z links were ready; restore them to their source turf before relaying it.
 /turf/proc/multiz_keep_cleanables_on_authored_level()

@@ -1,3 +1,8 @@
+#define AIRSPACE_DOCK_WIDTH 17
+#define AIRSPACE_DOCK_HEIGHT 24
+#define AIRSPACE_DOCK_X_OFFSET 8
+#define AIRSPACE_DOCK_Y_OFFSET 12
+
 /datum/controller/subsystem/mapping/proc/add_map_airspace(first_map_z, map_name, map_id)
 	var/top_map_z = length(z_list)
 	if(top_map_z < first_map_z)
@@ -14,20 +19,28 @@
 	air.bounds = air_bounds
 	air.bounds[MAP_MINZ] = air.z_value
 	air.bounds[MAP_MAXZ] = air.z_value
+	if(map_id == GROUND_MAP)
+		for(var/turf/tile in block(air.bounds[MAP_MINX], air.bounds[MAP_MINY], air.z_value, air.bounds[MAP_MAXX], air.bounds[MAP_MAXY], air.z_value))
+			new /turf/open_space/colony_airspace(tile)
+			CHECK_TICK
 
-	var/x = round((air.bounds[MAP_MINX] + air.bounds[MAP_MAXX]) / 2)
-	var/y = round((air.bounds[MAP_MINY] + air.bounds[MAP_MAXY]) / 2)
-	if(x <= 8 || x + 8 > world.maxx || y <= 12 || y + 12 > world.maxy)
+	var/minimum_x = air.bounds[MAP_MINX] + AIRSPACE_DOCK_X_OFFSET
+	var/maximum_x = air.bounds[MAP_MAXX] - (AIRSPACE_DOCK_WIDTH - AIRSPACE_DOCK_X_OFFSET - 1)
+	var/minimum_y = air.bounds[MAP_MINY] + AIRSPACE_DOCK_Y_OFFSET
+	var/maximum_y = air.bounds[MAP_MAXY] - (AIRSPACE_DOCK_HEIGHT - AIRSPACE_DOCK_Y_OFFSET - 1)
+	if(minimum_x > maximum_x || minimum_y > maximum_y)
 		return
+	var/x = round((minimum_x + maximum_x) / 2)
+	var/y = round((minimum_y + maximum_y) / 2)
 	new /obj/docking_port/stationary/marine_dropship/airspace(locate(x, y, air.z_value), map_name, map_id)
 
 /obj/docking_port/stationary/marine_dropship/airspace
 	name = "airspace"
 	auto_open = FALSE
-	width = 17
-	height = 24
-	dwidth = 8
-	dheight = 12
+	width = AIRSPACE_DOCK_WIDTH
+	height = AIRSPACE_DOCK_HEIGHT
+	dwidth = AIRSPACE_DOCK_X_OFFSET
+	dheight = AIRSPACE_DOCK_Y_OFFSET
 
 /obj/docking_port/stationary/marine_dropship/airspace/New(loc, map_name, map_id)
 	name = "[map_name] airspace"
@@ -37,13 +50,21 @@
 /turf/open/space/proc/handle_airspace_entry(atom/movable/arriving)
 	if(!SSmapping.level_trait(z, ZTRAIT_AIRSPACE))
 		return FALSE
+	land_airspace_movable(src, arriving)
+	return TRUE
+
+/proc/land_airspace_movable(turf/origin, atom/movable/arriving)
 	if(arriving.flags_atom & NO_ZFALL || arriving.anchored)
-		return TRUE
-	var/turf/destination = SSmapping.get_turf_below(src)
+		return
+	var/turf/destination = SSmapping.get_turf_below(origin)
 	for(var/level in 1 to length(SSmapping.z_list))
 		if(!istype(destination, /turf/open_space))
 			break
 		destination = SSmapping.get_turf_below(destination)
 	if(destination && !destination.density && !istype(destination, /turf/open_space))
 		arriving.forceMove(destination)
-	return TRUE
+
+#undef AIRSPACE_DOCK_WIDTH
+#undef AIRSPACE_DOCK_HEIGHT
+#undef AIRSPACE_DOCK_X_OFFSET
+#undef AIRSPACE_DOCK_Y_OFFSET

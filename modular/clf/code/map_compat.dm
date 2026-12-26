@@ -96,6 +96,9 @@
 	. = ..()
 	if(istype(entered_movable, /mob/hologram/look_up))
 		return
+	handle_open_space_entry(entered_movable)
+
+/turf/open_space/proc/handle_open_space_entry(atom/movable/entered_movable)
 	var/turf/below = SSmapping.get_turf_below(src)
 	while(istype(below, /turf/open_space))
 		below = SSmapping.get_turf_below(below)

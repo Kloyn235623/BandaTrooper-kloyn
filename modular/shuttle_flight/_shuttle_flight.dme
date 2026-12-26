@@ -4,5 +4,7 @@
 #include "airlock_tests.dm"
 
 #include "airspace.dm"
+#include "colony_airspace.dm"
 #include "mohawk_ramp.dm"
 #include "blackfoot_support.dm"
+#include "aircraft_tests.dm"

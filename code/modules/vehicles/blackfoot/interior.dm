@@ -374,7 +374,7 @@
 
 /obj/structure/blackfoot_doorgun
 	name = "M866 Automatic Grenade Launcher"
-	desc = "A belt-fed blowback operated automatic grenade launcher system, mounted directly to the aft end of the Blackfoot. The superstructure is hydraulically assisted so that the operator can adjust the gun with minimal force input. The gun fires 20mm Hornet-type grenades that disperse smaller caliber projectiles over a wide area, useful for incapacitating a large group of soft targets. "
+	desc = "The Blackfoot's aft-mounted automatic grenade launcher. It fires M38 HEAP grenades from a 30-round drum." // SS220 EDIT: Blackfoot HEAP payload.
 	icon = 'icons/obj/vehicles/interiors/blackfoot_64x64.dmi'
 	icon_state = "doorgun"
 	bound_width = 96

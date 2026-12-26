@@ -313,13 +313,9 @@
 /datum/ammo/grenade_container/tank_glauncher
 	max_range = 8
 
-/datum/ammo/grenade_container/chimera_launcher
-	name = "starburst shell"
-	nade_type = /obj/item/explosive/grenade/high_explosive/starshell
-
 /datum/ammo/grenade_container/doorgun
-	name = "hornet shell"
-	nade_type = /obj/item/explosive/grenade/high_explosive/hornet
+	name = "M38 HEAP shell" // SS220 EDIT: Blackfoot HEAP payload.
+	nade_type = /obj/item/explosive/grenade/high_explosive/impact/heap
 
 /datum/ammo/hugger_container
 	name = "hugger shell"

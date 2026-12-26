@@ -162,7 +162,7 @@
 	group = "Vehicle Ammo"
 
 /datum/supply_packs/blackfoot_ammo
-	name = "Chimera Launchers ammunition (x4)"
+	name = "Blackfoot Chimera RPG rocket packs (x4)" // SS220 EDIT: Blackfoot RPG payload.
 	contains = list(
 		/obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo,
 		/obj/item/ammo_magazine/hardpoint/chimera_launchers_ammo,
@@ -175,7 +175,7 @@
 	group = "Vehicle Ammo"
 
 /datum/supply_packs/blackfoot_doorgun_ammo
-	name = "Blackfoot doorgun ammunition (x2)"
+	name = "Blackfoot M866 HEAP drums (x2)" // SS220 EDIT: Blackfoot HEAP payload.
 	contains = list(
 		/obj/item/ammo_magazine/hardpoint/doorgun_ammo,
 		/obj/item/ammo_magazine/hardpoint/doorgun_ammo,

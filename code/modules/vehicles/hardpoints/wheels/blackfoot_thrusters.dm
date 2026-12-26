@@ -1,5 +1,5 @@
 /obj/item/hardpoint/locomotion/blackfoot_thrusters
-	name = "\improper TJ-700 Turbojet Engines"
+	name = "\improper Blackfoot TJ-700 Turbojet Engines" // SS220 EDIT: identify the supported aircraft.
 	desc = "The beating heart of the Blackfoot, the TJ-700 engines are low-bypass axial flow turbojets capable of producing a constant 23,911 lbs of thrust per engine without afterburners. Fueled by JP-9 at a capacity of 3,419 gallons, the TJ-700s achieve a maximum thrust-to-weight ratio of 5.6:1."
 	icon = 'icons/obj/vehicles/hardpoints/blackfoot.dmi'
 	icon_state = "engines"

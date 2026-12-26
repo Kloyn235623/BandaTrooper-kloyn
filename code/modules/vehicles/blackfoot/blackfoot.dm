@@ -321,7 +321,7 @@
 	if(!below)
 		return
 
-	var/turf/shadow_turf = SSmapping.get_turf_below(below)
+	var/turf/shadow_turf = below // SS220 EDIT: retain the shadow over single-level maps.
 
 	while(SSmapping.get_turf_below(shadow_turf))
 		if(!fits_in_turf(SSmapping.get_turf_below(shadow_turf)))

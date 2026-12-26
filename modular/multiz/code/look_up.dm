@@ -14,11 +14,14 @@
 		to_chat(src, SPAN_WARNING("You cannot look up while zoomed or burrowed."))
 		return
 
-	var/turf/above = SSmapping.get_turf_above(src)
-	if(!istype(above, /turf/open_space))
+	var/turf/open_space/above = SSmapping.get_turf_above(src)
+	if(!istype(above) || !above.can_look_up_from(loc))
 		to_chat(src, SPAN_WARNING("There is no open space above you."))
 		return
 	lookup_eye = new /mob/hologram/look_up(above, src)
+
+/turf/open_space/proc/can_look_up_from(turf/below)
+	return TRUE
 
 /atom/movable/screen/alert/multi_z
 	name = "Look Up"
@@ -48,8 +51,8 @@
 	if(!(user.z in SSmapping.levels_by_trait(ZTRAIT_UP)))
 		icon_state = "blank"
 		return
-	var/turf/above = SSmapping.get_turf_above(user)
-	var/open_above = istype(above, /turf/open_space)
+	var/turf/open_space/above = SSmapping.get_turf_above(user)
+	var/open_above = istype(above) && above.can_look_up_from(user.loc)
 	if(isxeno(user))
 		icon_state = open_above ? "uphint1_xeno" : "uphint0_xeno"
 	else
@@ -88,10 +91,9 @@
 		visible_turfs["[cur_turf.x]-[cur_turf.y]"] = TRUE
 	for(var/x in user.x - world.view - 1 to user.x + world.view + 1)
 		for(var/y in user.y - world.view - 1 to user.y + world.view + 1)
-			if(visible_turfs["[x]-[y]"])
-				continue
-			var/turf/cur_turf = locate(x, y, user.z + 1)
-			if(istype(cur_turf, /turf/open_space))
+			var/turf/lower = locate(x, y, user.z)
+			var/turf/open_space/cur_turf = SSmapping.get_turf_above(lower)
+			if(istype(cur_turf) && (!visible_turfs["[x]-[y]"] || !cur_turf.can_look_up_from(lower)))
 				var/image/view_blocker = image('icons/turf/floors/floors.dmi', cur_turf, "full_black", 100000)
 				view_blocker.plane = GAME_PLANE
 				view_blocker_images += view_blocker
@@ -109,9 +111,12 @@
 			return
 		if(!direct)
 			direct = get_dir(old_turf, M.loc)
-	var/turf/new_turf = get_step(loc, direct)
+	var/turf/open_space/new_turf = SSmapping.get_turf_above(M)
+	if(!new_turf)
+		qdel(src)
+		return
 	forceMove(new_turf)
-	if(!istype(new_turf, /turf/open_space))
+	if(!istype(new_turf) || !new_turf.can_look_up_from(M.loc))
 		UnregisterSignal(linked_mob, COMSIG_MOB_RESET_VIEW)
 		view_registered = FALSE
 		linked_mob.reset_view()

@@ -1,6 +1,6 @@
 /obj/item/hardpoint/primary/chimera_launchers
-	name = "\improper AG-66/L Chimera Launcher System"
-	desc = "The Chimera Launcher System, commonly referred two as just 'chimeras', is a variable payload dump-salvo type disposable munitions deployer, designed for short-range, quick-arming explosives to be fired in volleys from the quad-barrel launch tubes."
+	name = "\improper Blackfoot AG-66/L Chimera RPG Launcher" // SS220 EDIT: Blackfoot RPG payload.
+	desc = "A forward-facing rocket mount firing high-explosive RPG rockets."
 
 	icon = 'icons/obj/vehicles/hardpoints/blackfoot.dmi'
 	icon_state = "launchers"
@@ -49,7 +49,7 @@
 // Just removes the sleep because it sucks
 /obj/item/hardpoint/primary/chimera_launchers/reload(mob/user)
 	if(!LAZYLEN(backup_clips))
-		to_chat(usr, SPAN_WARNING("\The [name] has no remaining backup clips."))
+		to_chat(user, SPAN_WARNING("\The [name] has no remaining backup clips."))
 		return
 
 	var/obj/item/ammo_magazine/A = LAZYACCESS(backup_clips, 1)

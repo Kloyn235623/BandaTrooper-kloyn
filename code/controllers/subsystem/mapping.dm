@@ -202,15 +202,17 @@ SUBSYSTEM_DEF(mapping)
 			y_offset = floor(world.maxy / 2 - bounds[MAP_MAXY] / 2) + 1
 		if (!pm.load(x_offset, y_offset, map_start, no_changeturf = TRUE, new_z = TRUE))
 			errorList |= pm.original_path
+			continue
 		// CM Snowflake for Mass Screenshot dimensions auto detection
 		// SS220 EDIT - START: map local z and world z are not always identical; bind bounds by managed world z
 		var/map_z_count = bounds[MAP_MAXZ] - bounds[MAP_MINZ] + 1
+		var/list/loaded_bounds = pm.bounds
 		for(var/local_z_index in 0 to map_z_count - 1)
 			var/world_z = map_start + local_z_index
 			var/datum/space_level/zlevel = z_list[world_z]
 			if(!zlevel)
 				CRASH("Missing managed z-level while loading [pm.original_path]: world_z=[world_z], map_start=[map_start], length(z_list)=[length(z_list)], world.maxz=[world.maxz]")
-			zlevel.bounds = list(bounds[MAP_MINX], bounds[MAP_MINY], world_z, bounds[MAP_MAXX], bounds[MAP_MAXY], world_z)
+			zlevel.bounds = list(loaded_bounds[MAP_MINX], loaded_bounds[MAP_MINY], world_z, loaded_bounds[MAP_MAXX], loaded_bounds[MAP_MAXY], world_z)
 		// SS220 EDIT - END
 
 	// =============== END CM Change =================
