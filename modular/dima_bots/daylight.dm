@@ -194,6 +194,18 @@ SUBSYSTEM_DEF(dima_daylight)
 			return FALSE
 	return TRUE
 
+/datum/controller/subsystem/dima_daylight/proc/shadow_layer_for_facing(image/layer, facing)
+	var/mutable_appearance/shadow_layer = new(layer)
+	// In the human sprite, overlay directions left at SOUTH inherit the body facing.
+	shadow_layer.dir = (!layer.dir || layer.dir == SOUTH) ? facing : layer.dir
+	shadow_layer.appearance_flags &= ~(RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM | KEEP_APART)
+	shadow_layer.plane = FLOAT_PLANE
+	if(length(layer.overlays))
+		shadow_layer.overlays.Cut()
+		for(var/image/child as anything in layer.overlays)
+			shadow_layer.overlays += shadow_layer_for_facing(child, shadow_layer.dir)
+	return shadow_layer
+
 /datum/controller/subsystem/dima_daylight/proc/create_shadow(atom/movable/caster, datum/dima_light_profile/settings, list/silhouette = null)
 	if(isnull(silhouette) && ishuman(caster))
 		silhouette = shadow_silhouette(caster)
@@ -202,10 +214,7 @@ SUBSYSTEM_DEF(dima_daylight)
 	var/image/dima_daylight_shadow/projected = new(caster.icon, caster, caster.icon_state, ABOVE_TURF_LAYER, caster.dir)
 	projected.silhouette_layers = silhouette
 	for(var/image/part in silhouette)
-		var/mutable_appearance/shadow_part = new(part)
-		shadow_part.appearance_flags &= ~(RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM)
-		shadow_part.plane = FLOAT_PLANE
-		projected.overlays += shadow_part
+		projected.overlays += shadow_layer_for_facing(part, caster.dir)
 	projected.pose = caster.transform
 	projected.source_pixel_x = caster.pixel_x
 	projected.source_pixel_y = caster.pixel_y
