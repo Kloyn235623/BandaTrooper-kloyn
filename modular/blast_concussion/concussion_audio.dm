@@ -67,6 +67,9 @@
 			if(previous)
 				previous.volume = audio.volume
 				previous.status = audio.status & ~SOUND_UPDATE
+				if(length(audio.echo))
+					var/list/echo = audio.echo
+					previous.echo = echo.Copy()
 		else
 			LAZYREMOVE(blast_sound_channels, channel_key)
 			LAZYREMOVE(blast_sound_times, channel_key)

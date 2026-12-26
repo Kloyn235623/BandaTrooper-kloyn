@@ -136,4 +136,5 @@
 	cone.transform = matrix(aim_y * beam_width, aim_x * stretch, source_x - 48, -aim_x * beam_width, aim_y * stretch, source_y - 48)
 	current_holder.underlays += cone
 	rail_cone_active = TRUE
+	track_flashlight_air(angle, reach, source_x, source_y)
 	return TRUE

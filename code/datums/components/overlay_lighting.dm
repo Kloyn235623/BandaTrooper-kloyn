@@ -215,6 +215,7 @@
 	current_holder.update_dynamic_luminosity()
 	if(directional)
 		current_holder.underlays -= cone
+		stop_flashlight_air() // SS220 EDIT: remove particles when the light or holder changes.
 
 ///Called to change the value of parent_attached_to.
 /datum/component/overlay_lighting/proc/set_parent_attached_to(atom/movable/new_parent_attached_to)
@@ -530,6 +531,8 @@
 	if(overlay_lighting_flags & LIGHTING_ON)
 		current_holder.underlays += visible_mask
 		current_holder.underlays += cone
+		if(!multitile_light)
+			track_flashlight_air(dir2angle(current_direction), final_distance) // SS220 EDIT: sample the active light cone.
 
 /datum/component/overlay_lighting/proc/handle_multitile_light()
 	var/multitile_translate_x = 0

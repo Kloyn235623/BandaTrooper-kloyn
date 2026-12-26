@@ -130,7 +130,7 @@
 
 /// Returns the correct ambience sound track for a client in this area
 /area/proc/get_sound_ambience(client/target)
-	if(SSweather.is_weather_event && SSweather.map_holder.should_affect_area(src))
+	if(SSweather.is_weather_event && !is_scene_raining() && SSweather.map_holder.should_affect_area(src)) // SS220 EDIT: rain uses a material-aware channel.
 		return SSweather.weather_event_instance.ambience
 	return ambience_exterior
 
