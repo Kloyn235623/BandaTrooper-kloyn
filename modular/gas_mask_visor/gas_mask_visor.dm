@@ -54,14 +54,31 @@
 	if(!client)
 		return
 
+	var/first_person = stat != DEAD && (!client.eye || client.eye == src)
 	var/obj/item/clothing/mask/gas/mask = wear_mask
 	if(stat == DEAD || !istype(mask) || !mask.has_condensation_glass())
 		condensation_mask = null
 		visor_wetness = 0
 		clear_gas_mask_visor()
+	else
+		render_gas_mask_visor(mask, gas_mask_rain_rate(), world.time, first_person)
+
+	refresh_visor_blood(first_person)
+
+/mob/living/carbon/human/proc/refresh_visor_blood(first_person)
+	if(!first_person)
+		clear_fullscreen("visor_blood", FALSE)
 		return
 
-	render_gas_mask_visor(mask, gas_mask_rain_rate(), world.time, !client.eye || client.eye == src)
+	var/face_blood = wear_mask?.blood_color || glasses?.blood_color || head?.blood_color
+	var/stain_color = face_blood || wear_suit?.blood_color || w_uniform?.blood_color
+	if(!stain_color)
+		clear_fullscreen("visor_blood", FALSE)
+		return
+
+	var/atom/movable/screen/fullscreen/visor_blood/stains = overlay_fullscreen("visor_blood", /atom/movable/screen/fullscreen/visor_blood)
+	stains.color = stain_color
+	stains.alpha = face_blood ? 168 : 102
 
 /mob/living/carbon/human/proc/clear_gas_mask_visor()
 	clear_fullscreen("gas_visor", FALSE)
@@ -69,7 +86,7 @@
 /mob/living/carbon/human/proc/render_gas_mask_visor(obj/item/clothing/mask/gas/mask, rain_rate, now, first_person)
 	if(mask != condensation_mask)
 		condensation_mask = mask
-		visor_wetness = 0.58
+		visor_wetness = min(rain_rate, 0.24)
 		visor_dry_after = now + GAS_MASK_DRY_DELAY
 	else
 		var/elapsed = clamp(now - visor_last_sample, 0, 2 SECONDS)
@@ -81,6 +98,7 @@
 		return
 
 	var/atom/movable/screen/fullscreen/gas_visor/visor = overlay_fullscreen("gas_visor", /atom/movable/screen/fullscreen/gas_visor)
+	visor.set_breath_visible(!(species?.flags & (NO_BREATHE|IS_SYNTHETIC)))
 	visor.set_water_alpha(round(sqrt(visor_wetness) * 255))
 
 /mob/living/carbon/human/proc/update_visor_wetness(rain_rate, now, elapsed)
@@ -109,8 +127,17 @@
 	icon_state = "glass"
 	layer = FULLSCREEN_WEATHER_LAYER + 0.004
 	appearance_flags = KEEP_TOGETHER
+	var/mutable_appearance/breath
 	var/mutable_appearance/water
 	var/water_alpha = 0
+
+/atom/movable/screen/fullscreen/gas_visor/proc/set_breath_visible(visible)
+	if(visible && !breath)
+		breath = mutable_appearance('modular/gas_mask_visor/icons/visor_breath.dmi', "breath")
+		overlays += breath
+	else if(!visible && breath)
+		overlays -= breath
+		breath = null
 
 /atom/movable/screen/fullscreen/gas_visor/proc/set_water_alpha(new_alpha)
 	if(new_alpha == water_alpha)
@@ -124,6 +151,11 @@
 		water = mutable_appearance('modular/gas_mask_visor/icons/condensation.dmi', "drops")
 	water.alpha = new_alpha
 	overlays += water
+
+/atom/movable/screen/fullscreen/visor_blood
+	icon = 'modular/gas_mask_visor/icons/visor_blood.dmi'
+	icon_state = "traces"
+	layer = FULLSCREEN_WEATHER_LAYER + 0.005
 
 SUBSYSTEM_DEF(gasmask_visor)
 	name = "Gas mask condensation"
@@ -139,7 +171,7 @@ SUBSYSTEM_DEF(gasmask_visor)
 		var/client/viewer = currentrun[length(currentrun)]
 		currentrun.len--
 		var/mob/living/carbon/human/person = viewer?.mob
-		if(ishuman(person) && (person.wear_mask || person.condensation_mask))
+		if(ishuman(person))
 			person.refresh_gas_mask_condensation()
 		if(MC_TICK_CHECK)
 			return

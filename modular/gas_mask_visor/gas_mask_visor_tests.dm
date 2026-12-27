@@ -29,16 +29,15 @@
 
 	wearer.render_gas_mask_visor(sealed, 0, 20 SECONDS, TRUE)
 	var/atom/movable/screen/fullscreen/gas_visor/visor = wearer.fullscreens["gas_visor"]
-	if(visor?.icon_state != "glass" || visor.water?.icon_state != "drops" || visor.water_alpha < 150 || length(wearer.fullscreens) != 1)
-		return Fail("Putting on the mask did not show glass and visible droplets", __FILE__, __LINE__)
-	var/first_alpha = visor.water_alpha
+	if(visor?.icon_state != "glass" || visor.breath?.icon_state != "breath" || visor.water_alpha || length(visor.overlays) != 1)
+		return Fail("A dry visor should show glass and breath without rain droplets", __FILE__, __LINE__)
 	wearer.render_gas_mask_visor(sealed, 0.3, 21 SECONDS, TRUE)
-	if(visor.water_alpha <= first_alpha || length(visor.overlays) != 1)
-		return Fail("Rain did not make the visible droplets stronger", __FILE__, __LINE__)
+	if(visor.water_alpha <= 0 || visor.water?.icon_state != "drops" || length(visor.overlays) != 2)
+		return Fail("Rain did not add droplets over the breathing overlay", __FILE__, __LINE__)
 	for(var/second in 22 to 30)
 		wearer.render_gas_mask_visor(sealed, 0, second SECONDS, TRUE)
-	if(wearer.fullscreens["gas_visor"] != visor || length(visor.overlays))
-		return Fail("After drying, only the glass should remain", __FILE__, __LINE__)
+	if(wearer.fullscreens["gas_visor"] != visor || visor.water_alpha || length(visor.overlays) != 1)
+		return Fail("After drying, the glass and breathing overlay should remain", __FILE__, __LINE__)
 	wearer.render_gas_mask_visor(sealed, 0.3, 31 SECONDS, FALSE)
 	if(wearer.fullscreens["gas_visor"])
 		return Fail("The visor stayed on screen when the camera left the wearer", __FILE__, __LINE__)
