@@ -50,7 +50,16 @@
 	return "metal"
 
 /obj/structure/machinery/door/projectile_surface_material()
-	return glass ? null : "metal"
+	return glass ? "glass" : "metal"
+
+/obj/structure/machinery/door/airlock/projectile_surface_material()
+	return glass ? "glass" : "airlock"
+
+/obj/structure/window/projectile_surface_material()
+	return "glass"
+
+/obj/structure/machinery/door/window/projectile_surface_material()
+	return "glass"
 
 /proc/show_surface_impact(atom/target, obj/projectile/projectile, offset_x = 0, offset_y = 0)
 	if(!projectile?.ammo || !((projectile.ammo.flags_ammo_behavior | projectile.projectile_override_flags) & AMMO_BALLISTIC))
@@ -61,7 +70,7 @@
 		return FALSE
 	var/size_x = clamp(projectile.pixel_x + offset_x, -12, 12)
 	var/size_y = clamp(projectile.pixel_y + offset_y, -12, 12)
-	var/angle = projectile.angle + 180
+	var/angle = projectile.angle + (material == "glass" ? 0 : 180)
 	new /obj/effect/temp_visual/scene_particles(impact, material, angle, size_x, size_y)
 	return TRUE
 
@@ -89,6 +98,23 @@
 	fade = 4
 	spin = generator(GEN_NUM, -30, 30)
 
+/particles/scene_visuals/glass
+	icon = 'modular/scene_visuals/icons/glass_shard.dmi'
+	count = 10
+	lifespan = 9
+	fade = 6
+	spawning = 4
+	scale = generator(GEN_NUM, 0.4, 1)
+	spin = generator(GEN_NUM, -40, 40)
+	gravity = list(0, -0.22)
+
+/particles/scene_visuals/airlock
+	count = 12
+	spawning = 6
+	lifespan = 7
+	fade = 6
+	scale = generator(GEN_NUM, 0.65, 1.3)
+
 /particles/scene_visuals/rotor
 	count = 18
 	spawning = 6
@@ -108,12 +134,13 @@
 	pixel_x = origin_x
 	pixel_y = origin_y
 	var/rotor_wash = particle_kind == "rotor_dust" || particle_kind == "rotor_mist"
+	var/sprite_state = particle_kind == "airlock" ? "metal" : particle_kind
 	if(rotor_wash)
 		duration = 1.7 SECONDS
 		layer = ABOVE_LYING_MOB_LAYER
 	else
-		icon = 'modular/scene_visuals/icons/particles.dmi'
-		icon_state = particle_kind
+		icon = particle_kind == "glass" ? 'modular/scene_visuals/icons/glass_shard.dmi' : 'modular/scene_visuals/icons/particles.dmi'
+		icon_state = sprite_state
 		addtimer(CALLBACK(src, PROC_REF(clear_impact_flash)), 0.25 SECONDS)
 	. = ..()
 	switch(particle_kind)
@@ -123,11 +150,18 @@
 			particles = new /particles/scene_visuals/stone
 		if("wood")
 			particles = new /particles/scene_visuals/wood
+		if("glass")
+			particles = new /particles/scene_visuals/glass
+		if("airlock")
+			particles = new /particles/scene_visuals/airlock
 		else
 			particles = new /particles/scene_visuals
-	particles.icon_state = particle_kind
+	particles.icon_state = sprite_state
 	var/speed = rotor_wash ? 4.5 : (particle_kind == "stone" ? 1.3 : 3.2)
 	var/spread = rotor_wash ? 1.8 : 1.15
+	if(particle_kind == "glass" || particle_kind == "airlock")
+		speed = 5
+		spread = 2.4
 	var/dx = sin(angle) * speed
 	var/dy = cos(angle) * speed
 	particles.velocity = generator(GEN_VECTOR, list(dx - spread, dy - spread), list(dx + spread, dy + spread))

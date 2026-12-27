@@ -44,8 +44,7 @@
 	next_move += 0.25 SECONDS
 
 /datum/action/human_action/activable/cqc
-	icon_file = 'icons/mob/hud/actions_xeno.dmi'
-	action_icon_state = "punch"
+	icon_file = 'modular/combat_skills/icons/cqc_actions.dmi'
 	cooldown = 5 SECONDS
 	var/minimum_skill = 1
 	var/damage_multiplier = 2
@@ -124,6 +123,7 @@
 
 /datum/action/human_action/activable/cqc/punch
 	name = "Power Punch"
+	action_icon_state = "power_punch"
 
 /datum/action/human_action/activable/cqc/punch/strike(mob/living/carbon/human/human, mob/living/victim)
 	. = ..()
@@ -134,6 +134,7 @@
 
 /datum/action/human_action/activable/cqc/kick
 	name = "Heavy Kick"
+	action_icon_state = "heavy_kick"
 	minimum_skill = 2
 	damage_multiplier = 3
 
@@ -145,6 +146,7 @@
 
 /datum/action/human_action/activable/cqc/neck_snap
 	name = "Neck Snap"
+	action_icon_state = "neck_snap"
 	minimum_skill = 4
 
 /datum/action/human_action/activable/cqc/neck_snap/strike(mob/living/carbon/human/human, mob/living/carbon/human/victim)
@@ -171,5 +173,8 @@
 	if(!completed || victim.pulledby != human || victim.stat == DEAD || !can_use_action() || human.get_active_hand() || human.get_target_lock(victim.faction_group))
 		return FALSE
 	human.visible_message(SPAN_DANGER("[human] snaps [victim]'s neck!"))
+	// Trimmed and converted to mono from "crunch neck snap.wav" by sodaderz (CC0).
+	// https://freesound.org/people/sodaderz/sounds/570179/
+	playsound(victim, 'modular/combat_skills/sound/neck_snap.ogg', 65, FALSE)
 	victim.death(create_cause_data("neck snap", human))
 	return TRUE
