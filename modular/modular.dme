@@ -75,3 +75,5 @@
 #include "gum/_gum.dme"
 
 #include "yautja_military/_yautja_military.dme"
+
+#include "mre_desserts/desserts.dm"
