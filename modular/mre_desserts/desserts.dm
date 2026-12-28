@@ -17,15 +17,16 @@
 	package = FALSE
 	name = "Шоколадные драже"
 	desc = "Горсть разноцветных шоколадных драже из открытой пачки."
-	icon = 'modular/smoking_port/icons/obj/items/food/junkfood.dmi'
-	icon_state = "smarties4"
+	icon_state = "dragees4"
+	var/obj/item/trash/dessert_wrapper/wrapper = new(get_turf(user))
+	wrapper.icon_state = "chocolate_dragees_wrapper"
 	to_chat(user, SPAN_NOTICE("Вы открываете пачку. Внутри — разноцветные драже."))
 	playsound(src, 'sound/effects/pageturn2.ogg', 15, TRUE)
 
 /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees/On_Consume(mob/eater)
 	if(reagents.total_volume > 0)
 		var/pieces_remaining = clamp(CEILING(reagents.total_volume * 4 / 6, 1), 1, 4)
-		icon_state = "smarties[pieces_remaining]"
+		icon_state = "dragees[pieces_remaining]"
 	if(bitecount == 1)
 		to_chat(eater, SPAN_NOTICE("На вкус — какао и сахар."))
 	return ..()
@@ -71,6 +72,7 @@
 	desc = "Сладкий молочный шоколад в скромной обертке с наивным изображением медведя на голубом фоне. На отдаленных аванпостах СНП такая плитка ценится дороже патронов: ее берегут для особого случая, делят по долькам на весь взвод или оставляют в разгрузке как талисман перед высадкой."
 	icon = 'modular/mre_desserts/desserts.dmi'
 	icon_state = "mishutka"
+	package = TRUE
 	var/tasting_note = "На вкус — сахар, какао и детство."
 
 /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/Initialize(mapload)
@@ -78,6 +80,27 @@
 	reagents.add_reagent("coco", 4)
 	reagents.add_reagent("milk", 2)
 	reagents.add_reagent("sugar", 3)
+
+/obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/attack_self(mob/user)
+	if(!package)
+		return ..()
+
+	package = FALSE
+	var/obj/item/trash/dessert_wrapper/wrapper = new(get_turf(user))
+	wrapper.name = "Обёртка от [name]"
+	wrapper.icon_state = "[icon_state]_wrapper"
+	name = "Плитка шоколада"
+	desc = "Плитка шоколада, разделённая на дольки."
+	icon_state = "chocolate_tile"
+	to_chat(user, SPAN_NOTICE("Вы снимаете обёртку с шоколадки."))
+	playsound(src, 'sound/effects/pageturn2.ogg', 15, TRUE)
+
+/obj/item/trash/dessert_wrapper
+	name = "Обёртка от драже"
+	desc = "Пустая обёртка от сладостей."
+	icon = 'modular/mre_desserts/desserts.dmi'
+	icon_state = "chocolate_dragees_wrapper"
+	w_class = SIZE_TINY
 
 /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/On_Consume(mob/eater)
 	if(bitecount == 1)
