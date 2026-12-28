@@ -77,3 +77,5 @@
 #include "yautja_military/_yautja_military.dme"
 
 #include "mre_desserts/desserts.dm"
+
+#include "soft_drinks/bottles.dm"

@@ -178,6 +178,13 @@
 		/obj/item/reagent_container/food/drinks/cans/iced_tea = 10,
 	)
 
+	// SS220 EDIT - START
+	contraband = list(
+		/obj/item/reagent_container/food/drinks/bottle/american_cola = 3,
+		/obj/item/reagent_container/food/drinks/bottle/american_cola/pepsi = 3,
+	)
+	// SS220 EDIT - END
+
 	prices = list(
 		/obj/item/reagent_container/food/snacks/wrapped/barcardine = 4,
 		/obj/item/reagent_container/food/snacks/wrapped/booniebars = 4,
@@ -187,6 +194,10 @@
 		/obj/item/reagent_container/food/snacks/chips = 5,
 		/obj/item/reagent_container/food/snacks/wy_chips/pepper = 5,
 		/obj/item/reagent_container/food/drinks/cans/classcola = 2,
+		// SS220 EDIT - START
+		/obj/item/reagent_container/food/drinks/bottle/american_cola = 6,
+		/obj/item/reagent_container/food/drinks/bottle/american_cola/pepsi = 6,
+		// SS220 EDIT - END
 		/obj/item/reagent_container/food/drinks/cans/dr_gibb = 2,
 		/obj/item/reagent_container/food/drinks/cans/space_mountain_wind = 2,
 		/obj/item/reagent_container/food/drinks/cans/iced_tea = 2,
