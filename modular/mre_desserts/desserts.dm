@@ -17,7 +17,8 @@
 	package = FALSE
 	name = "Шоколадные драже"
 	desc = "Горсть разноцветных шоколадных драже из открытой пачки."
-	icon_state = "dragees4"
+	icon = 'modular/smoking_port/icons/obj/items/food/junkfood.dmi'
+	icon_state = "smarties4"
 	var/obj/item/trash/dessert_wrapper/wrapper = new(get_turf(user))
 	wrapper.icon_state = "chocolate_dragees_wrapper"
 	to_chat(user, SPAN_NOTICE("Вы открываете пачку. Внутри — разноцветные драже."))
@@ -26,7 +27,7 @@
 /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees/On_Consume(mob/eater)
 	if(reagents.total_volume > 0)
 		var/pieces_remaining = clamp(CEILING(reagents.total_volume * 4 / 6, 1), 1, 4)
-		icon_state = "dragees[pieces_remaining]"
+		icon_state = "smarties[pieces_remaining]"
 	if(bitecount == 1)
 		to_chat(eater, SPAN_NOTICE("На вкус — какао и сахар."))
 	return ..()
