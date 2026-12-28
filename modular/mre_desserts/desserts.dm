@@ -92,7 +92,7 @@
 	wrapper.icon_state = "[icon_state]_wrapper"
 	name = "Плитка шоколада"
 	desc = "Плитка шоколада, разделённая на дольки."
-	icon_state = "chocolate_tile"
+	icon_state = "[icon_state]_tile"
 	to_chat(user, SPAN_NOTICE("Вы снимаете обёртку с шоколадки."))
 	playsound(src, 'sound/effects/pageturn2.ogg', 15, TRUE)
 
