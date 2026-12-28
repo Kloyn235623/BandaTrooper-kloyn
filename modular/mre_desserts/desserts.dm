@@ -3,13 +3,29 @@
 	desc = "Компактный картонный тубус коричневого цвета. На потертой упаковке едва различим принт с разноцветными шоколадными драже. Внутри — заветная порция сладкого, способная скрасить даже самую паршивую высадку. Настоящая классика для пайков морпехов."
 	icon = 'modular/mre_desserts/desserts.dmi'
 	icon_state = "chocolate_dragees"
+	package = TRUE
 
 /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees/Initialize(mapload)
 	. = ..()
 	reagents.add_reagent("coco", 3)
 	reagents.add_reagent("sugar", 3)
 
+/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees/attack_self(mob/user)
+	if(!package)
+		return ..()
+
+	package = FALSE
+	name = "Шоколадные драже"
+	desc = "Горсть разноцветных шоколадных драже из открытой пачки."
+	icon = 'modular/smoking_port/icons/obj/items/food/junkfood.dmi'
+	icon_state = "smarties4"
+	to_chat(user, SPAN_NOTICE("Вы открываете пачку. Внутри — разноцветные драже."))
+	playsound(src, 'sound/effects/pageturn2.ogg', 15, TRUE)
+
 /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees/On_Consume(mob/eater)
+	if(reagents.total_volume > 0)
+		var/pieces_remaining = clamp(CEILING(reagents.total_volume * 4 / 6, 1), 1, 4)
+		icon_state = "smarties[pieces_remaining]"
 	if(bitecount == 1)
 		to_chat(eater, SPAN_NOTICE("На вкус — какао и сахар."))
 	return ..()
@@ -19,12 +35,31 @@
 	desc = "Темно-коричневая жевательная конфета с легким привкусом какао в закрученной на концах бумажке. В корпусе морской пехоты шутят, что этими батончиками можно заделывать пробоины в обшивке, но как сладость для MRE они просто незаменимы. Жевать придется долго — зато сахара хватит на весь патруль."
 	icon = 'modular/mre_desserts/desserts.dmi'
 	icon_state = "tutfiral"
+	package = TRUE
 	bitesize = 2
 
 /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/tutfiral/Initialize(mapload)
 	. = ..()
 	reagents.add_reagent("coco", 3)
 	reagents.add_reagent("sugar", 5)
+
+/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/tutfiral/attack_self(mob/user)
+	if(!package)
+		return ..()
+
+	package = FALSE
+	icon_state = "tutfiral_open"
+	desc = "Тёмно-коричневая жевательная конфета с лёгким привкусом какао."
+	new /obj/item/trash/tutfiral_wrapper(get_turf(user))
+	to_chat(user, SPAN_NOTICE("Вы разворачиваете конфету."))
+	playsound(src, 'sound/effects/pageturn2.ogg', 15, TRUE)
+
+/obj/item/trash/tutfiral_wrapper
+	name = "Обёртка от Тутфирала"
+	desc = "Смятая бумажка от жевательной конфеты."
+	icon = 'modular/mre_desserts/desserts.dmi'
+	icon_state = "tutfiral_wrapper"
+	w_class = SIZE_TINY
 
 /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/tutfiral/On_Consume(mob/eater)
 	if(bitecount == 1)

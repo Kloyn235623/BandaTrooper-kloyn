@@ -41,8 +41,12 @@
 		if(istype(food_item, /obj/item/mre_food_packet))
 			food_item.attack_self(bot)
 			food_item = bot.get_active_hand()
-		if(istype(food_item, /obj/item/reagent_container/food/snacks) && generation == order_generation && !brain.in_combat && !brain.current_target)
-			food_item.attack(bot, bot)
+		var/obj/item/reagent_container/food/snacks/snack = food_item
+		if(istype(snack) && generation == order_generation && !brain.in_combat && !brain.current_target)
+			if(snack.package)
+				snack.attack_self(bot)
+			if(!QDELETED(snack) && !snack.package)
+				snack.attack(bot, bot)
 		return_medical_item(food_item)
 	self_care_kind = null
 	working = FALSE

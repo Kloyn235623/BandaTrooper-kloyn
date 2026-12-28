@@ -1,5 +1,6 @@
 #include "packets.dm"
 #include "vendors.dm"
+#include "foods.dm"
 #include "smokables.dm"
 #include "cartons.dm"
 #include "trash.dm"

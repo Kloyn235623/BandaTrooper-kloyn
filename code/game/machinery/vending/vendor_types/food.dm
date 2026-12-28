@@ -98,6 +98,7 @@
 		list("Prepared Meal (Sausage & Eggs)", 15, /obj/item/reagent_container/food/snacks/mre_pack/rmc/meal4, VENDOR_ITEM_REGULAR),
 		list("Prepared Meal (Seafood Platter)", 15, /obj/item/reagent_container/food/snacks/mre_pack/rmc/meal5, VENDOR_ITEM_REGULAR),
 		list("Biscuits Brown Snack Bar", 50, /obj/item/reagent_container/food/snacks/protein_pack/rmc, VENDOR_ITEM_REGULAR),
+		list("Waffeletten", 10, /obj/item/reagent_container/food/snacks/wrapped/imported_snack/waffeletten, VENDOR_ITEM_REGULAR), // SS220 EDIT: TWE vending assortment
 		list("BEVERAGE CONTAINERS", -1, null, null),
 		list("Canteen", 10, /obj/item/reagent_container/food/drinks/flask/canteen, VENDOR_ITEM_REGULAR),
 		list("Metal Flask", 10, /obj/item/reagent_container/food/drinks/flask, VENDOR_ITEM_REGULAR),

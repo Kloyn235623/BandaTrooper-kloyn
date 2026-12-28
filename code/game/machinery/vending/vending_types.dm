@@ -62,6 +62,13 @@
 		/obj/item/reagent_container/food/snacks/wrapped/booniebars = 6,
 		/obj/item/reagent_container/food/snacks/wrapped/chunk = 6,
 		/obj/item/reagent_container/food/snacks/wrapped/barcardine = 6,
+		// SS220 EDIT - START
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/kinder = 10,
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/smarties = 10,
+		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees = 10,
+		/obj/item/storage/gum/wridleys/spearmint/wrigleys = 6,
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/chocolong = 8,
+		// SS220 EDIT - END
 	)
 
 	prices = list(
@@ -76,6 +83,13 @@
 		/obj/item/reagent_container/food/snacks/wrapped/booniebars = 4,
 		/obj/item/reagent_container/food/snacks/wrapped/chunk = 4,
 		/obj/item/reagent_container/food/snacks/wrapped/barcardine = 4,
+		// SS220 EDIT - START
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/kinder = 5,
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/smarties = 4,
+		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees = 4,
+		/obj/item/storage/gum/wridleys/spearmint/wrigleys = 3,
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/chocolong = 5,
+		// SS220 EDIT - END
 	)
 	product_type = VENDOR_PRODUCT_TYPE_FOOD
 
@@ -115,6 +129,9 @@
 		/obj/item/reagent_container/food/drinks/cans/souto/diet/vanilla = 10,
 		/obj/item/reagent_container/food/drinks/cans/souto/diet/pineapple = 10,
 		/obj/item/reagent_container/food/drinks/cans/cola = 10,
+		// SS220 EDIT - START
+		/obj/item/reagent_container/food/drinks/cans/union_cola = 10,
+		// SS220 EDIT - END
 	)
 
 	prices = list(
@@ -137,6 +154,9 @@
 		/obj/item/reagent_container/food/drinks/cans/souto/pineapple = 9,
 		/obj/item/reagent_container/food/drinks/cans/souto/diet/pineapple = 12,
 		/obj/item/reagent_container/food/drinks/cans/cola = 20,
+		// SS220 EDIT - START
+		/obj/item/reagent_container/food/drinks/cans/union_cola = 9,
+		// SS220 EDIT - END
 	)
 	idle_power_usage = 211 //refrigerator - believe it or not, this is actually the average power consumption of a refrigerated vending machine according to NRCan.
 	product_type = VENDOR_PRODUCT_TYPE_SOUTO
@@ -153,6 +173,9 @@
 		/obj/item/reagent_container/food/drinks/cans/souto/cranberry = 10,
 		/obj/item/reagent_container/food/drinks/cans/souto/vanilla = 10,
 		/obj/item/reagent_container/food/drinks/cans/souto/pineapple = 10,
+		// SS220 EDIT - START
+		/obj/item/reagent_container/food/drinks/cans/union_cola = 10,
+		// SS220 EDIT - END
 	)
 
 	prices = list()
@@ -176,6 +199,12 @@
 		/obj/item/reagent_container/food/drinks/cans/dr_gibb = 10,
 		/obj/item/reagent_container/food/drinks/cans/space_mountain_wind = 10,
 		/obj/item/reagent_container/food/drinks/cans/iced_tea = 10,
+		// SS220 EDIT - START
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/kinder = 10,
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/smarties = 10,
+		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees = 10,
+		/obj/item/storage/gum/wridleys/spearmint/wrigleys = 6,
+		// SS220 EDIT - END
 	)
 
 	// SS220 EDIT - START
@@ -201,6 +230,12 @@
 		/obj/item/reagent_container/food/drinks/cans/dr_gibb = 2,
 		/obj/item/reagent_container/food/drinks/cans/space_mountain_wind = 2,
 		/obj/item/reagent_container/food/drinks/cans/iced_tea = 2,
+		// SS220 EDIT - START
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/kinder = 5,
+		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/smarties = 4,
+		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees = 4,
+		/obj/item/storage/gum/wridleys/spearmint/wrigleys = 3,
+		// SS220 EDIT - END
 	)
 	idle_power_usage = 211 //refrigerator - believe it or not, this is actually the average power consumption of a refrigerated vending machine according to NRCan.
 	product_type = VENDOR_PRODUCT_TYPE_FOOD
