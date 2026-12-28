@@ -38,6 +38,7 @@ export type Observable = {
   health?: number;
   icon?: string;
   job?: string;
+  yautja_group?: string;
   background_color?: string;
   squad_static?: string;
   squad_runtime?: string;

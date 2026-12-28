@@ -276,6 +276,13 @@
 	var/obj/item/weapon/wristblades/left_wristblades
 	var/obj/item/weapon/wristblades/right_wristblades
 
+	// SS220 EDIT - START
+	var/caster_enabled = TRUE
+	var/cloak_enabled = TRUE
+	var/healing_enabled = TRUE
+	var/smartdisc_enabled = TRUE
+	// SS220 EDIT - END
+
 	///A list of all intrinsic bracer actions
 	var/list/bracer_actions = list(/datum/action/predator_action/bracer/wristblade, /datum/action/predator_action/bracer/caster, /datum/action/predator_action/bracer/cloak, /datum/action/predator_action/bracer/thwei, /datum/action/predator_action/bracer/capsule, /datum/action/predator_action/bracer/translator, /datum/action/predator_action/bracer/self_destruct, /datum/action/predator_action/bracer/smartdisc)
 
@@ -567,6 +574,10 @@
 	var/mob/living/carbon/human/M = user
 	var/new_alpha = cloak_alpha
 
+	if(cloak_enabled == FALSE)
+		to_chat(user, SPAN_WARNING("These bracers lack this function."))
+		return FALSE
+
 	if(!istype(M) || M.is_mob_incapacitated())
 		return FALSE
 
@@ -684,6 +695,10 @@
 
 	. = check_random_function(user, forced)
 	if(.)
+		return
+
+	if(caster_enabled == FALSE)
+		to_chat(user, SPAN_WARNING("These bracers lack this function."))
 		return
 
 	if(caster_deployed)
@@ -920,6 +935,10 @@
 	if(user.is_mob_incapacitated())
 		return FALSE
 
+	if(smartdisc_enabled == FALSE)
+		to_chat(user, SPAN_WARNING("These bracers lack this function."))
+		return FALSE
+
 	. = check_random_function(user, forced)
 	if(.)
 		return
@@ -955,6 +974,10 @@
 
 /obj/item/clothing/gloves/yautja/hunter/proc/call_disc_internal(mob/user, forced = FALSE)
 	if(user.is_mob_incapacitated())
+		return FALSE
+
+	if(healing_enabled == FALSE)
+		to_chat(user, SPAN_WARNING("These bracers lack this function."))
 		return FALSE
 
 	. = check_random_function(user, forced)
@@ -993,6 +1016,10 @@
 	if(user.is_mob_incapacitated())
 		return FALSE
 
+	if(healing_enabled == FALSE)
+		to_chat(user, SPAN_WARNING("These bracers lack this function."))
+		return FALSE
+
 	. = check_random_function(user, forced)
 	if(.)
 		return
@@ -1018,6 +1045,10 @@
 
 /obj/item/clothing/gloves/yautja/hunter/proc/add_tracked_item_internal(mob/user, forced = FALSE)
 	if(user.is_mob_incapacitated())
+		return FALSE
+
+	if(healing_enabled == FALSE)
+		to_chat(user, SPAN_WARNING("These bracers lack this function."))
 		return FALSE
 
 	. = check_random_function(user, forced)

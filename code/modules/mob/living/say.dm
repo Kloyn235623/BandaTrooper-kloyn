@@ -37,6 +37,7 @@ GLOBAL_LIST_INIT(department_radio_keys, list(
 	":4" = RADIO_CHANNEL_UPP_RCN, ".4" = RADIO_CHANNEL_UPP_RCN, "#4" = RADIO_CHANNEL_UPP_RCN,
 	"#5" = RADIO_CHANNEL_FREELANCER, // SS220 ADD: Rust Rat Freelancer channel prefix
 	":5" = RADIO_CHANNEL_IASF, ".5" = RADIO_CHANNEL_IASF, "#5" = RADIO_CHANNEL_IASF,
+	".6" = RADIO_CHANNEL_YAUTJA_SPECOPS, // SS220 EDIT: Military Caste radio prefix
 	//5-9 available, CLF not in use, channels available for overwrite.
 ))
 

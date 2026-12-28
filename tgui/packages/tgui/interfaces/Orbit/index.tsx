@@ -347,6 +347,29 @@ const GroupedObservable = (props: {
   );
 };
 
+const yautjaSplitter = (members: Array<Observable>) => {
+  const youngblood: Array<Observable> = [];
+  const mcaste: Array<Observable> = [];
+  const other: Array<Observable> = [];
+
+  members.forEach((x) => {
+    if (x.yautja_group === 'youngblood') {
+      youngblood.push(x);
+    } else if (x.yautja_group === 'military') {
+      mcaste.push(x);
+    } else {
+      other.push(x);
+    }
+  });
+
+  const preds = [
+    buildSquadObservable('Hunters', 'green', other),
+    buildSquadObservable('Young Bloods', 'brown', youngblood),
+    buildSquadObservable('Military Caste', 'red', mcaste),
+  ];
+  return preds;
+};
+
 /**
  * The primary content display for points of interest.
  * Renders a scrollable section replete with subsections for each
@@ -466,7 +489,12 @@ const ObservableContent = () => {
         section={marshal}
         title="Colonial Marshal Bureau"
       />
-      <ObservableSection color="green" section={predators} title="Predators" />
+      <GroupedObservable
+        color="green"
+        section={predators}
+        title="Predators"
+        splitter={yautjaSplitter}
+      />
       <ObservableSection color="olive" section={escaped} title="Escaped" />
       <ObservableSection section={vehicles} title="Vehicles" />
       <ObservableSection section={animals} title="Animals" />

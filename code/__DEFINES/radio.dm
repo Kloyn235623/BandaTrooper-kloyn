@@ -93,4 +93,5 @@
 #define RADIO_CHANNEL_fil "FIL"
 
 #define RADIO_CHANNEL_YAUTJA "Yautja"
+#define RADIO_CHANNEL_YAUTJA_SPECOPS "Military" // SS220 EDIT: Military Caste radio channel
 

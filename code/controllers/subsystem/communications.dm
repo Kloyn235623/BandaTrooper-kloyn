@@ -72,6 +72,7 @@ Radiochat range: 1441 to 1489 (most devices refuse to be tune to other frequency
 
 //Misc channels
 #define YAUT_FREQ 1205
+#define YAUT_SPEC_FREQ 1207 // SS220 EDIT: Military Caste radio
 #define DUT_FREQ 1210
 #define MERC_FREQ 1212
 #define FREELANCER_FREQ 1221 // SS220 ADD: dedicated Rust Rat radio frequency
@@ -174,6 +175,7 @@ GLOBAL_LIST_INIT(radiochannels, list(
 	SQUAD_LACN = LACN_FREQ, // SS220 EDIT: LACN radio channel
 	RADIO_CHANNEL_LASALLE_BIONATIONAL = LB_FREQ, // SS220 EDIT: Fire Colony survivor radio
 	RADIO_CHANNEL_YAUTJA = YAUT_FREQ,
+	RADIO_CHANNEL_YAUTJA_SPECOPS = YAUT_SPEC_FREQ, // SS220 EDIT: Military Caste radio
 	RADIO_CHANNEL_VAI = VAI_FREQ,
 	RADIO_CHANNEL_CMB = CMB_FREQ,
 	RADIO_CHANNEL_FIL = FIL_FREQ,
@@ -258,7 +260,7 @@ GLOBAL_LIST_INIT(radiochannels, list(
 ))
 
 // Response Teams
-#define ERT_FREQS list(VAI_FREQ, DUT_FREQ, YAUT_FREQ, CMB_FREQ, RMC_FREQ, MERC_FREQ, IASF_FREQ, FIL_FREQ, FREELANCER_FREQ) // SS220 EDIT: relay Freelancer radio traffic
+#define ERT_FREQS list(VAI_FREQ, DUT_FREQ, YAUT_FREQ, YAUT_SPEC_FREQ, CMB_FREQ, RMC_FREQ, MERC_FREQ, IASF_FREQ, FIL_FREQ, FREELANCER_FREQ) // SS220 EDIT: relay Freelancer radio traffic
 
 // UPP Frequencies
 #define UPP_FREQS list(UPP_FREQ, UPP_CMD_FREQ, UPP_ENGI_FREQ, UPP_MED_FREQ, UPP_CCT_FREQ, UPP_KDO_FREQ, UPP_GRD_FREQ, UPP_FORECON_FREQ)

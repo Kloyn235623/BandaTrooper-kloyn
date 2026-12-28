@@ -870,7 +870,7 @@ cases. Override_icon_state should be a list.*/
 		do_zoom(user, tileoffset, viewsize, keep_zoom)
 		return
 	// SS220 EDIT - END
-	else if(!zoom && user.get_active_hand() != src && !istype(src, /obj/item/clothing/mask))
+	else if(!zoom && user.get_active_hand() != src && !istype(src, /obj/item/clothing/mask) && !istype(src, /obj/item/clothing/head/helmet/yautja)) // SS220 EDIT: powered Yautja helmet zoom
 		to_chat(user, SPAN_WARNING("You need to hold \the [zoom_device] to look through it."))
 	else if(!zoom)
 		do_zoom(user, tileoffset, viewsize, keep_zoom)

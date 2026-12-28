@@ -179,6 +179,12 @@
 				else if(issynth(human) && !isinfiltratorsynthetic(human))
 					synthetics += list(serialized)
 				else if(isyautja(human))
+					// SS220 EDIT - START
+					if(human.faction == FACTION_MILITARY_CASTE)
+						serialized["yautja_group"] = "military"
+					else if(istype(human.assigned_equipment_preset, /datum/equipment_preset/yautja/youngblood))
+						serialized["yautja_group"] = "youngblood"
+					// SS220 EDIT - END
 					predators += list(serialized)
 				else if(human.faction in FACTION_LIST_ERT_OTHER)
 					ert_members += list(serialized)

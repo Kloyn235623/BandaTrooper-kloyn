@@ -176,6 +176,10 @@ export const RADIO_PREFIXES = {
     id: 'sof',
     label: 'SOF',
   },
+  '.6 ': {
+    id: 'yautja',
+    label: 'Military',
+  },
   '#k ': {
     id: 'specops',
     label: 'SpecOps',

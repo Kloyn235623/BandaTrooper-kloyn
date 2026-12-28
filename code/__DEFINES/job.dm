@@ -640,6 +640,8 @@ GLOBAL_LIST_INIT(job_command_roles, JOB_COMMAND_ROLES_LIST)
 
 #define DUTCH_JOB_LIST list(JOB_DUTCH_ARNOLD, JOB_DUTCH_RIFLEMAN, JOB_DUTCH_MINIGUNNER, JOB_DUTCH_FLAMETHROWER, JOB_DUTCH_MEDIC)
 
+#define JOB_MCASTE_ENFORCER "Military Caste Enforcer" // SS220 EDIT: Military Caste ERT role
+#define JOB_MCASTE_SOLDIER "Military Caste Soldier" // SS220 EDIT: Military Caste ERT role
 #define JOB_PREDATOR "Predator"
 #define JOB_XENOMORPH    "Xenomorph"
 #define JOB_XENOMORPH_QUEEN  "Queen"
