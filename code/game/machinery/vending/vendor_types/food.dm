@@ -55,6 +55,11 @@
 		list("UPP Prepared Meal (Meatballs)", 0, /obj/item/reagent_container/food/snacks/mre_pack/upp/meal9, VENDOR_ITEM_REGULAR),
 		list("UPP Survival Ration", 50, /obj/item/storage/box/mre/upp, VENDOR_ITEM_REGULAR),
 		list("Кисель", 15, /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/kissel, VENDOR_ITEM_REGULAR), // SS220 EDIT: UPP kissel briquette
+		// SS220 EDIT - START
+		list("Шоколадка Мишутка", 15, /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate, VENDOR_ITEM_REGULAR),
+		list("Шоколадка Аленка", 15, /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/alenka, VENDOR_ITEM_REGULAR),
+		list("Шоколадка Звезда", 15, /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/zvezda, VENDOR_ITEM_REGULAR),
+		// SS220 EDIT - END
 		list("DRINKS", -1, null, null),
 		list("Water", 10, /obj/item/reagent_container/food/drinks/water, VENDOR_ITEM_REGULAR),
 		list("Tea", 10, /obj/item/reagent_container/food/drinks/tea/upp, VENDOR_ITEM_REGULAR),

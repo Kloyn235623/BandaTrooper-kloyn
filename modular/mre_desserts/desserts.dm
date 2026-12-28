@@ -30,3 +30,37 @@
 	if(bitecount == 1)
 		to_chat(eater, SPAN_NOTICE("На вкус — шоколад, какао и сахар."))
 	return ..()
+
+/obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate
+	name = "Шоколадка Мишутка"
+	desc = "Сладкий молочный шоколад в скромной обертке с наивным изображением медведя на голубом фоне. На отдаленных аванпостах СНП такая плитка ценится дороже патронов: ее берегут для особого случая, делят по долькам на весь взвод или оставляют в разгрузке как талисман перед высадкой."
+	icon = 'modular/mre_desserts/desserts.dmi'
+	icon_state = "mishutka"
+	var/tasting_note = "На вкус — сахар, какао и детство."
+
+/obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/Initialize(mapload)
+	. = ..()
+	reagents.add_reagent("coco", 4)
+	reagents.add_reagent("milk", 2)
+	reagents.add_reagent("sugar", 3)
+
+/obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/On_Consume(mob/eater)
+	if(bitecount == 1)
+		to_chat(eater, SPAN_NOTICE(tasting_note))
+	return ..()
+
+/obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/alenka
+	name = "Шоколадка Аленка"
+	desc = "Знаменитый молочный шоколад с узнаваемым детским портретом на этикетке. Сквозь столетия и световые годы дизайн обертки почти не изменился — разве что платочек стал защитного зеленого цвета. В разгрузке бойца СНП такая плитка служит и главным десертом, и лучшим талисманом на удачу."
+	icon_state = "alenka"
+	tasting_note = "На вкус — сахар и какао."
+
+/obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/zvezda
+	name = "Шоколадка Звезда"
+	desc = "Плитка сладкого шоколада в строгой красной обертке с золотой звездой и вертикальной надписью. Несмотря на суровый армейский вид, шоколад на удивление сладкий и оставляет приятное, отдаленное медовое послевкусие. Выдается бойцам СНП в составе усиленного рациона для поддержания сил и боевого духа в холодных секторах."
+	icon_state = "zvezda"
+	tasting_note = "На вкус — какао, сахар и мёд."
+
+/obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/zvezda/Initialize(mapload)
+	. = ..()
+	reagents.add_reagent("honey", 2)
