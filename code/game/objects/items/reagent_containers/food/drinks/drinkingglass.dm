@@ -345,6 +345,13 @@
 				name = "Glass of berry juice"
 				desc = "Berry juice. Or maybe its jam. Who cares?"
 				center_of_mass = "x=16;y=10"
+			// SS220 EDIT - START
+			if("berry_kissel")
+				icon_state = "berryjuice"
+				name = "Стакан киселя"
+				desc = "Сладкий ягодный кисель, разведённый водой."
+				center_of_mass = "x=16;y=10"
+			// SS220 EDIT - END
 			if("poisonberryjuice")
 				icon_state = "poisonberryjuice"
 				name = "Glass of poison berry juice"

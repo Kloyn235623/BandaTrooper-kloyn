@@ -24,6 +24,7 @@
 		list("Chocolate Flavor", 50, /obj/item/reagent_container/food/snacks/protein_pack, VENDOR_ITEM_REGULAR),
 		list("Strawberry Flavor", 50, /obj/item/reagent_container/food/snacks/protein_pack2, VENDOR_ITEM_REGULAR),
 		list("Vanilla Flavor", 50, /obj/item/reagent_container/food/snacks/protein_pack3, VENDOR_ITEM_REGULAR),
+		list("Кисель", 15, /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/kissel, VENDOR_ITEM_REGULAR), // SS220 EDIT: UPP kissel briquette
 		// I kind of wish there was just a generic sweet mix.
 		list("DRINK MIXES", -1, null, null),
 		list("Orange Drink Packet", 15, /obj/item/reagent_container/food/condiment/juice/orange, VENDOR_ITEM_REGULAR),
@@ -53,6 +54,7 @@
 		list("UPP Prepared Meal (Cuban Rice)", 15, /obj/item/reagent_container/food/snacks/mre_pack/upp/meal8, VENDOR_ITEM_REGULAR),
 		list("UPP Prepared Meal (Meatballs)", 0, /obj/item/reagent_container/food/snacks/mre_pack/upp/meal9, VENDOR_ITEM_REGULAR),
 		list("UPP Survival Ration", 50, /obj/item/storage/box/mre/upp, VENDOR_ITEM_REGULAR),
+		list("Кисель", 15, /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/kissel, VENDOR_ITEM_REGULAR), // SS220 EDIT: UPP kissel briquette
 		list("DRINKS", -1, null, null),
 		list("Water", 10, /obj/item/reagent_container/food/drinks/water, VENDOR_ITEM_REGULAR),
 		list("Tea", 10, /obj/item/reagent_container/food/drinks/tea/upp, VENDOR_ITEM_REGULAR),

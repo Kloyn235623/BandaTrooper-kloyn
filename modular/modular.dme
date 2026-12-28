@@ -79,3 +79,5 @@
 #include "mre_desserts/desserts.dm"
 
 #include "soft_drinks/bottles.dm"
+
+#include "kissel/kissel.dm"
