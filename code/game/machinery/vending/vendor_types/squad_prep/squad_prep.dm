@@ -243,6 +243,7 @@
 /obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep/upp/populate_product_list(scale)
 	listed_products = list(
 		list("STANDARD EQUIPMENT", -1, null, null, null),
+		list("UPP Synthetic Reset Key", 2, /obj/item/device/defibrillator/synthetic/upp, VENDOR_ITEM_REGULAR), // SS220 EDIT: faction synthetic reset key
 		list("Military Combat Boots", round(scale * 15), /obj/item/clothing/shoes/marine/upp, VENDOR_ITEM_REGULAR),
 		list("Naval Infantry Uniform", round(scale * 15), /obj/item/clothing/under/marine/veteran/UPP, VENDOR_ITEM_REGULAR),
 		list("Combat Gloves", round(scale * 15), /obj/item/clothing/gloves/marine, VENDOR_ITEM_REGULAR),
@@ -447,6 +448,7 @@
 /obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep/pmc/populate_product_list(scale)
 	listed_products = list(
 		list("STANDARD EQUIPMENT", -1, null, null, null),
+		list("W-Y Synthetic Reset Key", 2, /obj/item/device/defibrillator/synthetic, VENDOR_ITEM_REGULAR), // SS220 EDIT: faction synthetic reset key
 		list("Combat Boots", round(scale * 15), /obj/item/clothing/shoes/veteran/pmc/knife, VENDOR_ITEM_REGULAR),
 		list("PMC Uniform", round(scale * 15), /obj/item/clothing/under/marine/veteran/pmc, VENDOR_ITEM_REGULAR),
 		list("Combat Gloves", round(scale * 15), /obj/item/clothing/gloves/marine/veteran/pmc, VENDOR_ITEM_REGULAR),
@@ -869,6 +871,7 @@
 /obj/structure/machinery/cm_vending/sorted/uniform_supply/squad_prep/clf/populate_product_list(scale)
 	listed_products = list(
 		list("STANDARD EQUIPMENT", -1, null, null, null),
+		list("CLF Synthetic Reset Key", 2, /obj/item/device/defibrillator/synthetic/clf, VENDOR_ITEM_REGULAR), // SS220 EDIT: faction synthetic reset key
 		list("Beret", round(scale * 10), /obj/item/clothing/head/beret/cm/clf, VENDOR_ITEM_REGULAR),
 		list("CLF Headband", round(scale * 10), /obj/item/clothing/head/headband/rebel, VENDOR_ITEM_REGULAR),
 		list("USCM Utility Cap", round(scale * 10), /obj/item/clothing/head/cmcap, VENDOR_ITEM_REGULAR),

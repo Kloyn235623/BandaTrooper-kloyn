@@ -34,7 +34,6 @@
 	products = list(
 		/obj/item/reagent_container/food/drinks/cans/boda/upp_vendor = 30,
 		/obj/item/reagent_container/food/drinks/cans/union_cola = 15,
-		/obj/item/reagent_container/food/drinks/cans/pepsi = 20,
 		/obj/item/reagent_container/food/drinks/tea/upp/vending = 12,
 		/obj/item/reagent_container/food/drinks/cans/union_orange = 10,
 	)
@@ -47,14 +46,8 @@
 	desc = "An old sweet water vending machine, how did this end up here?"
 	icon_state = "sodavend"
 	product_ads = "For Tsar and Country.;Have you fulfilled your nutrition quota today?;Very nice!;We are simple people, for this is all we eat.;If there is a person, there is a problem. If there is no person, then there is no problem."
-	products = list(
-		/obj/item/reagent_container/food/drinks/cans/boda/upp_vendor = 30,
-		/obj/item/reagent_container/food/drinks/cans/union_cola = 15,
-		/obj/item/reagent_container/food/drinks/cans/pepsi = 20,
-		/obj/item/reagent_container/food/drinks/tea/upp/vending = 12,
-		/obj/item/reagent_container/food/drinks/cans/union_orange = 10,
-	)
-	contraband = list(/obj/item/reagent_container/food/drinks/cans/bodaplus/upp_vendor = 20)
+	products = list(/obj/item/reagent_container/food/drinks/water = 30)
+	contraband = list()
 	idle_power_usage = 211 //refrigerator - believe it or not, this is actually the average power consumption of a refrigerated vending machine according to NRCan.
 
 

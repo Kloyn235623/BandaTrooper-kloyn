@@ -130,7 +130,6 @@
 		/obj/item/reagent_container/food/drinks/cans/souto/diet/pineapple = 10,
 		/obj/item/reagent_container/food/drinks/cans/cola = 10,
 		// SS220 EDIT - START
-		/obj/item/reagent_container/food/drinks/cans/union_cola = 10,
 		// SS220 EDIT - END
 	)
 
@@ -155,7 +154,6 @@
 		/obj/item/reagent_container/food/drinks/cans/souto/diet/pineapple = 12,
 		/obj/item/reagent_container/food/drinks/cans/cola = 20,
 		// SS220 EDIT - START
-		/obj/item/reagent_container/food/drinks/cans/union_cola = 9,
 		// SS220 EDIT - END
 	)
 	idle_power_usage = 211 //refrigerator - believe it or not, this is actually the average power consumption of a refrigerated vending machine according to NRCan.
@@ -174,7 +172,6 @@
 		/obj/item/reagent_container/food/drinks/cans/souto/vanilla = 10,
 		/obj/item/reagent_container/food/drinks/cans/souto/pineapple = 10,
 		// SS220 EDIT - START
-		/obj/item/reagent_container/food/drinks/cans/union_cola = 10,
 		// SS220 EDIT - END
 	)
 

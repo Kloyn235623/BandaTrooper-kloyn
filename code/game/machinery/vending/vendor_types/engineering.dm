@@ -190,6 +190,11 @@
 		list("EQUIPMENT", -1, null, null),
 		list("Labcoat", 2, /obj/item/clothing/suit/storage/labcoat, VENDOR_ITEM_REGULAR),
 		list("Medical Mask", 2, /obj/item/clothing/mask/breath/medical, VENDOR_ITEM_REGULAR),
+		// SS220 EDIT - START: synthetic reboot tools.
+		list("W-Y Synthetic Reset Key", 2, /obj/item/device/defibrillator/synthetic, VENDOR_ITEM_REGULAR),
+		list("Seegson Working Joe Reboot Key", 1, /obj/item/device/defibrillator/synthetic/seegson, VENDOR_ITEM_REGULAR),
+		list("Hyperdyne Synthetic Reset Key", 1, /obj/item/device/defibrillator/synthetic/hyperdyne, VENDOR_ITEM_REGULAR),
+		// SS220 EDIT - END
 		list("Roboticist's Jumpsuit", 2, /obj/item/clothing/under/rank/roboticist, VENDOR_ITEM_REGULAR),
 
 		list("TOOLS", -1, null, null),

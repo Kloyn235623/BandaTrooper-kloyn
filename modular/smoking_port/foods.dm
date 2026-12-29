@@ -140,9 +140,13 @@
 	reagents.add_reagent("orangejuice", 10)
 
 /obj/item/reagent_container/food/drinks/tea/upp/vending
+	parent_type = /obj/item/reagent_container/food/drinks/cup
 	name = "Чай ЮПП"
-	icon = 'modular/smoking_port/icons/obj/items/food/drinks.dmi'
-	icon_state = "uppcup"
+	desc = "Горячий чай в одноразовом пластиковом стакане."
+
+/obj/item/reagent_container/food/drinks/tea/upp/vending/Initialize(mapload)
+	. = ..()
+	reagents.add_reagent("tea", 30)
 
 /obj/item/reagent_container/food/drinks/upp_mug
 	name = "Кружка ЮПП"

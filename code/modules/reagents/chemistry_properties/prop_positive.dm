@@ -577,6 +577,10 @@
 	if(!ishuman(M))
 		return
 	var/mob/living/carbon/human/dead = M
+	// SS220 EDIT - START: hardcore and synthetic resuscitation use their own tools.
+	if(dead.uses_hardcore_rescue() || issynth(dead))
+		return FALSE
+	// SS220 EDIT - END
 	var/revivable = dead.check_tod() && dead.is_revivable()
 	if(revivable && (dead.health > HEALTH_THRESHOLD_DEAD))
 		addtimer(CALLBACK(dead, TYPE_PROC_REF(/mob/living/carbon/human, handle_revive)), 5 SECONDS)

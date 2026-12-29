@@ -343,10 +343,6 @@
 		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolatebrownie,
 		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/sugarcookie,
 		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/cocobar,
-		// SS220 EDIT - START
-		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees,
-		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/tutfiral,
-		// SS220 EDIT - END
 		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/flan,
 		/obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/honeyflan,
 		/obj/item/reagent_container/food/snacks/cookie,

@@ -1407,18 +1407,20 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 	has_gamemode_skin = FALSE
 	xeno_types = null
 
+/obj/item/storage/backpack/marine // SS220 EDIT: expose IMP mounts on the compatible standard packs.
 	var/list/valid_imp_slots = list(IMP_SLOT_ETOOL, IMP_SLOT_BEDROLL, IMP_SLOT_SADAR, IMP_SLOT_POUCH)
 	var/list/restricted_imp_slots = list(IMP_SLOT_ETOOL, IMP_SLOT_BEDROLL, IMP_SLOT_SADAR)
 	var/list/accessories = list()
 	var/max_pouches = 2
 
-/obj/item/storage/backpack/marine/imp/Destroy()
+/obj/item/storage/backpack/marine/Destroy()
+	clear_imp_panel(imp_panel_viewer) // SS220 EDIT: clear native IMP HUD
 	for(var/obj/item/I in accessories)
 		qdel(I)
 	accessories.Cut()
 	return ..()
 
-/obj/item/storage/backpack/marine/imp/proc/get_imp_slot(obj/item/I)
+/obj/item/storage/backpack/marine/proc/get_imp_slot(obj/item/I)
 	if(istype(I, /obj/item/tool/shovel/etool))
 		return IMP_SLOT_ETOOL
 	if(istype(I, /obj/item/roller/bedroll))
@@ -1429,7 +1431,9 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 		return IMP_SLOT_POUCH
 	return null
 
-/obj/item/storage/backpack/marine/imp/proc/can_attach_accessory(obj/item/I)
+/obj/item/storage/backpack/marine/proc/can_attach_accessory(obj/item/I)
+	if(!uses_imp_panel()) // SS220 EDIT: only IMP packs expose mounts
+		return FALSE
 	var/slot = get_imp_slot(I)
 	if(!slot)
 		return FALSE
@@ -1459,7 +1463,7 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 
 	return TRUE
 
-/obj/item/storage/backpack/marine/imp/proc/attach_accessory(mob/user, obj/item/I, silent = FALSE)
+/obj/item/storage/backpack/marine/proc/attach_accessory(mob/user, obj/item/I, silent = FALSE)
 	if(!can_attach_accessory(I))
 		return FALSE
 
@@ -1490,10 +1494,10 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 
 	update_icon()
 	if(length(accessories))
-		verbs += /obj/item/storage/backpack/marine/imp/proc/remove_accessory_verb
+		verbs += /obj/item/storage/backpack/marine/proc/remove_accessory_verb
 	return TRUE
 
-/obj/item/storage/backpack/marine/imp/proc/remove_accessory(mob/user, obj/item/I)
+/obj/item/storage/backpack/marine/proc/remove_accessory(mob/user, obj/item/I)
 	if(!(I in accessories))
 		return FALSE
 
@@ -1506,10 +1510,10 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 	update_icon()
 
 	if(!length(accessories))
-		verbs -= /obj/item/storage/backpack/marine/imp/proc/remove_accessory_verb
+		verbs -= /obj/item/storage/backpack/marine/proc/remove_accessory_verb
 	return TRUE
 
-/obj/item/storage/backpack/marine/imp/proc/pick_accessory_to_remove(mob/user)
+/obj/item/storage/backpack/marine/proc/pick_accessory_to_remove(mob/user)
 	if(!length(accessories))
 		return null
 
@@ -1565,7 +1569,7 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 
 	return choice_to_item[choice]
 
-/obj/item/storage/backpack/marine/imp/proc/remove_accessory_verb()
+/obj/item/storage/backpack/marine/proc/remove_accessory_verb()
 	set name = "Remove Accessory"
 	set category = "Object"
 	set src in usr
@@ -1581,7 +1585,9 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 	if(to_remove)
 		remove_accessory(usr, to_remove)
 
-/obj/item/storage/backpack/marine/imp/attackby(obj/item/I, mob/user)
+/obj/item/storage/backpack/marine/attackby(obj/item/I, mob/user)
+	if(!uses_imp_panel()) // SS220 EDIT: keep other packs on their normal path
+		return ..()
 	if(istype(I, /obj/item/weapon/gun/launcher/rocket/anti_tank/disposable))
 		to_chat(user, SPAN_WARNING("You'll need to fold the [I] before attaching it to the [src]."))
 		return TRUE
@@ -1592,7 +1598,9 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 
 	return ..()
 
-/obj/item/storage/backpack/marine/imp/attack_self(mob/user)
+/obj/item/storage/backpack/marine/attack_self(mob/user)
+	if(!uses_imp_panel()) // SS220 EDIT: keep other packs on their normal path
+		return ..()
 	if(!user.can_use_hands() || user.is_mob_incapacitated())
 		return
 	if(length(accessories))
@@ -1602,7 +1610,7 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 	else
 		return ..()
 
-/obj/item/storage/backpack/marine/imp/update_icon()
+/obj/item/storage/backpack/marine/update_icon()
 	..()
 	var/pouch_count = 0
 	for(var/obj/item/I in accessories)
@@ -1619,8 +1627,10 @@ GLOBAL_LIST_EMPTY_TYPED(radio_packs, /obj/item/storage/backpack/marine/satchel/r
 				var/icon_state_ov = (pouch_count == 1) ? "+imp_leftpouch" : "+imp_rightpouch"
 				overlays += image(icon = 'icons/obj/items/clothing/backpacks.dmi', icon_state = icon_state_ov)
 
-/obj/item/storage/backpack/marine/imp/examine(mob/user)
+/obj/item/storage/backpack/marine/examine(mob/user)
 	..()
+	if(!uses_imp_panel()) // SS220 EDIT: only show mounting information on IMP packs
+		return
 	if(!length(accessories))
 		to_chat(user, SPAN_NOTICE("It has nothing attached."))
 		return

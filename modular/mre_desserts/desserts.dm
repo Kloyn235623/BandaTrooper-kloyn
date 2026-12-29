@@ -123,3 +123,10 @@
 /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/zvezda/Initialize(mapload)
 	. = ..()
 	reagents.add_reagent("honey", 2)
+
+/obj/item/storage/box/mre/proc/add_standard_mre_candy()
+	if(!istypestrict(src, /obj/item/storage/box/mre))
+		return
+	new /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees(src)
+	new /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/tutfiral(src)
+	storage_slots += 2

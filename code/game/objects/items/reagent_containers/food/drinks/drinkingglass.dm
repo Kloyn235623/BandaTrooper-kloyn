@@ -10,6 +10,10 @@
 	center_of_mass = "x=16;y=10"
 
 /obj/item/reagent_container/food/drinks/drinkingglass/on_reagent_change()
+	// SS220 EDIT - START: show pink berry kissel in a transparent glass.
+	if(show_berry_kissel())
+		return
+	// SS220 EDIT - END
 	/*if(length(reagents.reagent_list) > 1 )
 		icon_state = "glass_brown"
 		name = "Glass of Hooch"

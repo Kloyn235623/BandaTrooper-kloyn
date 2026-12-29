@@ -29,7 +29,7 @@
 	var/shock_cooldown = 0 //cooldown for shocking someone - separate to toggling
 
 /mob/living/carbon/human/proc/check_tod()
-	if(!undefibbable && world.time <= timeofdeath + revive_grace_period)
+	if(!undefibbable && (uses_hardcore_rescue() ? !hardcore_rescue_expired() : world.time <= timeofdeath + revive_grace_period)) // SS220 EDIT: fixed hardcore rescue deadline
 		return TRUE
 	return FALSE
 
@@ -118,7 +118,7 @@
 	var/datum/internal_organ/heart/heart = internal_organs_by_name["heart"]
 	var/obj/limb/head = get_limb("head")
 
-	if(chestburst || !head || head.status & LIMB_DESTROYED || !ignore_heart && (!heart || heart.organ_status >= ORGAN_BROKEN) || !has_brain() || status_flags & PERMANENTLY_DEAD)
+	if(chestburst || !head || head.status & LIMB_DESTROYED || !ignore_heart && (!heart || heart.organ_status >= ORGAN_BROKEN) || !has_brain() || status_flags & PERMANENTLY_DEAD || hardcore_rescue_expired()) // SS220 EDIT: reject expired hardcore corpses
 		return FALSE
 	return TRUE
 
@@ -126,6 +126,11 @@
 	if(!ishuman(H) || isyautja(H))
 		to_chat(user, SPAN_WARNING("You can't defibrilate [H]. You don't even know where to put the paddles!"))
 		return
+	// SS220 EDIT - START: synthetics require a reset key.
+	if(issynth(H))
+		to_chat(user, SPAN_WARNING("[H] requires a synthetic reset key."))
+		return
+	// SS220 EDIT - END
 	if(!ready)
 		to_chat(user, SPAN_WARNING("Take [src]'s paddles out first."))
 		return
@@ -144,7 +149,7 @@
 		user.visible_message(SPAN_WARNING("[icon2html(src, viewers(src))] \The [src] buzzes: Paddles registering >100,000 ohms, Possible cause: Suit or Armor interfering."))
 		return
 
-	if((!H.check_tod() && !issynth(H))) //synthetic species have no expiration date
+	if(!H.check_tod()) // SS220 EDIT: reset keys handle synthetic reboots
 		user.visible_message(SPAN_WARNING("[icon2html(src, viewers(src))] \The [src] buzzes: Patient is braindead."))
 		return
 

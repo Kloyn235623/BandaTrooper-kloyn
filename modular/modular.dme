@@ -81,3 +81,6 @@
 #include "soft_drinks/bottles.dm"
 
 #include "kissel/kissel.dm"
+#include "hardcore_rescue/_hardcore_rescue.dme"
+#include "synth_bracer/_synth_bracer.dme"
+#include "imp_storage/imp_storage.dm"

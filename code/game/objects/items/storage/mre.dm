@@ -58,6 +58,7 @@
 		new snack(src)
 	if(dessert) // SS220 EDIT: Allow null dessert for Dog War MRE
 		new dessert(src)
+	add_standard_mre_candy() // SS220 EDIT: include the two packaged sweets in the standard ration
 	if(supersized)
 		storage_slots +=4
 		new entree2(src)
