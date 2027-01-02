@@ -1,6 +1,6 @@
 /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/kissel
-	name = "Кисель"
-	desc = "Прессованный брикет сухого киселя в скромной бумажной обертке с красными узорами и рисунком ягод. Стандартный углеводный концентрат из боевого рациона Союзных Вооруженных Сил. По инструкции его полагается разводить в кипятке, но в окопах и десантных капсулах бойцы предпочитают грызть его всухомятку — отличный сладкий перекус."
+	name = "kissel"
+	desc = "A paper-wrapped block of berry concentrate from a Union field ration. The directions call for boiling water, but most soldiers eat it dry."
 	icon = 'modular/kissel/kissel.dmi'
 	icon_state = "kissel_briquette"
 	package = TRUE
@@ -14,8 +14,8 @@
 		return ..()
 
 	package = FALSE
-	name = "Розовый кубик киселя"
-	desc = "Сухой кубик ягодного концентрата. Его можно съесть или развести в воде."
+	name = "pink kissel cube"
+	desc = "A pressed cube of sugar and berries. Eat it dry or dissolve it in water."
 	icon_state = "kissel_cube"
 	new /obj/item/trash/kissel_wrapper(get_turf(user))
 	to_chat(user, SPAN_NOTICE("Вы снимаете бумажную обёртку с киселя."))
@@ -62,8 +62,8 @@
 	return TRUE
 
 /obj/item/trash/kissel_wrapper
-	name = "Обёртка от киселя"
-	desc = "Смятая бумажная обёртка с красным узором."
+	name = "kissel wrapper"
+	desc = "A crumpled paper wrapper printed with berries."
 	icon = 'modular/kissel/kissel.dmi'
 	icon_state = "kissel_wrapper"
 	w_class = SIZE_TINY
@@ -73,8 +73,8 @@
 	if(kissel_amount && kissel_amount + reagents.get_reagent_amount("water") >= reagents.total_volume)
 		icon = 'modular/kissel/kissel.dmi'
 		icon_state = "kissel_glass"
-		name = "Стакан ягодного киселя"
-		desc = "Прозрачный стакан с розовым ягодным киселём."
+		name = "glass of berry kissel"
+		desc = "A sweet pink drink made from berry concentrate."
 		center_of_mass = "x=16;y=10"
 		return TRUE
 	if(icon == 'modular/kissel/kissel.dmi')
@@ -82,7 +82,7 @@
 	return FALSE
 
 /datum/reagent/nutriment/kissel_concentrate
-	name = "Концентрат киселя"
+	name = "kissel concentrate"
 	id = "kissel_concentrate"
 	description = "Прессованный ягодно-сахарный концентрат."
 	color = "#eb87ac"
@@ -90,7 +90,7 @@
 	flags = REAGENT_SCANNABLE|REAGENT_NO_GENERATION
 
 /datum/reagent/drink/berry_kissel
-	name = "Ягодный кисель"
+	name = "berry kissel"
 	id = "berry_kissel"
 	description = "Сухой ягодный концентрат, разведённый водой."
 	color = "#f465a2"

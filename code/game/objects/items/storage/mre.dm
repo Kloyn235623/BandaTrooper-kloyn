@@ -54,7 +54,11 @@
 	new side(src)
 	new snack(src)
 	new dessert(src)
-	add_standard_mre_candy()
+	if(istypestrict(src, /obj/item/storage/box/mre))
+		storage_slots += 2
+		new /obj/item/reagent_container/food/drinks/field_water(src)
+		var/tablets = pick(/obj/item/storage/pill_bottle/packet/partypoppers, /obj/item/storage/pill_bottle/packet/partypoppers/gum)
+		new tablets(src)
 	if(supersized)
 		storage_slots +=4
 		new entree2(src)
@@ -152,6 +156,10 @@
 	if(locate(/obj/item/mre_food_packet) in src)
 		return
 	if(locate(/obj/item/reagent_container/food/snacks) in src)
+		return
+	if(locate(/obj/item/reagent_container/food/drinks/field_water) in src)
+		return
+	if(locate(/obj/item/storage/pill_bottle/packet/partypoppers) in src)
 		return
 	if(locate(/obj/item/reagent_container/food/drinks/cans) in src)
 		return

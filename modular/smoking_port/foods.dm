@@ -29,14 +29,14 @@
 
 /obj/item/reagent_container/food/snacks/wrapped/imported_snack/kinder
 	name = "Kinder"
-	desc = "Плитка молочного шоколада с нежной молочной начинкой."
+	desc = "A milk chocolate bar with a creamy milk filling."
 	icon_state = "kinder"
 	item_state = "kinder"
 	snack_reagents = list("coco" = 4, "milk" = 3, "sugar" = 2)
 
 /obj/item/reagent_container/food/snacks/wrapped/imported_snack/smarties
-	name = "Драже Smarties"
-	desc = "Хрустящие разноцветные драже с шоколадной сердцевиной."
+	name = "Smarties"
+	desc = "Chocolate buttons in colorful candy shells."
 	icon_state = "smarties"
 	item_state = "smarties"
 	snack_reagents = list("coco" = 6, "sugar" = 6)
@@ -44,14 +44,14 @@
 
 /obj/item/reagent_container/food/snacks/wrapped/imported_snack/chocolong
 	name = "Chocolong"
-	desc = "Длинный шоколадный батончик в зелёной обёртке из автоматов Weyland-Yutani."
+	desc = "A long chocolate bar in a green Union wrapper."
 	icon_state = "chocolong"
 	item_state = "chocolong"
 	snack_reagents = list("coco" = 6, "milk" = 2, "sugar" = 3)
 
 /obj/item/reagent_container/food/snacks/wrapped/imported_snack/pizzy
 	name = "Pizzy"
-	desc = "Союзные хрустящие крекеры со вкусом томатов, сыра и пряностей."
+	desc = "Crunchy tomato crackers from the Union."
 	icon_state = "pizzy"
 	item_state = "pizzy"
 	snack_reagents = list("bread" = 8, "tomatojuice" = 2, "cheese" = 1, "sodiumchloride" = 1)
@@ -59,14 +59,14 @@
 
 /obj/item/reagent_container/food/snacks/wrapped/imported_snack/perli
 	name = "Perli"
-	desc = "Пачка солёных кукурузных шариков из колониального автомата ЮПП."
+	desc = "A bag of salted corn puffs."
 	icon_state = "perli"
 	item_state = "perli"
 	snack_reagents = list("bread" = 7, "sodiumchloride" = 2)
 
 /obj/item/reagent_container/food/snacks/wrapped/imported_snack/waffeletten
 	name = "Waffeletten"
-	desc = "Тонкие вафельные трубочки в шоколаде, популярные в столовых ТВЕ."
+	desc = "Thin wafer rolls dipped in chocolate."
 	icon_state = "waffeletten"
 	item_state = "waffeletten"
 	snack_reagents = list("bread" = 6, "coco" = 3, "sugar" = 3)
@@ -74,7 +74,7 @@
 
 /obj/item/reagent_container/food/snacks/wrapped/imported_snack/hit
 	name = "HIT"
-	desc = "Печенье Союзных Вооружённых Сил с густой шоколадной начинкой. Красную пачку продают в автоматах RedPrice на аванпостах ЮПП."
+	desc = "Union Armed Forces biscuits with a thick filling."
 	icon_state = "hit"
 	item_state = "hit"
 	snack_reagents = list("bread" = 6, "coco" = 3, "sugar" = 3)
@@ -82,7 +82,7 @@
 
 /obj/item/storage/gum/wridleys/spearmint/wrigleys
 	name = "Wrigley's Spearmint"
-	desc = "Три пластинки сладкой мятной жвачки в бумажной упаковке."
+	desc = "Three sticks of sweet mint gum."
 	icon = 'modular/smoking_port/icons/obj/items/food/junkfood.dmi'
 	icon_state = "wrigleys"
 	item_state = "wrigleys"
@@ -115,8 +115,8 @@
 	item_state = "cola"
 
 /obj/item/reagent_container/food/drinks/cans/union_cola
-	name = "Кола ЮПП"
-	desc = "Красная банка сладкой газировки «Кул-Кола», которую выпускает Союз."
+	name = "Druzhba No. 7 cola"
+	desc = "A red tin stamped with the seal of the Union Food Combine. Beet sugar from the Volga and Vietnamese lime peel give this UPP canteen staple its bittersweet finish."
 	icon = 'modular/smoking_port/icons/obj/items/food/drinkcans.dmi'
 	icon_state = "upp_cola"
 	crushed_icon = "upp_cola_crushed"
@@ -127,8 +127,8 @@
 	reagents.add_reagent("cola", 30)
 
 /obj/item/reagent_container/food/drinks/cans/union_orange
-	name = "Союзная апельсиновая газировка"
-	desc = "Апельсиновая газировка в красно-золотой банке с одного из союзных заводов."
+	name = "Union orange soda"
+	desc = "Orange soda in a red and gold can."
 	icon = 'modular/smoking_port/icons/obj/items/food/drinkcans.dmi'
 	icon_state = "upp_chinadrink"
 	crushed_icon = "upp_chinadrink_crushed"
@@ -141,16 +141,16 @@
 
 /obj/item/reagent_container/food/drinks/tea/upp/vending
 	parent_type = /obj/item/reagent_container/food/drinks/cup
-	name = "Чай ЮПП"
-	desc = "Горячий чай в одноразовом пластиковом стакане."
+	name = "UPP tea"
+	desc = "Hot tea served in a disposable plastic cup."
 
 /obj/item/reagent_container/food/drinks/tea/upp/vending/Initialize(mapload)
 	. = ..()
 	reagents.add_reagent("tea", 30)
 
 /obj/item/reagent_container/food/drinks/upp_mug
-	name = "Кружка ЮПП"
-	desc = "Многоразовая кружка из столовой ЮПП."
+	name = "UPP mug"
+	desc = "A reusable mug from a UPP mess hall."
 	icon = 'modular/smoking_port/icons/obj/items/food/drinks.dmi'
 	icon_state = "uppcup"
 	item_state = "coffee"
@@ -158,34 +158,34 @@
 	center_of_mass = "x=16;y=8"
 
 /obj/item/reagent_container/food/drinks/upp_mug/multistar
-	name = "Кружка с орнаментом"
+	name = "patterned mug"
 	icon_state = "multistarcup"
 
 /obj/item/reagent_container/food/drinks/upp_mug/darkstar
-	name = "Тёмная кружка со звездой"
+	name = "dark star mug"
 	icon_state = "darkstarcup"
 
 /obj/item/reagent_container/food/drinks/upp_mug/star
-	name = "Красная кружка со звездой"
+	name = "red star mug"
 	icon_state = "starcup"
 
 /obj/item/reagent_container/food/drinks/upp_mug/red
-	name = "Красная кружка"
+	name = "red mug"
 	icon_state = "redcup"
 
 /obj/item/reagent_container/food/drinks/upp_mug/dark
-	name = "Тёмная кружка"
+	name = "dark mug"
 	icon_state = "darkcup"
 
 /obj/item/reagent_container/food/drinks/upp_mug/grey
-	name = "Серая кружка"
+	name = "grey mug"
 	icon_state = "greycup"
 
 /obj/item/reagent_container/food/drinks/upp_mug/metal
-	name = "Металлическая кружка"
+	name = "metal mug"
 	icon_state = "metalcup"
 
 /obj/item/reagent_container/food/drinks/upp_mug/holder
-	name = "Стакан в подстаканнике"
+	name = "tea glass with holder"
 	icon_state = "premiummugs"
-	desc = "Чайный стакан в фигурном золотистом подстаканнике."
+	desc = "A glass nested in a gold-colored metal tea holder."

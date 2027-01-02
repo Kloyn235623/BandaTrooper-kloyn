@@ -1,6 +1,6 @@
 /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees
-	name = "Пачка дроже"
-	desc = "Компактный картонный тубус коричневого цвета. На потертой упаковке едва различим принт с разноцветными шоколадными драже. Внутри — заветная порция сладкого, способная скрасить даже самую паршивую высадку. Настоящая классика для пайков морпехов."
+	name = "pack of chocolate dragees"
+	desc = "A battered cardboard tube of multicolored chocolate dragees."
 	icon = 'modular/mre_desserts/desserts.dmi'
 	icon_state = "chocolate_dragees"
 	package = TRUE
@@ -15,8 +15,8 @@
 		return ..()
 
 	package = FALSE
-	name = "Шоколадные драже"
-	desc = "Горсть разноцветных шоколадных драже из открытой пачки."
+	name = "chocolate dragees"
+	desc = "A handful of chocolates in crisp sugar shells."
 	icon = 'modular/smoking_port/icons/obj/items/food/junkfood.dmi'
 	icon_state = "smarties4"
 	var/obj/item/trash/dessert_wrapper/wrapper = new(get_turf(user))
@@ -33,8 +33,8 @@
 	return ..()
 
 /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/tutfiral
-	name = "Конфета Тутфирал"
-	desc = "Темно-коричневая жевательная конфета с легким привкусом какао в закрученной на концах бумажке. В корпусе морской пехоты шутят, что этими батончиками можно заделывать пробоины в обшивке, но как сладость для MRE они просто незаменимы. Жевать придется долго — зато сахара хватит на весь патруль."
+	name = "Tootfiral candy"
+	desc = "A cocoa chew in a twisted wrapper. Marines joke that it can plug a hull breach."
 	icon = 'modular/mre_desserts/desserts.dmi'
 	icon_state = "tutfiral"
 	package = TRUE
@@ -51,14 +51,14 @@
 
 	package = FALSE
 	icon_state = "tutfiral_open"
-	desc = "Тёмно-коричневая жевательная конфета с лёгким привкусом какао."
+	desc = "A dark brown chew that sticks to your teeth."
 	new /obj/item/trash/tutfiral_wrapper(get_turf(user))
 	to_chat(user, SPAN_NOTICE("Вы разворачиваете конфету."))
 	playsound(src, 'sound/effects/pageturn2.ogg', 15, TRUE)
 
 /obj/item/trash/tutfiral_wrapper
-	name = "Обёртка от Тутфирала"
-	desc = "Смятая бумажка от жевательной конфеты."
+	name = "Tootfiral wrapper"
+	desc = "A twisted scrap of waxed paper."
 	icon = 'modular/mre_desserts/desserts.dmi'
 	icon_state = "tutfiral_wrapper"
 	w_class = SIZE_TINY
@@ -69,8 +69,8 @@
 	return ..()
 
 /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate
-	name = "Шоколадка Мишутка"
-	desc = "Сладкий молочный шоколад в скромной обертке с наивным изображением медведя на голубом фоне. На отдаленных аванпостах СНП такая плитка ценится дороже патронов: ее берегут для особого случая, делят по долькам на весь взвод или оставляют в разгрузке как талисман перед высадкой."
+	name = "Mishutka chocolate bar"
+	desc = "A milk chocolate bar with a bear on its blue wrapper. Union troops often save it for luck."
 	icon = 'modular/mre_desserts/desserts.dmi'
 	icon_state = "mishutka"
 	package = TRUE
@@ -88,17 +88,18 @@
 
 	package = FALSE
 	var/obj/item/trash/dessert_wrapper/wrapper = new(get_turf(user))
-	wrapper.name = "Обёртка от [name]"
+	wrapper.name = "[name] wrapper"
 	wrapper.icon_state = "[icon_state]_wrapper"
-	name = "Плитка шоколада"
-	desc = "Плитка шоколада, разделённая на дольки."
-	icon_state = "[icon_state]_tile"
+	name = "chocolate bar"
+	desc = "A slab of milk chocolate scored into squares."
+	icon = /obj/item/reagent_container/food/snacks/chocolatebar::icon
+	icon_state = /obj/item/reagent_container/food/snacks/chocolatebar::icon_state
 	to_chat(user, SPAN_NOTICE("Вы снимаете обёртку с шоколадки."))
 	playsound(src, 'sound/effects/pageturn2.ogg', 15, TRUE)
 
 /obj/item/trash/dessert_wrapper
-	name = "Обёртка от драже"
-	desc = "Пустая обёртка от сладостей."
+	name = "dragee wrapper"
+	desc = "An empty chocolate wrapper."
 	icon = 'modular/mre_desserts/desserts.dmi'
 	icon_state = "chocolate_dragees_wrapper"
 	w_class = SIZE_TINY
@@ -109,24 +110,17 @@
 	return ..()
 
 /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/alenka
-	name = "Шоколадка Аленка"
-	desc = "Знаменитый молочный шоколад с узнаваемым детским портретом на этикетке. Сквозь столетия и световые годы дизайн обертки почти не изменился — разве что платочек стал защитного зеленого цвета. В разгрузке бойца СНП такая плитка служит и главным десертом, и лучшим талисманом на удачу."
+	name = "Alyonka chocolate bar"
+	desc = "A familiar face peers out from a field-green kerchief on this bar of milk chocolate."
 	icon_state = "alenka"
 	tasting_note = "На вкус — сахар и какао."
 
 /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/zvezda
-	name = "Шоколадка Звезда"
-	desc = "Плитка сладкого шоколада в строгой красной обертке с золотой звездой и вертикальной надписью. Несмотря на суровый армейский вид, шоколад на удивление сладкий и оставляет приятное, отдаленное медовое послевкусие. Выдается бойцам СНП в составе усиленного рациона для поддержания сил и боевого духа в холодных секторах."
+	name = "Zvezda chocolate bar"
+	desc = "A gold star marks the red wrapper. The chocolate has a faint honey aftertaste."
 	icon_state = "zvezda"
 	tasting_note = "На вкус — какао, сахар и мёд."
 
 /obj/item/reagent_container/food/snacks/mre_food/upp/dessert/milk_chocolate/zvezda/Initialize(mapload)
 	. = ..()
 	reagents.add_reagent("honey", 2)
-
-/obj/item/storage/box/mre/proc/add_standard_mre_candy()
-	if(!istypestrict(src, /obj/item/storage/box/mre))
-		return
-	new /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/chocolate_dragees(src)
-	new /obj/item/reagent_container/food/snacks/mre_food/uscm/dessert/tutfiral(src)
-	storage_slots += 2

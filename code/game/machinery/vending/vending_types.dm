@@ -69,14 +69,7 @@
 		/obj/item/reagent_container/food/snacks/wrapped/barcardine = 6,
 	)
 
-	contraband = list(
-		/obj/item/reagent_container/food/drinks/bottle/american_cola = 3,
-		/obj/item/reagent_container/food/drinks/bottle/american_cola/pepsi = 3,
-	)
-
 	prices = list(
-		/obj/item/reagent_container/food/drinks/bottle/american_cola = 6,
-		/obj/item/reagent_container/food/drinks/bottle/american_cola/pepsi = 6,
 		/obj/item/reagent_container/food/snacks/microwavable/donkpocket = 5,
 		/obj/item/storage/gum/wridleys/spearmint/wrigleys = 3,
 		/obj/item/reagent_container/food/snacks/wrapped/imported_snack/kinder = 5,
@@ -113,6 +106,7 @@
 	product_slogans = "Souto Soda: Have a Souto and be taken away to a tropical paradise!;Souto Classic. You can't beat that tangerine goodness!;Souto Cherry. The sweet flavor of a cool winter morning!;Souto Lime. For that sweet and sour flavor that you know and love!;Souto Grape. There's nothing better than a grape soda.;Weyland-Yutani Fruit Beer. Nothing came from that lawsuit!"
 	product_ads = "Souto Classic. You can't beat that tangerine goodness!;Souto Cherry. The sweet flavor of a cool winter morning!;Souto Lime. For that sweet and sour flavor that you know and love!;Souto Grape. There's nothing better than a grape soda.;Weyland-Yutani Fruit Beer. Nothing came from that lawsuit!"
 	products = list(
+		/obj/item/reagent_container/food/drinks/field_water = 15,
 		/obj/item/reagent_container/food/drinks/cans/souto/classic = 10,
 		/obj/item/reagent_container/food/drinks/cans/souto/cherry = 10,
 		/obj/item/reagent_container/food/drinks/cans/souto/lime = 10,
