@@ -1,0 +1,28 @@
+#if defined(UNIT_TESTS) && defined(CAMPAIGN_HANGAR_TESTS)
+/datum/unit_test/stance_and_mask
+	focus = TRUE
+
+/datum/unit_test/stance_and_mask/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human)
+	if(!user.hud_used)
+		user.hud_used = new /datum/hud/human(user)
+	user.set_movement_intent(MOVE_INTENT_RUN)
+	var/base_stun = user.GetStunDuration(10)
+	user.toggle_mov_intent()
+	user.toggle_mov_intent()
+	if(user.m_intent != MOVE_INTENT_COMBAT || user.GetStunDuration(10) >= base_stun)
+		return Fail("Combat stance did not reduce stun duration", __FILE__, __LINE__)
+	user.toggle_mov_intent()
+	if(user.m_intent != MOVE_INTENT_RUN || user.GetStunDuration(10) != base_stun)
+		return Fail("Leaving combat stance did not reset the bonus", __FILE__, __LINE__)
+	var/obj/item/clothing/mask/gas/military/mask = allocate(/obj/item/clothing/mask/gas/military)
+	if(mask.mob_can_equip(user, WEAR_J_STORE, TRUE))
+		return Fail("Gas mask did not require a carrier", __FILE__, __LINE__)
+	var/obj/item/clothing/suit/storage/marine/armor = allocate(/obj/item/clothing/suit/storage/marine)
+	user.equip_to_slot(armor, WEAR_JACKET)
+	if(!mask.mob_can_equip(user, WEAR_J_STORE, TRUE))
+		return Fail("Marine armor rejected a gas mask", __FILE__, __LINE__)
+	user.equip_to_slot(mask, WEAR_J_STORE)
+	if(user.s_store != mask || user.wear_mask || user.condensation_mask)
+		return Fail("Clipped mask was treated as worn", __FILE__, __LINE__)
+#endif

@@ -366,7 +366,15 @@
 	user.toggle_mov_intent()
 
 /mob/living/proc/set_movement_intent(new_intent)
+	if(new_intent == MOVE_INTENT_COMBAT && (!ishuman(src) || legcuffed))
+		return
+	if(new_intent == MOVE_INTENT_COMBAT && m_intent != new_intent)
+		visible_message(SPAN_NOTICE("[src] enters a combat stance."), SPAN_NOTICE("You enter a combat stance."), null, 5)
 	m_intent = new_intent
+	if(ishuman(src) && hud_list)
+		var/image/indicator = hud_list[COMBAT_STANCE_HUD]
+		if(indicator)
+			indicator.alpha = m_intent == MOVE_INTENT_COMBAT ? 255 : 0
 	if(hud_used?.move_intent)
 		hud_used.move_intent.set_movement_intent_icon(m_intent)
 	recalculate_move_delay = TRUE
@@ -380,6 +388,8 @@
 		if(MOVE_INTENT_RUN)
 			set_movement_intent(MOVE_INTENT_WALK)
 		if(MOVE_INTENT_WALK)
+			set_movement_intent(ishuman(src) ? MOVE_INTENT_COMBAT : MOVE_INTENT_RUN)
+		if(MOVE_INTENT_COMBAT)
 			set_movement_intent(MOVE_INTENT_RUN)
 	return TRUE
 
@@ -389,6 +399,8 @@
 			icon_state = "walking"
 		if(MOVE_INTENT_RUN)
 			icon_state = "running"
+		if(MOVE_INTENT_COMBAT)
+			icon_state = "combat"
 
 /mob/living/carbon/xenomorph/toggle_mov_intent()
 	. = ..()

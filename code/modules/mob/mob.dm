@@ -103,6 +103,11 @@
 				I = image('icons/mob/hud/sec_hud.dmi', src, "")
 			if(HUNTER_CLAN,HUNTER_HUD)
 				I = image('icons/mob/hud/hud_yautja.dmi', src, "")
+			if(COMBAT_STANCE_HUD)
+				I = image('icons/mob/hud/marine_hud.dmi', src, "hudcombat")
+				I.alpha = m_intent == MOVE_INTENT_COMBAT ? 255 : 0
+				I.layer = HUD_LAYER
+				I.plane = HUD_PLANE
 			if(HOLOCARD_HUD)
 				I = image('icons/mob/hud/marine_hud.dmi', src, "")
 		if(hud in /datum/mob_hud/faction::hud_icons)
@@ -228,6 +233,8 @@
 	switch(m_intent)
 		if(MOVE_INTENT_RUN)
 			. = 2 + CONFIG_GET(number/run_speed)
+		if(MOVE_INTENT_COMBAT)
+			. = (2 + CONFIG_GET(number/run_speed)) * 1.15
 		if(MOVE_INTENT_WALK)
 			. = 7 + CONFIG_GET(number/walk_speed)
 	. += speed

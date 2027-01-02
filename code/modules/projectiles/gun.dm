@@ -1790,7 +1790,7 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 		if(user?.skills?.get_skill_level(SKILL_FIREARMS) == SKILL_FIREARMS_CIVILIAN && !is_civilian_usable(user))
 			skill_accuracy = -1
 		else
-			skill_accuracy = user.skills.get_skill_level(SKILL_FIREARMS)
+			skill_accuracy = (user.skills.get_skill_level(SKILL_FIREARMS) + (user.m_intent == MOVE_INTENT_COMBAT ? 1 : 0))
 		if(skill_accuracy)
 			gun_accuracy_mult += skill_accuracy * HIT_ACCURACY_MULT_TIER_3 // Accuracy mult increase/decrease per level is equal to attaching/removing a red dot sight
 
@@ -1853,7 +1853,7 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 		if(user?.skills?.get_skill_level(SKILL_FIREARMS) == SKILL_FIREARMS_CIVILIAN && !is_civilian_usable(user))
 			total_scatter_angle += SCATTER_AMOUNT_TIER_7
 		else
-			total_scatter_angle -= user.skills.get_skill_level(SKILL_FIREARMS)*SCATTER_AMOUNT_TIER_8
+			total_scatter_angle -= (user.skills.get_skill_level(SKILL_FIREARMS) + (user.m_intent == MOVE_INTENT_COMBAT ? 1 : 0))*SCATTER_AMOUNT_TIER_8
 
 
 	//Not if the gun doesn't scatter at all, or negative scatter.
@@ -1892,7 +1892,7 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 		if(user?.skills?.get_skill_level(SKILL_FIREARMS) == SKILL_FIREARMS_CIVILIAN && !is_civilian_usable(user))
 			total_recoil += RECOIL_AMOUNT_TIER_5
 		else
-			total_recoil -= user.skills.get_skill_level(SKILL_FIREARMS)*RECOIL_AMOUNT_TIER_5
+			total_recoil -= (user.skills.get_skill_level(SKILL_FIREARMS) + (user.m_intent == MOVE_INTENT_COMBAT ? 1 : 0))*RECOIL_AMOUNT_TIER_5
 
 	if(total_recoil > 0 && (ishuman(user) || HAS_TRAIT(user, TRAIT_OPPOSABLE_THUMBS)))
 		if(total_recoil >= 4)

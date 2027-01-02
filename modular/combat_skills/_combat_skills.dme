@@ -1,2 +1,3 @@
 #include "endurance.dm"
 #include "cqc.dm"
+#include "stance_tests.dm"

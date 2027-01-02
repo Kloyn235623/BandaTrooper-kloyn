@@ -173,25 +173,25 @@
 
 /mob/living/carbon/human/GetStunDuration(amount)
 	. = ..()
-	var/skill_resistance = 0.10 * endurance_level()
+	var/skill_resistance = 0.10 * endurance_level() + (m_intent == MOVE_INTENT_COMBAT ? 0.08 : 0)
 	var/final_reduction = (1 - skill_resistance) / species.stun_reduction
 	return . * final_reduction
 
 /mob/living/carbon/human/GetKnockDownDuration(amount)
 	. = ..()
-	var/skill_resistance = 0.10 * endurance_level()
+	var/skill_resistance = 0.10 * endurance_level() + (m_intent == MOVE_INTENT_COMBAT ? 0.08 : 0)
 	var/final_reduction = (1 - skill_resistance) / species.knock_down_reduction
 	return . * final_reduction
 
 /mob/living/carbon/human/GetKnockOutDuration(amount)
 	. = ..()
-	var/skill_resistance = 0.10 * endurance_level()
+	var/skill_resistance = 0.10 * endurance_level() + (m_intent == MOVE_INTENT_COMBAT ? 0.08 : 0)
 	var/final_reduction = (1 - skill_resistance) / species.knock_out_reduction
 	return . * final_reduction
 
 /mob/living/carbon/human/GetDazeDuration(amount)
 	. = ..()
-	var/skill_resistance = 0.10 * endurance_level()
+	var/skill_resistance = 0.10 * endurance_level() + (m_intent == MOVE_INTENT_COMBAT ? 0.08 : 0)
 	var/final_reduction = (1 - skill_resistance)
 	return . * final_reduction
 
