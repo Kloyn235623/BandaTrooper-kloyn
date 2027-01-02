@@ -28,6 +28,7 @@
 #include "source/code/modules/cm_marines/equipment/guncases.dm"
 #include "source/code/modules/cm_marines/equipment/weapons.dm"
 #include "source/code/modules/cm_tech/implements/armor.dm"
+#include "regenerative_plate.dm"
 #include "source/code/modules/gear_presets/uscm.dm"
 #include "source/code/modules/projectiles/guns/rifles.dm"
 #include "source/code/modules/projectiles/guns/smgs.dm"

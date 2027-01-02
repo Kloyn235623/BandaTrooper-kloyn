@@ -12,7 +12,7 @@
 	)
 	var/skill_level = skills?.get_skill_level(SKILL_CQC)
 	for(var/action_type in skills_required)
-		if(species?.type == /datum/species/human && skill_level >= skills_required[action_type])
+		if((species?.type == /datum/species/human || isyautja(src)) && skill_level >= skills_required[action_type])
 			give_action(src, action_type)
 		else
 			var/datum/action/old_action = remove_action(src, action_type)
@@ -22,7 +22,7 @@
 /mob/living/carbon/human/proc/try_directional_cqc(atom/target, list/mods)
 	if( a_intent != INTENT_HARM || body_position == LYING_DOWN || HAS_TRAIT(src, TRAIT_WOUNDED_DOWN) || is_mob_incapacitated())
 		return
-	if(species?.type != /datum/species/human || skills?.get_skill_level(SKILL_CQC) < 1)
+	if((species?.type != /datum/species/human && !isyautja(src)) || skills?.get_skill_level(SKILL_CQC) < 1)
 		return
 	if(!client?.prefs || !(client.prefs.toggle_prefs & TOGGLE_DIRECTIONAL_ATTACK))
 		return
@@ -50,7 +50,7 @@
 
 /datum/action/human_action/activable/cqc/can_use_action()
 	var/mob/living/carbon/human/human = owner
-	return !hidden && ..() && human.species?.type == /datum/species/human && human.skills?.get_skill_level(SKILL_CQC) >= minimum_skill && human.body_position != LYING_DOWN && !human.is_mob_restrained()
+	return !hidden && ..() && (human.species?.type == /datum/species/human || isyautja(human)) && human.skills?.get_skill_level(SKILL_CQC) >= minimum_skill && human.body_position != LYING_DOWN && !human.is_mob_restrained()
 
 /datum/action/human_action/activable/cqc/action_activate()
 	. = ..()
@@ -140,6 +140,8 @@
 /datum/action/human_action/activable/cqc/kick/strike(mob/living/carbon/human/human, mob/living/victim)
 	. = ..()
 	if(.)
+		if(!victim.anchored && !victim.buckled && get_dist(human, victim) == 1)
+			step(victim, get_dir(human, victim))
 		victim.Stun(1)
 		victim.KnockDown(2)
 
