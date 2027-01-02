@@ -2,3 +2,6 @@
 #include "airlock_support.dm"
 #include "airlock.dm"
 #include "airlock_tests.dm"
+
+#include "airspace.dm"
+#include "colony_airspace.dm"

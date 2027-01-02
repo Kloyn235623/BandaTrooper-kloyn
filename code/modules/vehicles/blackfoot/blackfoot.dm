@@ -86,7 +86,6 @@
 	var/last_flight_sound = 0
 	var/flight_sound_cooldown = 4 SECONDS
 
-	var/obj/blackfoot_shadow/shadow_holder
 	var/datum/tacmap/blackfoot/tactical_map
 
 	var/busy = FALSE
@@ -108,14 +107,6 @@
 
 	var/minimap_type = MINIMAP_FLAG_USCM
 
-/obj/blackfoot_shadow
-	icon = 'icons/obj/vehicles/blackfoot.dmi'
-	pixel_x = -64
-	pixel_y = -160
-	layer = ABOVE_MOB_LAYER
-	flags_atom = NO_ZFALL
-	anchored = TRUE
-
 /obj/downwash_effect
 	icon = 'icons/obj/vehicles/blackfoot.dmi'
 	icon_state = "downwash"
@@ -130,7 +121,6 @@
 	update_icon()
 
 /obj/vehicle/multitile/blackfoot/Destroy()
-	QDEL_NULL(shadow_holder)
 	QDEL_NULL(tactical_map)
 	UnregisterSignal(src, COMSIG_MOVABLE_Z_CHANGED)
 	. = ..()
@@ -203,8 +193,6 @@
 			overlays += image(icon, "stowed_lights")
 			overlays += image(icon, "damage")
 
-	if(shadow_holder)
-		shadow_holder.icon_state = "[get_sprite_state()]_shadow"
 
 /obj/vehicle/multitile/blackfoot/relaymove(mob/user, direction)
 	if(state == STATE_TUGGED)
@@ -244,7 +232,6 @@
 	if(back_door.open)
 		update_rear_view()
 
-	shadow_holder.dir = dir
 	last_turn = world.time
 
 /obj/vehicle/multitile/blackfoot/process(deltatime)
@@ -301,7 +288,6 @@
 
 	forceMove(below_turf)
 	cell_explosion(below_turf, 400, 50, EXPLOSION_FALLOFF_SHAPE_LINEAR, null, create_cause_data("blackfoot crash"))
-	qdel(shadow_holder)
 	entrances = null
 
 /obj/vehicle/multitile/blackfoot/can_move(direction)
@@ -317,28 +303,6 @@
 /obj/vehicle/multitile/blackfoot/before_move(direction)
 	if(back_door.open)
 		update_rear_view()
-
-	if(state != STATE_FLIGHT && state != STATE_VTOL)
-		return
-
-	if(busy)
-		return
-
-	var/turf/below = SSmapping.get_turf_below(get_step(get_turf(src), direction))
-
-	if(!below)
-		return
-
-	var/turf/shadow_turf = below // SS220 EDIT: retain the shadow over single-level maps.
-
-	while(SSmapping.get_turf_below(shadow_turf))
-		if(!fits_in_turf(SSmapping.get_turf_below(shadow_turf)))
-			break
-
-		shadow_turf = SSmapping.get_turf_below(shadow_turf)
-
-	shadow_holder.dir = dir
-	shadow_holder.forceMove(shadow_turf)
 
 /obj/vehicle/multitile/blackfoot/add_seated_verbs(mob/living/M, seat)
 	if(!M.client)
@@ -357,6 +321,8 @@
 	))
 
 	give_action(M, /datum/action/human_action/blackfoot/takeoff)
+
+	give_action(M, /datum/action/human_action/blackfoot/rear_door)
 	give_action(M, /datum/action/human_action/blackfoot/land)
 	give_action(M, /datum/action/human_action/blackfoot/toggle_vtol)
 	give_action(M, /datum/action/human_action/blackfoot/toggle_stow)
@@ -433,6 +399,8 @@
 	))
 
 	remove_action(M, /datum/action/human_action/blackfoot/takeoff)
+
+	remove_action(M, /datum/action/human_action/blackfoot/rear_door)
 	remove_action(M, /datum/action/human_action/blackfoot/land)
 	remove_action(M, /datum/action/human_action/blackfoot/toggle_vtol)
 	remove_action(M, /datum/action/human_action/blackfoot/toggle_stow)
@@ -637,15 +605,6 @@
 
 	forceMove(top_turf)
 
-	var/turf/shadow_turf = SSmapping.get_turf_below(get_turf(src))
-
-	while(SSmapping.get_turf_below(shadow_turf))
-		if(!fits_in_turf(SSmapping.get_turf_below(shadow_turf)))
-			break
-
-		shadow_turf = SSmapping.get_turf_below(shadow_turf)
-	shadow_holder = new(shadow_turf)
-	shadow_holder.icon_state = "[get_sprite_state()]_shadow"
 	update_rear_view()
 	START_PROCESSING(SSfastobj, src)
 	busy = FALSE
@@ -674,7 +633,6 @@
 		to_chat(seats[VEHICLE_DRIVER], SPAN_WARNING("The vehicle is currently busy performing another action."))
 		return
 
-	animate(shadow_holder, pixel_x = src.pixel_x, pixel_y = src.pixel_y, time = 18 SECONDS)
 	new /obj/downwash_effect(below_turf)
 	busy = TRUE
 	change_state(STATE_TAKEOFF_LANDING)
@@ -695,7 +653,6 @@
 		below_turf = SSmapping.get_turf_below(below_turf)
 
 	forceMove(below_turf)
-	qdel(shadow_holder)
 	flags_atom &= ~NO_ZFALL
 	change_state(STATE_DEPLOYED)
 	transition_engines() // Idle mode by default
@@ -1388,3 +1345,14 @@
 #undef STATE_VTOL
 #undef STATE_FLIGHT
 #undef STATE_DESTROYED
+
+/datum/action/human_action/blackfoot/rear_door
+	name = "Toggle rear door"
+	action_icon_state = "id_lock_unlocked"
+
+/datum/action/human_action/blackfoot/rear_door/action_activate()
+	var/obj/vehicle/multitile/blackfoot/vehicle = owner.interactee
+	if(!istype(vehicle) || !vehicle.back_door || vehicle.seats[VEHICLE_DRIVER] != owner)
+		return
+	. = ..()
+	vehicle.toggle_rear_door()

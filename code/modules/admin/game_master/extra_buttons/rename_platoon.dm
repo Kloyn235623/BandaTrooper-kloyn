@@ -67,7 +67,11 @@ GLOBAL_VAR_INIT(main_platoon_initial_name, GLOB.main_platoon_name)
 
 
 /proc/change_dropship_camo(camo, mob/renamer)
+	if(!(camo in GLOB.dropship_camos))
+		return
 	var/obj/docking_port/mobile/marine_dropship/midway/port = locate(/obj/docking_port/mobile/marine_dropship/midway)
+	if(!port)
+		return
 	var/area/area_to_change = get_area(port)
 
 	var/turf_icon
@@ -92,10 +96,15 @@ GLOBAL_VAR_INIT(main_platoon_initial_name, GLOB.main_platoon_name)
 			cargo_icon = 'icons/obj/structures/doors/dropship4_cargo.dmi'
 			cockpit_icon = 'icons/obj/structures/doors/dropship4_pilot.dmi'
 
+	if(!turf_icon)
+		return
+	var/list/hull_states = icon_states(turf_icon)
 	for(var/turf/closed/shuttle/midway/midway_turfs in area_to_change)
-		midway_turfs.icon = turf_icon
+		if(midway_turfs.icon_state in hull_states)
+			midway_turfs.icon = turf_icon
 	for(var/obj/structure/shuttle/part/midway/midway_parts in area_to_change)
-		midway_parts.icon = turf_icon
+		if(midway_parts.icon_state in hull_states)
+			midway_parts.icon = turf_icon
 	for(var/obj/structure/machinery/door/airlock/multi_tile/almayer/dropshiprear/cargo in area_to_change)
 		cargo.icon = cargo_icon
 	for(var/obj/structure/machinery/door/airlock/hatch/cockpit/cockpit in area_to_change)

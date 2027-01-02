@@ -228,6 +228,7 @@ SUBSYSTEM_DEF(mapping)
 	if(ground_map.override_map)
 		ground_base_path = "data/"
 	Loadground(FailedZs, ground_map.map_name, ground_map.map_path, ground_map.map_file, ground_map.traits, ZTRAITS_GROUND, override_map_path = ground_base_path)
+	add_map_airspace(ground_start, ground_map.map_name, GROUND_MAP)
 
 	if(!ground_map.disable_ship_map)
 		var/datum/map_config/ship_map = configs[SHIP_MAP]

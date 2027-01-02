@@ -47,6 +47,7 @@ require only minor tweaks.
 #define ZTRAIT_GRAVITY "Gravity"
 
 // numeric offsets - e.g. {"Down": -1} means that chasms will fall to z - 1 rather than oblivion
+#define ZTRAIT_AIRSPACE "Airspace"
 #define ZTRAIT_UP "Up"
 #define ZTRAIT_DOWN "Down"
 
