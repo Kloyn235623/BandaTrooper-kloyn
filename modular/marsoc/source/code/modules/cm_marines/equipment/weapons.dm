@@ -1,4 +1,5 @@
 /obj/item/storage/box/m56_system/marsoc
+	primary_weapon = /obj/item/weapon/gun/smartgun/terminator/low_threat
 	storage_slots = 12
 
 /obj/item/storage/box/m56_system/marsoc/Initialize()

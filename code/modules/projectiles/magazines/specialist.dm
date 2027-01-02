@@ -217,7 +217,7 @@
 /obj/item/ammo_magazine/smartgun
 	name = "smartgun drum"
 	caliber = "10x28mm"
-	icon = 'icons/obj/items/weapons/guns/ammo_by_faction/uscm.dmi'
+	icon = 'modular/weapons/icons/smartguns/drums.dmi'
 	icon_state = "m56_drum"
 	max_rounds = 500 //Should be 500 in total.
 	w_class = SIZE_MEDIUM
@@ -230,14 +230,18 @@
 /obj/item/ammo_magazine/smartgun/dirty
 	name = "irradiated smartgun drum"
 	desc = "What at first glance appears to be a standard 500 round M56 Smartgun drum, is actually a drum loaded with irradiated rounds, providing an extra 'oomph' to to its bullets. The magazine itself is slightly modified to only fit in M56T smartguns, and is marked with a red X."
-	icon_state = "m56_drum_dirty"
+	ammo_band_icon = "+m56_drum_strip"
+	ammo_band_icon_empty = "+m56_drum_strip_e"
+	ammo_band_color = "#B33131"
 	default_ammo = /datum/ammo/bullet/rifle/heavy/dirty
 	gun_type = /obj/item/weapon/gun/smartgun
 
 /obj/item/ammo_magazine/smartgun/holo_targeting
 	name = "holotargeting smartgun drum"
-	desc = "Gyrojet-assisted holotargeting rounds for use in the royal marines commando L58A3 smartgun. The drum itself is designed to only fit in L58A3 smartguns, and is marked with a blue X."
-	icon_state = "m56_drum_holo"
+	desc = "Gyrojet-assisted holotargeting rounds for use in the royal marines commando L56A1 smartgun. The drum itself is designed to only fit in L56A1 smartguns, and is marked with a blue X."
+	ammo_band_icon = "+m56_drum_strip"
+	ammo_band_icon_empty = "+m56_drum_strip_e"
+	ammo_band_color = AMMO_BAND_COLOR_HOLOTARGETING
 	default_ammo = /datum/ammo/bullet/rifle/heavy/holo_target
 	gun_type = /obj/item/weapon/gun/smartgun/rmc
 
@@ -246,7 +250,7 @@
 	caliber = "12.7x40mm"
 	max_rounds = 250
 	desc = "Simple high-caliber 250 round machinegun drum."
-	icon = 'icons/obj/items/weapons/guns/ammo_by_faction/upp.dmi'
+	icon = 'modular/weapons/icons/smartguns/upp_drums.dmi'
 	icon_state = "rfvs37"
 	default_ammo = /datum/ammo/bullet/rifle/heavy/upp_smartgun
 	gun_type = /obj/item/weapon/gun/smartgun/upp

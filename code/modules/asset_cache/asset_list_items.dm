@@ -388,6 +388,10 @@
 /datum/asset/spritesheet/gun_lineart/register()
 	var/icon_file = 'icons/obj/items/weapons/guns/lineart.dmi'
 	InsertAll("", icon_file)
+	var/ported_icons = 'modular/new_varadero/icons/obj/items/weapons/guns/lineart.dmi'
+	for(var/state in list("m1911c", "m4ra", "black_spearhead", "m50r", "m56f", "la56"))
+		if(isnull(sprites[state]))
+			Insert(state, ported_icons, icon_state = state)
 
 	for(var/obj/item/weapon/gun/current_gun as anything in subtypesof(/obj/item/weapon/gun))
 		if(isnull(initial(current_gun.icon_state)))

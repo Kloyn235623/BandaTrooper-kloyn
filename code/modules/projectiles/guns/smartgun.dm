@@ -5,9 +5,19 @@
 /obj/item/weapon/gun/smartgun
 	name = "\improper M56A2 smartgun"
 	desc = "The actual firearm in the 4-piece M56 Smartgun System. Essentially a heavy, mobile machinegun.\nYou may toggle firing restrictions by using a special action.\nAlt-click it to open the feed cover and allow for reloading."
-	icon = 'icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi'
+	icon = 'modular/weapons/icons/smartguns/uscm.dmi'
 	icon_state = "m56"
 	item_state = "m56"
+	item_icons = list(
+		WEAR_BACK = 'modular/weapons/icons/smartguns/smartguns.dmi',
+		WEAR_J_STORE = 'modular/weapons/icons/smartguns/smartguns.dmi',
+		WEAR_L_HAND = 'modular/weapons/icons/smartguns/smartguns_lefthand.dmi',
+		WEAR_R_HAND = 'modular/weapons/icons/smartguns/smartguns_righthand.dmi'
+	)
+	worn_x_dimension = 64
+	inhand_x_dimension = 64
+	hud_offset = -8
+	pixel_x = -8
 	mouse_pointer = 'icons/effects/mouse_pointer/smartgun_mouse.dmi'
 
 	fire_sound = "gun_smartgun"
@@ -25,7 +35,7 @@
 
 	flags_gun_features = GUN_SPECIALIST|GUN_WIELDED_FIRING_ONLY
 	gun_category = GUN_CATEGORY_HEAVY
-	starting_attachment_types = list(/obj/item/attachable/smartbarrel)
+	starting_attachment_types = null
 	auto_retrieval_slot = WEAR_J_STORE
 	start_semiauto = FALSE
 	start_automatic = TRUE
@@ -37,12 +47,11 @@
 
 	ammo = /datum/ammo/bullet/rifle/heavy/tracer
 	actions_types = list(
-		/datum/action/item_action/smartgun/toggle_accuracy_improvement,
+		/datum/action/item_action/smartgun/toggle_aim_assist,
 		/datum/action/item_action/smartgun/toggle_ammo_type,
-		///datum/action/item_action/smartgun/toggle_auto_fire,
 		/datum/action/item_action/smartgun/toggle_lethal_mode,
-		///datum/action/item_action/smartgun/toggle_motion_detector,
-		/datum/action/item_action/smartgun/toggle_recoil_compensation,
+		/datum/action/item_action/smartgun/toggle_frontline_mode,
+		/datum/action/item_action/smartgun/toggle_motion_detector,
 	)
 
 	var/obj/item/smartgun_battery/battery = null
@@ -58,15 +67,22 @@
 	var/datum/ammo/ammo_secondary = /datum/ammo/bullet/rifle/heavy/ap/tracer //Toggled ammo type
 	var/datum/ammo/ammo_tertiary = /datum/ammo/bullet/rifle/heavy/impdet //Toggled ammo type
 	var/iff_enabled = TRUE //Begin with the safety on.
-	var/recoil_compensation = 0
-	var/accuracy_improvement = 0
-	var/auto_fire = 0
+	var/recoil_compensation = TRUE
+	var/accuracy_improvement = TRUE
+	var/aim_assist = FALSE
+	var/advanced_tracking = FALSE
+	var/aim_assist_retargeted = FALSE
+	var/frontline_enabled = FALSE
+	var/has_cover = TRUE
+	var/lock_range = 2
+	var/image/autoshot_image
 	var/motion_detector = 0
 	var/drain = 75
 	var/range = 7
 	var/angle = 2
 	var/list/angle_list = list(180,135,90,60,30)
 	var/obj/item/device/motiondetector/sg/MD
+	var/saved_detector_iff
 	var/long_range_cooldown = 2
 	var/recycletime = 120
 	var/cover_open = FALSE
@@ -76,12 +92,19 @@
 	ammo_secondary = GLOB.ammo_list[ammo_secondary]
 	ammo_tertiary = GLOB.ammo_list[ammo_tertiary]
 	ammo = ammo_primary
+	autoshot_image = image('modular/weapons/icons/smartguns/lock.dmi', null, "lock")
+	autoshot_image.layer = ABOVE_XENO_LAYER
+	autoshot_image.plane = GAME_PLANE
+	autoshot_image.appearance_flags = RESET_COLOR|RESET_ALPHA|RESET_TRANSFORM|KEEP_APART
+	autoshot_image.alpha = 190
 	MD = new(src)
 	battery = new battery_type(src)
 	. = ..()
 	update_icon()
 
 /obj/item/weapon/gun/smartgun/Destroy()
+	STOP_PROCESSING(SSobj, src)
+	reset_autoshot_image()
 	detach_harness()
 	ammo_primary = null
 	ammo_secondary = null
@@ -91,7 +114,17 @@
 	. = ..()
 
 /obj/item/weapon/gun/smartgun/set_gun_attachment_offsets()
-	attachable_offset = list("muzzle_x" = 33, "muzzle_y" = 16,"rail_x" = 17, "rail_y" = 18, "under_x" = 22, "under_y" = 14, "stock_x" = 22, "stock_y" = 14, , "side_rail_x" = 17, "side_rail_y" = 18)
+	switch(initial(icon_state))
+		if("l56d")
+			attachable_offset = list("muzzle_x" = 50, "muzzle_y" = 14, "rail_x" = 24, "rail_y" = 22, "under_x" = 37, "under_y" = 12, "stock_x" = 0, "stock_y" = 0, "side_rail_x" = 35, "side_rail_y" = 15)
+		if("m50r")
+			attachable_offset = list("muzzle_x" = 50, "muzzle_y" = 13, "rail_x" = 22, "rail_y" = 20, "under_x" = 36, "under_y" = 10, "stock_x" = 0, "stock_y" = 0, "side_rail_x" = 34, "side_rail_y" = 14)
+		if("rfvs37")
+			attachable_offset = list("muzzle_x" = 50, "muzzle_y" = 17, "rail_x" = 25, "rail_y" = 23, "under_x" = 35, "under_y" = 14, "stock_x" = 0, "stock_y" = 0, "side_rail_x" = 35, "side_rail_y" = 17)
+		if("la56")
+			attachable_offset = list("muzzle_x" = 49, "muzzle_y" = 13, "rail_x" = 25, "rail_y" = 20, "under_x" = 37, "under_y" = 10, "stock_x" = 0, "stock_y" = 0, "side_rail_x" = 35, "side_rail_y" = 14)
+		else
+			attachable_offset = list("muzzle_x" = 50, "muzzle_y" = 14, "rail_x" = 28, "rail_y" = 21, "under_x" = 35, "under_y" = 12, "stock_x" = 0, "stock_y" = 0, "side_rail_x" = 35, "side_rail_y" = 15)
 
 /obj/item/weapon/gun/smartgun/set_gun_config_values()
 	..()
@@ -115,9 +148,12 @@
 		BULLET_TRAIT_ENTRY_ID("iff", /datum/element/bullet_trait_iff)
 	))
 	AddComponent(/datum/component/iff_fire_prevention)
+	if(!frontline_enabled)
+		SEND_SIGNAL(src, COMSIG_GUN_IFF_TOGGLED, FALSE)
 
 /obj/item/weapon/gun/smartgun/get_examine_text(mob/user)
 	. = ..()
+	. += "Aim assist [aim_assist ? "on" : "off"], frontline [frontline_enabled ? "on" : "off"], motion detector [motion_detector ? "on" : "off"]."
 	var/rounds = 0
 	if(current_mag && current_mag.current_rounds)
 		rounds = current_mag.current_rounds
@@ -129,7 +165,7 @@
 		. += "A small gauge on [battery] reads: Power: [battery.power_cell.charge] / [battery.power_cell.maxcharge]."
 
 /obj/item/weapon/gun/smartgun/clicked(mob/user, list/mods)
-	if(mods[ALT_CLICK])
+	if(has_cover && mods[ALT_CLICK])
 		if(!CAN_PICKUP(user, src))
 			return ..()
 		if(!locate(src) in list(user.get_active_hand(), user.get_inactive_hand()))
@@ -168,23 +204,35 @@
 	return ..()
 
 /obj/item/weapon/gun/smartgun/replace_magazine(mob/user, obj/item/ammo_magazine/magazine)
-	if(!cover_open)
+	if(has_cover && !cover_open)
 		to_chat(user, SPAN_WARNING("\The [src]'s feed cover is closed! You can't put a new drum in! (alt-click to open it)"))
 		return
 	. = ..()
 
 /obj/item/weapon/gun/smartgun/unload(mob/user, reload_override, drop_override, loc_override)
-	if(!cover_open)
+	if(has_cover && !cover_open)
 		to_chat(user, SPAN_WARNING("\The [src]'s feed cover is closed! You can't take out the drum! (alt-click to open it)"))
 		return
 	. = ..()
 
 /obj/item/weapon/gun/smartgun/update_icon()
 	. = ..()
-	if(cover_open)
-		overlays += "+[base_gun_icon]_cover_open"
+	if(current_mag)
+		if(istype(current_mag, /obj/item/ammo_magazine/smartgun/heap))
+			overlays += "heap_drum_overlay"
+		else if(istype(current_mag, /obj/item/ammo_magazine/smartgun/rusty) && istype(src, /obj/item/weapon/gun/smartgun/clf))
+			overlays += "rusty_drum_overlay"
+		else
+			overlays += "drum_overlay"
+	if(!has_cover)
+		return
+	if(!cover_open)
+		if(current_mag)
+			overlays += "+[base_gun_icon]_cover_closed_a"
+		else
+			overlays += "+[base_gun_icon]_cover_closed"
 	else
-		overlays += "+[base_gun_icon]_cover_closed"
+		overlays += "+[base_gun_icon]_cover_open"
 
 //---ability actions--\\
 
@@ -195,44 +243,11 @@
 		return
 	var/mob/living/carbon/human/H = owner
 	if(H.is_mob_incapacitated() || G.get_active_firearm(H, FALSE) != holder_item)
-		return
+		return FALSE
+	return TRUE
 
 /datum/action/item_action/smartgun/update_button_icon()
 	return
-
-/datum/action/item_action/smartgun/toggle_accuracy_improvement/New(Target, obj/item/holder)
-	. = ..()
-	name = "Toggle Accuracy Improvement"
-	action_icon_state = "accuracy_improvement"
-	button.name = name
-	button.overlays.Cut()
-	button.overlays += image('icons/mob/hud/actions.dmi', button, action_icon_state)
-
-/datum/action/item_action/smartgun/toggle_accuracy_improvement/action_activate()
-	. = ..()
-	var/obj/item/weapon/gun/smartgun/G = holder_item
-	G.toggle_accuracy_improvement(usr)
-	if(G.accuracy_improvement)
-		button.icon_state = "template_on"
-	else
-		button.icon_state = "template"
-
-/datum/action/item_action/smartgun/toggle_recoil_compensation/New(Target, obj/item/holder)
-	. = ..()
-	name = "Toggle Recoil Compensation"
-	action_icon_state = "recoil_compensation"
-	button.name = name
-	button.overlays.Cut()
-	button.overlays += image('icons/mob/hud/actions.dmi', button, action_icon_state)
-
-/datum/action/item_action/smartgun/toggle_recoil_compensation/action_activate()
-	. = ..()
-	var/obj/item/weapon/gun/smartgun/G = holder_item
-	G.toggle_recoil_compensation(usr)
-	if(G.recoil_compensation)
-		button.icon_state = "template_on"
-	else
-		button.icon_state = "template"
 
 /datum/action/item_action/smartgun/toggle_lethal_mode/New(Target, obj/item/holder)
 	. = ..()
@@ -328,7 +343,7 @@
 		drain -= 60
 	playsound(loc,'sound/machines/click.ogg', 25, 1)
 	var/datum/action/item_action/smartgun/toggle_ammo_type/TAT = locate(/datum/action/item_action/smartgun/toggle_ammo_type) in actions
-	TAT.update_icon()
+	TAT?.update_icon()
 
 /obj/item/weapon/gun/smartgun/replace_ammo()
 	var/old_ammo = ammo
@@ -340,32 +355,59 @@
 	to_chat(user, "[icon2html(src, usr)] You [iff_enabled? "<B>disable</b>" : "<B>enable</b>"] \the [src]'s fire restriction. You will [iff_enabled ? "harm anyone in your way" : "target through IFF"].")
 	playsound(loc,'sound/machines/click.ogg', 25, 1)
 	iff_enabled = !iff_enabled
+	drain = initial(drain) - (iff_enabled ? 0 : 10)
 	ammo = ammo_primary
 	var/datum/action/item_action/smartgun/toggle_ammo_type/TAT = locate(/datum/action/item_action/smartgun/toggle_ammo_type) in actions
-	TAT.update_icon()
+	TAT?.update_icon()
+	var/datum/action/item_action/smartgun/toggle_lethal_mode/iff_control = locate() in actions
+	if(iff_control)
+		iff_control.button.overlays.Cut()
+		iff_control.button.overlays += image('icons/mob/hud/actions.dmi', iff_control.button, iff_enabled ? "iff_toggle_on" : "iff_toggle_off")
 	if(iff_enabled)
 		add_bullet_trait(BULLET_TRAIT_ENTRY_ID("iff", /datum/element/bullet_trait_iff))
-		drain += 10
-		MD.iff_signal = initial(MD.iff_signal)
+		MD.iff_signal = saved_detector_iff
 	if(!iff_enabled)
 		remove_bullet_trait("iff")
-		drain -= 10
+		saved_detector_iff = MD.iff_signal
 		MD.iff_signal = null
-	SEND_SIGNAL(src, COMSIG_GUN_IFF_TOGGLED, iff_enabled)
+	SEND_SIGNAL(src, COMSIG_GUN_IFF_TOGGLED, iff_enabled && frontline_enabled)
 
 /obj/item/weapon/gun/smartgun/Fire(atom/target, mob/living/user, params, reflex = 0, dual_wield)
-	if(!requires_battery)
-		return ..()
+	aim_assist_retargeted = FALSE
+	if(!user || loc != user || ((flags_gun_features & GUN_WIELDED_FIRING_ONLY) && !(flags_item & WIELDED)))
+		return NONE
 
-	if(battery)
-		if(!requires_power)
-			return ..()
-		if(drain_battery())
-			return ..()
+	if(aim_assist && target && user && target.z == user.z && target != user && !user.contains(target))
+		var/atom/original_target = target
+		target = get_assist_target(user, target)
+		aim_assist_retargeted = target != original_target
+
+	if(!requires_battery)
+		return ..(target, user, params, reflex, dual_wield)
+
+	if(!battery)
+		balloon_alert(user, "battery required")
+		return
+
+	if(!requires_power)
+		return ..(target, user, params, reflex, dual_wield)
+	if(drain_battery())
+		return ..(target, user, params, reflex, dual_wield)
+
+/obj/item/weapon/gun/smartgun/apply_bullet_scatter(obj/projectile/projectile_to_fire, mob/user, reflex = 0, dual_wield = 0)
+	..()
+	if(!aim_assist_retargeted)
+		return
+	aim_assist_retargeted = FALSE
+
+	projectile_to_fire.accuracy = floor(projectile_to_fire.accuracy * (BASE_ACCURACY_MULT - (advanced_tracking ? 0 : HIT_ACCURACY_MULT_TIER_5)))
 
 /obj/item/weapon/gun/smartgun/proc/drain_battery(override_drain)
 
-	var/actual_drain = (rand(drain / 2, drain) / 25)
+	var/shot_drain = drain + (motion_detector ? 15 : 0)
+	if(aim_assist)
+		shot_drain += advanced_tracking ? 83 : 366
+	var/actual_drain = rand(shot_drain / 2, shot_drain) / 25
 
 	if(override_drain)
 		actual_drain = (rand(override_drain / 2, override_drain) / 25)
@@ -383,33 +425,13 @@
 		return FALSE
 	return FALSE
 
-/obj/item/weapon/gun/smartgun/proc/toggle_recoil_compensation(mob/user)
-	to_chat(user, "[icon2html(src, usr)] You [recoil_compensation? "<B>disable</b>" : "<B>enable</b>"] \the [src]'s recoil compensation.")
-	playsound(loc,'sound/machines/click.ogg', 25, 1)
-	recoil_compensation = !recoil_compensation
-	if(recoil_compensation)
-		drain += 50
-	else
-		drain -= 50
-	recalculate_attachment_bonuses() //Includes set_gun_config_values() as well as attachments.
-
-/obj/item/weapon/gun/smartgun/proc/toggle_accuracy_improvement(mob/user)
-	to_chat(user, "[icon2html(src, usr)] You [accuracy_improvement? "<B>disable</b>" : "<B>enable</b>"] \the [src]'s accuracy improvement.")
-	playsound(loc,'sound/machines/click.ogg', 25, 1)
-	accuracy_improvement = !accuracy_improvement
-	if(accuracy_improvement)
-		drain += 50
-	else
-		drain -= 50
-	recalculate_attachment_bonuses()
-
 /obj/item/weapon/gun/smartgun/empty
 	current_mag = null
 
 //CO SMARTGUN
 /obj/item/weapon/gun/smartgun/co
-	name = "\improper M56C 'Cavalier' smartgun"
-	desc = "The actual firearm in the 4-piece M56C Smartgun system. Back order only. Besides a more robust weapons casing, an ID lock system and a fancy paintjob, the gun's performance is identical to the standard-issue M56B.\nAlt-click it to open the feed cover and allow for reloading."
+	name = "\improper M56A2C 'Cavalier' smartgun"
+	desc = "The actual firearm in the 4-piece M56A2C Smartgun system. Back order only. Besides a more robust weapons casing, an ID lock system and a fancy paintjob, the gun's performance is identical to the standard-issue M56A2.\nAlt-click it to open the feed cover and allow for reloading."
 	icon_state = "m56c"
 	item_state = "m56c"
 	var/mob/living/carbon/human/linked_human
@@ -505,6 +527,7 @@
 	linked_human = null
 
 /obj/item/weapon/gun/smartgun/dirty
+	advanced_tracking = TRUE
 	name = "\improper M56A3 'Dirty' smartgun"
 	desc = "The actual firearm in the 4-piece M56A3 Smartgun System. Ruggedized electronics and a slightly lighter frame are the only differences between this and the standard UA-issue A2 model.\nYou may toggle firing restrictions by using a special action.\nAlt-click it to open the feed cover and allow for reloading."
 	flags_equip_slot = NO_FLAGS
@@ -520,13 +543,15 @@
 
 //TERMINATOR SMARTGUN
 /obj/item/weapon/gun/smartgun/dirty/elite
-	name = "\improper M56A3-T 'Terminator' smartgun"
+	icon_state = "m50r"
+	item_state = "m50r"
+	name = "\improper M57R 'Terminator' smartgun"
 	current_mag = /obj/item/ammo_magazine/smartgun/dirty
 	ammo = /obj/item/ammo_magazine/smartgun/dirty
 	ammo_primary = /datum/ammo/bullet/rifle/heavy/dirty //Toggled ammo type
 	ammo_secondary = /datum/ammo/bullet/rifle/heavy/ap/dirty ///Toggled ammo type
 	ammo_tertiary = /datum/ammo/bullet/rifle/heavy/impdet/dirty
-	desc = "The actual firearm in the 4-piece M56A3-T Smartgun System. If you have this, you're about to bring some serious pain to anyone in your way.\nYou may toggle firing restrictions by using a special action.\nAlt-click it to open the feed cover and allow for reloading."
+	desc = "The actual firearm in the 4-piece M57R Smartgun System. If you have this, you're about to bring some serious pain to anyone in your way.\nYou may toggle firing restrictions by using a special action.\nAlt-click it to open the feed cover and allow for reloading."
 
 /obj/item/weapon/gun/smartgun/dirty/elite/Initialize(mapload, ...)
 	. = ..()
@@ -543,31 +568,24 @@
 	fa_scatter_peak = FULL_AUTO_SCATTER_PEAK_TIER_10
 	fa_max_scatter = SCATTER_AMOUNT_NONE
 
-/obj/item/weapon/gun/smartgun/l56a2 // Frozen till modularization, don't know what to do with PVP smartguns honestly, since they don't have feed-cover, they just put new bins in and cock it
+/obj/item/weapon/gun/smartgun/l56a2
 	name = "\improper L56A2 smartgun"
 	desc = "The actual firearm in the 4-piece L56A2 Smartgun System. If you have this, you're about to bring some serious pain to anyone in your way."
 	desc_lore = "Originally produced for the Three World Empires Royal Marines forces, it mostly ended up in hands of W-Y PMCs and other affiliated forces, with Three World Empire giving preference for other design, that is still produced by W-Y regardless. Compared to more commonly used M56A2, it has improved recoil control, better electronics and advanced tracking software."
-	icon = 'icons/obj/items/weapons/guns/guns_by_faction/WY/machineguns.dmi'
+	icon = 'modular/weapons/icons/smartguns/wy.dmi'
 	icon_state = "l56d"
 	item_state = "l56d"
-	drain = 30	//Slightly more power effictient than the basic smartgun
-	item_icons = list(
-		WEAR_BACK = 'icons/mob/humans/onmob/clothing/suit_storage/guns_by_type/smartguns.dmi',
-		WEAR_J_STORE = 'icons/mob/humans/onmob/clothing/suit_storage/guns_by_type/smartguns.dmi',
-		WEAR_L_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/smartguns_lefthand.dmi',
-		WEAR_R_HAND = 'icons/mob/humans/onmob/inhands/weapons/guns/smartguns_righthand.dmi'
-	)
-	starting_attachment_types = null
-	worn_x_dimension = 64
-	inhand_x_dimension = 64
-	hud_offset = -8
-	pixel_x = -8
+	drain = 30
+	has_cover = FALSE
+	advanced_tracking = TRUE
+	aim_assist = TRUE
 	flags_gun_features = GUN_WY_RESTRICTED|GUN_SPECIALIST|GUN_WIELDED_FIRING_ONLY
 	actions_types = list(
-		/datum/action/item_action/smartgun/toggle_accuracy_improvement,
+		/datum/action/item_action/smartgun/toggle_aim_assist,
 		/datum/action/item_action/smartgun/toggle_ammo_type,
 		/datum/action/item_action/smartgun/toggle_lethal_mode,
-		/datum/action/item_action/smartgun/toggle_recoil_compensation,
+		/datum/action/item_action/smartgun/toggle_frontline_mode,
+		/datum/action/item_action/smartgun/toggle_motion_detector,
 	)
 
 /obj/item/weapon/gun/smartgun/l56a2/Initialize(mapload, ...)
@@ -598,12 +616,23 @@
 // CLF SMARTGUN
 
 /obj/item/weapon/gun/smartgun/clf
-	name = "\improper M56A2 'Freedom' smartgun"
+	icon = 'modular/weapons/icons/smartguns/colony.dmi'
+	icon_state = "m56f"
+	item_state = "m56f"
+	current_mag = /obj/item/ammo_magazine/smartgun/rusty
+	var/jammed = FALSE
+	var/decoration
+	name = "\improper scavenged M56 'Freedom' smartgun"
 	desc = "The actual firearm in the 4-piece M56A2 Smartgun System. Essentially a heavy, mobile machinegun. This one has the CLF logo carved over the manufacturing stamp.\nYou may toggle firing restrictions by using a special action.\nAlt-click it to open the feed cover and allow for reloading."
 
 /obj/item/weapon/gun/smartgun/clf/Initialize(mapload, ...)
 	. = ..()
 	MD.iff_signal = FACTION_CLF
+	if(type == /obj/item/weapon/gun/smartgun/clf)
+		decoration = pick("flag", "rags", "sling", null)
+	if(decoration)
+		item_state = "m56f_[decoration]"
+		update_icon()
 
 /obj/item/weapon/gun/smartgun/admin
 	requires_power = FALSE
@@ -644,8 +673,8 @@
 	throw_range = 7
 
 /obj/item/weapon/gun/smartgun/rmc
-	name = "\improper L58A3 smartgun"
-	desc = "The actual firearm in the L58A3 'Smart' General Purpose Machine Gun System. A heavily modified variant of the UA's M56 system that fires gyrojet-assisted 10x28mm rounds, meaning the projectiles hit harder the further they've travelled. It is used by the Three World Empires Royal Marines Commando units to offer supporting fire for their sections.\nYou may toggle firing restrictions by using a special action.\nAlt-click it to open the feed cover and allow for reloading."
+	name = "\improper L56A1 smartgun"
+	desc = "The actual firearm in the L56A1 'Smart' General Purpose Machine Gun System. A heavily modified variant of the UA's M56 system that fires gyrojet-assisted 10x28mm rounds, meaning the projectiles hit harder the further they've travelled. It is used by the Three World Empires Royal Marines Commando units to offer supporting fire for their sections.\nYou may toggle firing restrictions by using a special action.\nAlt-click it to open the feed cover and allow for reloading."
 	current_mag = /obj/item/ammo_magazine/smartgun/holo_targeting
 	ammo = /obj/item/ammo_magazine/smartgun/holo_targeting
 	ammo_primary = /datum/ammo/bullet/rifle/heavy/holo_target //Toggled ammo type
@@ -653,10 +682,10 @@
 	ammo_tertiary = /datum/ammo/bullet/rifle/heavy/holo_target/impdet
 	flags_gun_features = GUN_SPECIALIST|GUN_WIELDED_FIRING_ONLY
 	zoomdevicename = "gunsight"
-	icon = 'icons/obj/items/weapons/guns/guns_by_faction/twe_guns.dmi'
-	icon_state = "magsg"
-	item_state = "magsg"
-	starting_attachment_types = list(/obj/item/attachable/l56a2_smartgun)
+	icon = 'modular/weapons/icons/smartguns/twe.dmi'
+	icon_state = "la56"
+	item_state = "la56"
+	starting_attachment_types = null
 
 /obj/item/weapon/gun/smartgun/rmc/Initialize(mapload, ...)
 	. = ..()
@@ -693,7 +722,7 @@
 
 /obj/item/weapon/gun/smartgun/rmc/iasf // Meant to be weakened version for HAI
 	name = "\improper L58A1 smartgun"
-	desc = "A heavily modified variant of the UA's M56 system, it was first smartgun ever used by the Three World Empires Royal Marines Commando units to offer supporting fire for their sections. Nowdays it's been replaced with L58A3 model, due to it's proven low efficiency. But it can be still found in the hands of Imperial Armed Space Forces.\nYou may toggle firing restrictions by using a special action.\nAlt-click it to open the feed cover and allow for reloading."
+	desc = "A heavily modified variant of the UA's M56 system, it was first smartgun ever used by the Three World Empires Royal Marines Commando units to offer supporting fire for their sections. Nowdays it's been replaced with L56A1 model, due to it's proven low efficiency. But it can be still found in the hands of Imperial Armed Space Forces.\nYou may toggle firing restrictions by using a special action.\nAlt-click it to open the feed cover and allow for reloading."
 	current_mag = /obj/item/ammo_magazine/smartgun
 	ammo = /obj/item/ammo_magazine/smartgun
 	ammo_primary = /datum/ammo/bullet/rifle/heavy/tracer //Toggled ammo type
@@ -723,9 +752,9 @@
 	starting_attachment_types = list(/obj/item/attachable/smartbarrel/suppressed)
 
 /obj/item/weapon/gun/smartgun/upp
-	name = "\improper RVS-37 automated machinegun"
-	desc = "A Russian-led project with input from the ground forces of Vietnam and Spain, the RVS-37 \"Canyon\" is the near peer response to the venerable M56 Smartgun."
-	icon = 'icons/obj/items/weapons/guns/guns_by_faction/upp.dmi'
+	name = "\improper RFVS37 automated machinegun"
+	desc = "A Russian-led project with input from the ground forces of Vietnam and Spain, the RFVS37 \"Canyon\" is the near peer response to the venerable M56 Smartgun."
+	icon = 'modular/weapons/icons/smartguns/upp.dmi'
 	icon_state = "rfvs37"
 	item_state = "rfvs37"
 	fire_sound = 'sound/weapons/gun_m56d_auto.ogg'
@@ -738,23 +767,23 @@
 	flags_equip_slot = SLOT_BACK|SLOT_BLOCK_SUIT_STORE
 	flags_gun_features = GUN_SPECIALIST|GUN_WIELDED_FIRING_ONLY
 	flags_item = TWOHANDED|SMARTGUNNER_BACKPACK_OVERRIDE
-	starting_attachment_types = list(/obj/item/attachable/upp_smartgun)
+	starting_attachment_types = null
 	auto_retrieval_slot = WEAR_BACK
 	start_semiauto = TRUE
 	battery_type = /obj/item/smartgun_battery/upp
 	attachable_allowed = list(
 		/obj/item/attachable/upp_smartgun,
 	)
+
 	actions_types = list(
-		/datum/action/item_action/smartgun/toggle_accuracy_improvement,
+		/datum/action/item_action/smartgun/toggle_aim_assist,
 		/datum/action/item_action/smartgun/toggle_ammo_type,
 		/datum/action/item_action/smartgun/toggle_lethal_mode,
-		/datum/action/item_action/smartgun/toggle_recoil_compensation,
+		/datum/action/item_action/smartgun/toggle_frontline_mode,
+		/datum/action/item_action/smartgun/toggle_motion_detector,
 		/datum/action/item_action/smartgun/toggle_retrieval,
 	)
 
-/obj/item/weapon/gun/smartgun/upp/set_gun_attachment_offsets()
-	attachable_offset = list("muzzle_x" = 36, "muzzle_y" = 16,"rail_x" = 17, "rail_y" = 18, "under_x" = 22, "under_y" = 14, "stock_x" = 22, "stock_y" = 14, , "side_rail_x" = 17, "side_rail_y" = 18)
 
 /obj/item/weapon/gun/smartgun/upp/toggle_ammo_type(mob/user)
 	if(!iff_enabled)
@@ -777,7 +806,7 @@
 		drain -= 150
 	playsound(loc,'sound/machines/click.ogg', 25, 1)
 	var/datum/action/item_action/smartgun/toggle_ammo_type/TAT = locate(/datum/action/item_action/smartgun/toggle_ammo_type) in actions
-	TAT.update_icon()
+	TAT?.update_icon()
 
 /obj/item/weapon/gun/smartgun/upp/set_gun_config_values()
 	..()

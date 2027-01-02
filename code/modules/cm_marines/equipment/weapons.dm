@@ -1,5 +1,6 @@
 
 /obj/item/storage/box/m56_system
+	var/primary_weapon = /obj/item/weapon/gun/smartgun
 	name = "\improper M56 smartgun system case"
 	desc = "A large case containing an M56A2 Smartgun, M56 combat harness, head mounted sight and powerpack.\nDrag this sprite into you to open it up! NOTE: You cannot put items back inside this case."
 	icon = 'icons/obj/items/storage/kits.dmi'
@@ -13,7 +14,7 @@
 /obj/item/storage/box/m56_system/Initialize()
 	. = ..()
 	new /obj/item/clothing/suit/storage/marine/smartgunner(src)
-	new /obj/item/weapon/gun/smartgun(src)
+	new primary_weapon(src)
 	new /obj/item/clothing/glasses/night/m56_goggles/no_nightvision(src)
 	new /obj/item/smartgun_battery(src)
 	for(var/i in 1 to 3)
@@ -29,8 +30,8 @@
 		icon_state = "kit_case_e"
 
 /obj/item/storage/box/m56c_system
-	name = "\improper M56C smartgun system case"
-	desc = "A large case containing an M56C Smartgun, M56 combat harness, head mounted sight, M280 Smartgunner Drum Belt and powerpack.\nDrag this sprite into you to open it up! NOTE: You cannot put items back inside this case."
+	name = "\improper M56A2C smartgun system case"
+	desc = "A large case containing an M56A2C Smartgun, M56 combat harness, head mounted sight, M280 Smartgunner Drum Belt and powerpack.\nDrag this sprite into you to open it up! NOTE: You cannot put items back inside this case."
 	icon = 'icons/obj/items/storage/kits.dmi'
 	icon_state = "kit_case"
 	w_class = SIZE_HUGE
@@ -57,8 +58,8 @@
 		icon_state = "kit_case_e"
 
 /obj/item/storage/box/m56_dirty_system
-	name = "\improper M56D 'Dirty' smartgun system case"
-	desc = "A large case containing an M56D 'Dirty' Smartgun, M56D PMC combat harness and helmet, head mounted sight, M280 Smartgunner Drum Belt and powerpack.\nDrag this sprite into you to open it up! NOTE: You cannot put items back inside this case."
+	name = "\improper L56A2 smartgun system case"
+	desc = "A large case containing an L56A2 smartgun, M56D PMC combat harness and helmet, head mounted sight, M280 Smartgunner Drum Belt and powerpack.\nDrag this sprite into you to open it up! NOTE: You cannot put items back inside this case."
 	icon = 'icons/obj/items/storage/kits.dmi'
 	icon_state = "kit_case"
 	w_class = SIZE_HUGE
@@ -70,7 +71,7 @@
 /obj/item/storage/box/m56_dirty_system/Initialize()
 	. = ..()
 	new /obj/item/clothing/glasses/night/m56_goggles(src)
-	new /obj/item/weapon/gun/smartgun/dirty(src)
+	new /obj/item/weapon/gun/smartgun/l56a2(src)
 	new /obj/item/smartgun_battery(src)
 	new /obj/item/clothing/suit/storage/marine/smartgunner/veteran/pmc(src)
 	new /obj/item/clothing/head/helmet/marine/veteran/pmc/gunner(src)

@@ -76,16 +76,6 @@
 			listed_products.Cut(i, i + 1)
 	listed_products += list(
 		list("SECTION WEAPONS", -1, null, null),
-		list("L92A3 Harrier", max(1, round(scale * 4)), /obj/item/weapon/gun/rifle/harrier, VENDOR_ITEM_REGULAR),
-		list("L92A3 Harrier Standard x10", max(1, round(scale * 2)), /obj/item/ammo_box/magazine/harrier, VENDOR_ITEM_REGULAR),
-		list("L92A3 Harrier AP x10", max(1, round(scale * 1)), /obj/item/ammo_box/magazine/harrier/ap, VENDOR_ITEM_REGULAR),
-		list("L92A3 Harrier Incendiary x10", max(1, round(scale * 1)), /obj/item/ammo_box/magazine/harrier/incen, VENDOR_ITEM_REGULAR),
-		list("L92A3 Harrier HEAP x10", max(1, round(scale * 1)), /obj/item/ammo_box/magazine/harrier/heap, VENDOR_ITEM_REGULAR),
-		list("L118A2 Churchill", max(1, round(scale * 2)), /obj/item/weapon/gun/rifle/lmg/churchill, VENDOR_ITEM_REGULAR),
-		list("L118A2 Churchill Standard x4", max(1, round(scale * 2)), /obj/item/ammo_box/magazine/churchill, VENDOR_ITEM_REGULAR),
-		list("L118A2 Churchill AP x4", max(1, round(scale * 1)), /obj/item/ammo_box/magazine/churchill/ap, VENDOR_ITEM_REGULAR),
-		list("L118A2 Churchill Incendiary x4", max(1, round(scale * 1)), /obj/item/ammo_box/magazine/churchill/incen, VENDOR_ITEM_REGULAR),
-		list("L118A2 Churchill HEAP x4", max(1, round(scale * 1)), /obj/item/ammo_box/magazine/churchill/heap, VENDOR_ITEM_REGULAR),
 		list("FN-TWE P90 AP magazine box", round(scale * 3), /obj/item/ammo_box/magazine/p90/twe, VENDOR_ITEM_REGULAR),
 		list("FN-TWE P90 HEAP magazine box", round(scale * 3), /obj/item/ammo_box/magazine/p90/twe/heap, VENDOR_ITEM_REGULAR),
 	)
@@ -128,15 +118,15 @@
 /obj/structure/machinery/cm_vending/clothing/engi/iasf/get_listed_products(mob/user)
 	return list(
 		list("BREACHER KIT", 0, null, null, null),
-		list("XM52 penetrator", 0, /obj/item/weapon/gun/rifle/xm52/iasf, MARINE_CAN_BUY_ESSENTIALS, VENDOR_ITEM_MANDATORY),
+		list("XM52 breaching shotgun", 0, /obj/item/weapon/gun/rifle/xm52/iasf, MARINE_CAN_BUY_ESSENTIALS, VENDOR_ITEM_MANDATORY),
 		list("XM52 holster rig", 0, /obj/item/storage/belt/gun/xm52, MARINE_CAN_BUY_BELT, VENDOR_ITEM_REGULAR),
 		list("N45 battle hammer", 0, /obj/item/weapon/twohanded/breacher_hammer/iasf, MARINE_CAN_BUY_ATTACHMENT, VENDOR_ITEM_REGULAR),
 		list("Ballistic shield", 0, /obj/item/weapon/shield/riot/ballistic/iasf, MARINE_CAN_BUY_KIT, VENDOR_ITEM_REGULAR),
 		list("M40 breacher gloves", 0, /obj/item/clothing/gloves/marine/m40/twe, MARINE_CAN_BUY_GLOVES, VENDOR_ITEM_REGULAR),
 		list("Breacher helmet", 0, /obj/item/clothing/head/helmet/marine/veteran/royal_marine/breacher/iasf, MARINE_CAN_BUY_HELMET, VENDOR_ITEM_REGULAR),
 		list("Breacher vest", 0, /obj/item/clothing/suit/marine/veteran/royal_marine/heavy/iasf_breacher, MARINE_CAN_BUY_ARMOR, VENDOR_ITEM_REGULAR),
-		list("XM52 AP magazine", 8, /obj/item/ammo_magazine/rifle/xm52/iasf_ap, null, VENDOR_ITEM_REGULAR),
-		list("16g AP shell box", 4, /obj/item/ammo_magazine/shotgun/light/breaching/sparkshots/iasf_ap, null, VENDOR_ITEM_REGULAR),
+		list("XM52 magazine", 8, /obj/item/ammo_magazine/rifle/xm52, null, VENDOR_ITEM_REGULAR),
+		list("16g breaching shell box", 4, /obj/item/ammo_magazine/shotgun/light/breaching/sparkshots, null, VENDOR_ITEM_REGULAR),
 	)
 
 /obj/structure/machinery/cm_vending/clothing/engi/iasf/engineer
