@@ -76,8 +76,8 @@ GLOBAL_LIST_INIT(dima_voice_lines, list(
 	bot.r_eyes = eyes[1]
 	bot.g_eyes = eyes[2]
 	bot.b_eyes = eyes[3]
-	var/first = pick("Джон", "Майкл", "Джеймс", "Роберт", "Уильям", "Дэвид", "Ричард", "Томас", "Джозеф", "Чарльз", "Дэниел", "Мэттью", "Энтони", "Марк", "Стивен", "Эндрю", "Джошуа", "Кристофер", "Джек", "Генри")
-	var/last = pick("Смит", "Джонсон", "Уильямс", "Браун", "Джонс", "Миллер", "Дэвис", "Уилсон", "Мур", "Тейлор", "Андерсон", "Томас", "Джексон", "Уайт", "Харрис", "Мартин", "Томпсон", "Робинсон", "Кларк", "Уокер")
+	var/first = pick("John", "Michael", "James", "Robert", "William", "David", "Richard", "Thomas", "Joseph", "Charles", "Daniel", "Matthew", "Anthony", "Mark", "Steven", "Andrew", "Joshua", "Christopher", "Jack", "Henry")
+	var/last = pick("Smith", "Johnson", "Williams", "Brown", "Jones", "Miller", "Davis", "Wilson", "Moore", "Taylor", "Anderson", "Thomas", "Jackson", "White", "Harris", "Martin", "Thompson", "Robinson", "Clark", "Walker")
 	bot.change_real_name(bot, "[first] [last]")
 	var/obj/item/card/id/tags = bot.get_idcard()
 	if(tags)

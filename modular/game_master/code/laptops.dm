@@ -10,18 +10,18 @@
 #define GM_LAPTOP_TEXT_LIMIT 1024
 
 /obj/item/disk/gm_data
-	name = "накопитель"
-	desc = "Переносной накопитель для файлов задания."
+	name = "data drive"
+	desc = "A portable drive for mission files."
 	var/has_data = FALSE
-	var/file_title = "Данные задания"
+	var/file_title = "Mission data"
 	var/file_body = "Файлы задания."
 
 /obj/item/device/laptop_prop/gm
-	name = "информационный ноутбук"
-	desc = "Полевой ноутбук с информацией задания."
+	name = "briefing laptop"
+	desc = "A field laptop with mission information."
 	has_special_table_placement = FALSE
-	var/file_title = "Информация"
-	var/file_body = "Информация пока не внесена."
+	var/file_title = "Information"
+	var/file_body = "Information пока не внесена."
 	var/data_terminal = FALSE
 	var/has_files = TRUE
 	var/transfer_started = 0
@@ -30,7 +30,7 @@
 	var/obj/item/disk/gm_data/inserted_disk
 
 /obj/item/device/laptop_prop/gm/data
-	name = "ноутбук с данными"
+	name = "data laptop"
 	data_terminal = TRUE
 
 /obj/item/device/laptop_prop/gm/Destroy()
@@ -121,7 +121,7 @@
 		disk.has_data = TRUE
 		disk.file_title = file_title
 		disk.file_body = file_body
-		disk.name = "диск с данными: [file_title]"
+		disk.name = "data drive [file_title]"
 	else if(inserted_disk?.loc == src && inserted_disk.has_data)
 		file_title = inserted_disk.file_title
 		file_body = inserted_disk.file_body

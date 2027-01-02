@@ -444,8 +444,8 @@
 	)
 
 /obj/item/clothing/suit/storage/jacket/marine/rmc/service/clf_wy/raincover
-	name = "\improper Плащ-палатка CLF-WP"
-	desc = "Дождевик из плотной ткани, используемый рядовым составом Ячейки CLF-WP."
+	name = "CLF-WP poncho"
+	desc = "A heavy rain cape issued to CLF-WP fighters."
 	icon = 'modular/clf/icons/clf_wy_suit.dmi'
 	item_icons = list(WEAR_JACKET = 'modular/clf/icons/clf_wy_suit_worn.dmi')
 	icon_state = "clf_raincover"

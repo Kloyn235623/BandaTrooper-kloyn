@@ -6,7 +6,7 @@
 	name = "M46 Bastion Tank"
 
 /obj/structure/prop/vehicle/twe_tank/bastion
-	name = "корпус танка M46 Bastion"
+	name = "M46 Bastion hull"
 	color = "#aab3bc"
 
 /obj/structure/vehicle_locker/tank/twe/bastion/main/Initialize()
@@ -20,18 +20,18 @@
 	new /obj/item/ammo_magazine/hardpoint/m56_cupola/quad_cannon/bastion(container)
 
 /obj/structure/vehicle_locker/tank/twe/bastion/utility
-	name = "шкаф экипажа M46 Bastion"
+	name = "M46 Bastion crew locker"
 
 /obj/item/ammo_magazine/hardpoint/heavy_autocannon/bastion
-	name = "короб 45-мм снарядов M46 Bastion"
+	name = "M46 Bastion 45 mm ammunition box"
 	gun_type = /obj/item/hardpoint/primary/autocannon/twe_tank/bastion
 
 /obj/item/ammo_magazine/hardpoint/m56_cupola/quad_cannon/bastion
-	name = "короб 20-мм снарядов M46 Bastion"
+	name = "M46 Bastion 20 mm ammunition box"
 	gun_type = /obj/item/hardpoint/primary/aa_quadcannon/bastion
 
 /obj/item/hardpoint/holder/tank_turret/twe_tank_turret/bastion
-	name = "башня M46 Bastion"
+	name = "M46 Bastion turret"
 	icon = 'icons/obj/vehicles/bastion.dmi'
 	icon_state = "tank_turret_0"
 	disp_icon = 'icons/obj/vehicles/bastion.dmi'
@@ -47,7 +47,7 @@
 	accepted_hardpoints = list(/obj/item/hardpoint/primary/autocannon/twe_tank/bastion)
 
 /obj/item/hardpoint/primary/autocannon/twe_tank/bastion
-	name = "скорострельная 45-мм автопушка M46 Bastion"
+	name = "M46 Bastion rapid-fire 45 mm autocannon"
 	icon = 'icons/obj/vehicles/bastion.dmi'
 	icon_state = "heavy_autocannon_0"
 	disp_icon = 'icons/obj/vehicles/bastion.dmi'
@@ -66,7 +66,7 @@
 	)
 
 /obj/item/hardpoint/primary/aa_quadcannon/bastion
-	name = "20-мм зенитная башенка M46 Bastion"
+	name = "M46 Bastion 20 mm anti-aircraft turret"
 	icon = 'icons/obj/vehicles/bastion.dmi'
 	icon_state = "aa_cupola_0"
 	disp_icon = 'icons/obj/vehicles/bastion.dmi'
@@ -100,7 +100,7 @@
 	return center
 
 /obj/item/hardpoint/secondary/small_flamer/bastion
-	name = "крышный огнемёт M46 Bastion"
+	name = "M46 Bastion roof-mounted flamethrower"
 	icon = 'icons/obj/vehicles/bastion.dmi'
 	icon_state = "roof_flamer_0"
 	disp_icon = 'icons/obj/vehicles/bastion.dmi'
@@ -132,15 +132,15 @@
 	return center
 
 /obj/item/hardpoint/locomotion/treads/ridgeway/bastion
-	name = "гусеницы M46 Bastion"
+	name = "M46 Bastion tracks"
 	icon = 'icons/obj/vehicles/bastion.dmi'
 	icon_state = "treads_0"
 	disp_icon = 'icons/obj/vehicles/bastion.dmi'
 	disp_icon_state = "treads"
 
 /obj/vehicle/multitile/tank/twe_tank/bastion
-	name = "тяжёлый танк M46 Bastion"
-	desc = "Тяжёлый танк со скорострельной автоматической пушкой, зенитной башенкой и огнемётом. Вход сзади."
+	name = "M46 Bastion heavy tank"
+	desc = "A heavy tank armed with a rapid-fire autocannon, an anti-aircraft turret and a flamethrower."
 	icon = 'icons/obj/vehicles/bastion.dmi'
 	icon_state = "tank_base"
 	pixel_x = -65
@@ -164,7 +164,7 @@
 	add_hardpoint(new /obj/item/hardpoint/holder/tank_turret/twe_tank_turret/bastion)
 
 /obj/effect/vehicle_spawner/bastion
-	name = "M46 Bastion с вооружением"
+	name = "armed M46 Bastion"
 	icon = 'icons/obj/vehicles/bastion.dmi'
 	icon_state = "tank_base"
 	pixel_x = -65
@@ -192,13 +192,13 @@
 	tank.add_hardpoint(new /obj/item/hardpoint/secondary/small_flamer/bastion)
 
 /obj/effect/vehicle_spawner/bastion/hull
-	name = "M46 Bastion без башни"
+	name = "turretless M46 Bastion"
 
 /obj/effect/vehicle_spawner/bastion/hull/load_hardpoints(obj/vehicle/multitile/tank/twe_tank/bastion/tank)
 	tank.add_hardpoint(new /obj/item/hardpoint/locomotion/treads/ridgeway/bastion)
 
 /obj/effect/vehicle_spawner/bastion/damaged
-	name = "повреждённый M46 Bastion"
+	name = "damaged M46 Bastion"
 
 /obj/effect/vehicle_spawner/bastion/damaged/spawn_vehicle()
 	var/obj/vehicle/multitile/tank/twe_tank/bastion/tank = ..()
@@ -208,7 +208,7 @@
 	return tank
 
 /obj/effect/vehicle_spawner/bastion/wreck
-	name = "уничтоженный M46 Bastion"
+	name = "destroyed M46 Bastion"
 
 /obj/effect/vehicle_spawner/bastion/wreck/spawn_vehicle()
 	var/obj/vehicle/multitile/tank/twe_tank/bastion/tank = ..()

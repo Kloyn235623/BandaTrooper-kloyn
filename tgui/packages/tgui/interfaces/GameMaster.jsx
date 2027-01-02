@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useBackend } from '../backend';
 import {
   Box,
@@ -7,30 +8,40 @@ import {
   Section,
   Slider,
   Stack,
+  Tabs,
 } from '../components';
 import { Window } from '../layouts';
 
 export const GameMaster = (props, context) => {
   const { data, act } = useBackend();
 
+  const [dimas, setDimas] = useState(false);
   return (
     <Window width={400} height={500}>
       <Window.Content scrollable>
         <Stack direction="column" grow>
-          <GameMasterSpawningPanel />
-          <Section title="Ноутбуки задания">
-              <Button icon="database" onClick={() => act('place_gm_laptop', { kind: 'data' })}>С данными</Button>
-              <Button icon="laptop" onClick={() => act('place_gm_laptop', { kind: 'info' })}>Информационный</Button>
-          </Section>
-          <GameMasterMissionHubPanel />
-          <DimaBotPanel />
-          <DimaDaylightPanel />
-
-          <GameMasterObjectivePanel />
-
-          <GameMasterCommunicationPanel />
-
-          <GameMasterRecordPanel />
+          <Tabs>
+            <Tabs.Tab selected={!dimas} onClick={() => setDimas(false)}>Game Master</Tabs.Tab>
+            <Tabs.Tab selected={dimas} onClick={() => setDimas(true)}>Dimas</Tabs.Tab>
+          </Tabs>
+          {dimas ? (
+            <>
+              <Section title="Ноутбуки задания">
+                  <Button icon="database" onClick={() => act('place_gm_laptop', { kind: 'data' })}>С данными</Button>
+                  <Button icon="laptop" onClick={() => act('place_gm_laptop', { kind: 'info' })}>Информационный</Button>
+              </Section>
+              <GameMasterMissionHubPanel />
+              <DimaBotPanel />
+              <DimaDaylightPanel />
+            </>
+          ) : (
+            <>
+              <GameMasterSpawningPanel />
+              <GameMasterObjectivePanel />
+              <GameMasterCommunicationPanel />
+              <GameMasterRecordPanel />
+            </>
+          )}
         </Stack>
       </Window.Content>
     </Window>

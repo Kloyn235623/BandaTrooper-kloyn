@@ -173,8 +173,8 @@ GLOBAL_DATUM_INIT(hub_campaign_state, /datum/hub_campaign_state, new)
 	return TRUE
 
 /mob/living/carbon/human/hub_trader
-	name = "торговец"
-	real_name = "Торговец"
+	name = "trader"
+	real_name = "Trader"
 	var/trader_role = "Quartermaster"
 
 /mob/living/carbon/human/hub_trader/Initialize(mapload)
@@ -332,8 +332,8 @@ GLOBAL_DATUM_INIT(hub_campaign_state, /datum/hub_campaign_state, new)
 	return TRUE
 
 /obj/structure/closet/hub_persistent_stash
-	name = "общий склад группы"
-	desc = "Общий склад снаряжения и наличных для всех операций."
+	name = "shared squad stash"
+	desc = "A shared store of gear and cash for the entire squad."
 
 /obj/structure/closet/hub_persistent_stash/attackby(obj/item/item, mob/user)
 	if(!ishuman(user) || !istype(item, /obj/item))
@@ -502,8 +502,8 @@ GLOBAL_DATUM_INIT(hub_campaign_state, /datum/hub_campaign_state, new)
 	return options
 
 /obj/structure/machinery/computer/hub_mission_console
-	name = "консоль выбора операции"
-	desc = "Любой игрок может выбрать следующую операцию. За выполненную работу ГМ выдаёт оплату вручную."
+	name = "mission selection console"
+	desc = "Any player may select the next operation from this console."
 	icon_state = "computer_generic"
 	use_power = USE_POWER_NONE
 

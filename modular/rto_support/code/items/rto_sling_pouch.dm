@@ -10,8 +10,8 @@
 
 /// Dedicated sling pouch paired with one RTO binocular set.
 /obj/item/storage/pouch/sling/rto
-	name = "RTO подсумок-слинг"
-	desc = "Специальный подсумок-слинг для связанного комплекта RTO-бинокля."
+	name = "RTO sling pouch"
+	desc = "A dedicated sling pouch for a radio operator."
 	can_hold = list(/obj/item/device/binoculars/rto)
 	var/obj/item/device/binoculars/rto/paired_binocular
 	var/paired_binocular_type = /obj/item/device/binoculars/rto
