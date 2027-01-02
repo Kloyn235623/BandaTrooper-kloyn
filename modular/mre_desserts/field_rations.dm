@@ -6,6 +6,38 @@
 	item_state = "bottle"
 	volume = 50
 
+/obj/item/reagent_container/food/drinks/field_water/uscm
+	name = "\improper USCM field water"
+	desc = "A bottle of purified water from the Colonial Marine Corps supply depot. The label doubles as a mixing guide for powdered ration drinks."
+
+/obj/item/reagent_container/food/drinks/field_water/upp
+	name = "\improper People's Spring drinking water"
+	desc = "Bottled by the Union Water Cooperative for the Allied Armed Forces. A red star frames the motto on the label. Every drop belongs to the people!"
+
+/obj/item/reagent_container/food/drinks/field_water/pmc
+	name = "\improper Weyland-Yutani Tactical water"
+	desc = "Purified drinking water issued to Weyland-Yutani security contractors. The black label carries a contract number and a reminder that resale is prohibited."
+
+/obj/item/reagent_container/food/drinks/field_water/twe
+	name = "\improper Weyland-Yutani Crown Reserve"
+	desc = "Drinking water bottled under contract for the Three World Empire. A small crown sits above the familiar Weyland-Yutani logo."
+
+/obj/item/reagent_container/food/drinks/field_water/wy
+	name = "\improper Weyland-Yutani Colony Pure"
+	desc = "A bottle of filtered water from a Weyland-Yutani settlement. The label promises a better tomorrow and lists a payroll deduction code."
+
+/obj/item/reagent_container/food/drinks/field_water/us_army
+	name = "\improper US Army drinking water"
+	desc = "A sealed bottle of potable water issued by the Army Quartermaster Corps. A blank strip on the label is reserved for a surname."
+
+/obj/item/reagent_container/food/drinks/field_water/fsr
+	name = "\improper First Strike patrol water"
+	desc = "A lightweight water bottle packed for long-range patrols. Graduations along the side help ration each sip between resupply stops."
+
+/obj/item/reagent_container/food/drinks/field_water/hdr
+	name = "\improper humanitarian drinking water"
+	desc = "Purified water packed for emergency relief. Pictograms show how to check the seal before drinking."
+
 /obj/item/reagent_container/food/drinks/field_water/Initialize()
 	. = ..()
 	reagents.add_reagent("water", volume)
@@ -56,9 +88,11 @@
 		var/bottles = 0
 		for(var/obj/item/reagent_container/food/drinks/field_water/bottle in pack)
 			bottles++
+			if(bottle.type != pack.field_water_type)
+				return Fail("Wrong water label for [pack_type]", __FILE__, __LINE__)
 			if(bottle.reagents.get_reagent_amount("water") != (50))
 				return Fail("Field water must start full", __FILE__, __LINE__)
-		if(bottles != (pack_type == /obj/item/storage/box/mre ? 1 : 0))
+		if(bottles != 1 || (locate(/obj/item/reagent_container/food/drinks/cans/waterbottle) in pack))
 			return Fail("Incorrect water issue for [pack_type]", __FILE__, __LINE__)
 		if(pack_type == /obj/item/storage/box/mre)
 			var/obj/item/storage/pill_bottle/packet/partypoppers/tablets = locate() in pack

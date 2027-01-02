@@ -25,6 +25,7 @@
 	var/snack2 = /obj/item/mre_food_packet/uscm/snack
 	var/dessert = /obj/item/mre_food_packet/uscm/dessert
 	var/dessert2 = /obj/item/mre_food_packet/uscm/dessert
+	var/field_water_type = /obj/item/reagent_container/food/drinks/field_water/uscm
 	var/should_have_drink = FALSE
 	var/should_have_cookie = TRUE
 	var/should_have_cigarettes = TRUE
@@ -54,9 +55,10 @@
 	new side(src)
 	new snack(src)
 	new dessert(src)
+	storage_slots += 1
+	new field_water_type(src)
 	if(istypestrict(src, /obj/item/storage/box/mre))
-		storage_slots += 2
-		new /obj/item/reagent_container/food/drinks/field_water(src)
+		storage_slots += 1
 		var/tablets = pick(/obj/item/storage/pill_bottle/packet/partypoppers, /obj/item/storage/pill_bottle/packet/partypoppers/gum)
 		new tablets(src)
 	if(supersized)
@@ -186,6 +188,7 @@
 ///WY PMC RATION
 
 /obj/item/storage/box/mre/pmc
+	field_water_type = /obj/item/reagent_container/food/drinks/field_water/pmc
 	name = "\improper PMC CFR ration"
 	desc = "A Combat Field Ration. Uses similar to USCM MRE format, but utilizes cutting-edge preservative chemicals, preservation methods and quality ingredients. Eating better worlds."
 	icon_state = "pmc_mealpack"
@@ -229,6 +232,7 @@
 ///TWE RATION
 
 /obj/item/storage/box/mre/twe
+	field_water_type = /obj/item/reagent_container/food/drinks/field_water/twe
 	name = "\improper TWE ORP ration"
 	desc = "An Operation Ration Pack. Uses similar to USCM MRE format, but utilizes utilizes cutting-edge preservative chemicals, preservation methods and relatively lavish meals from TWE cuisine."
 	icon_state = "twe_mealpack"
@@ -278,6 +282,7 @@
 			new /obj/item/reagent_container/food/drinks/cans/tube/blackberry(src)
 
 /obj/item/storage/box/mre/fsr
+	field_water_type = /obj/item/reagent_container/food/drinks/field_water/fsr
 	name = "\improper FSR combat ration"
 	desc = "First Strike Ration, produced by the same manufacturere that produces MREs for UA militaries. This is usually issued to long-range recon-patrol units who are expected to be away from resupply for extended periods of time."
 	icon_state = "merc_mealpack"
@@ -300,6 +305,7 @@
 	new /obj/item/tool/kitchen/utensil/mre_spork/fsr(src)
 
 /obj/item/storage/box/mre/wy
+	field_water_type = /obj/item/reagent_container/food/drinks/field_water/wy
 	name = "\improper W-Y brand ration pack"
 	desc = "A more or less cohesive ration, intended for colonist and corporate security, packed with a medium quality foods with a long shelf life. \nOn the box is the Weyland-Yutani logo, with a slogan surrounding it: \n<b>WEYLAND-YUTANI. FEEDING BETTER WORLDS</b>."
 	icon_state = "wy_mealpack"
@@ -336,6 +342,7 @@
 	return ..()
 
 /obj/item/storage/box/mre/upp
+	field_water_type = /obj/item/reagent_container/food/drinks/field_water/upp
 	name = "\improper UPP IRP ration pack"
 	desc = "An Individual Meal Ration, mainly composed of a selection of canned food, despite being heavier, it has proven to be a lot more reliable."
 	icon_state = "upp_mealpack"
@@ -359,9 +366,6 @@
 /obj/item/storage/box/mre/upp/choose_utencil()
 	new /obj/item/tool/kitchen/utensil/pspoon(src)
 
-/obj/item/storage/box/mre/upp/choose_drink()
-	new /obj/item/reagent_container/food/drinks/cans/waterbottle/upp(src)
-
 /obj/item/storage/box/mre/upp/pickflavor()
 	entree = pick(
 		/obj/item/reagent_container/food/drinks/cans/food/upp/meat,
@@ -381,6 +385,7 @@
 ///HUMANITARIAN DAILY RATION
 
 /obj/item/storage/box/mre/hdr
+	field_water_type = /obj/item/reagent_container/food/drinks/field_water/hdr
 	name = "\improper UA humanitarian daily ration"
 	desc = "HDR for short. Sometimes given out by armies of UA memberstates on conflicted colonies or during natural disasters. Vegeterian, two entrees, but no beverage powder. Menu is quite limited, too."
 	icon_state = "hdr_mealpack"
@@ -412,5 +417,6 @@
 			new /obj/item/reagent_container/food/drinks/cans/spread/sunflowerbutter(src)
 
 /obj/item/storage/box/mre/us_army
+	field_water_type = /obj/item/reagent_container/food/drinks/field_water/us_army
 	name = "\improper US Army MRE"
 	desc = "A Meal, Ready-to-Eat. A single-meal combat ration designed to provide a soldier with enough nutrients for a day of strenuous work. Its expiration date is at least is a few years ahead of your expected service time."
