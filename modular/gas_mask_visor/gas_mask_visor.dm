@@ -31,6 +31,17 @@
 /datum/weather_event/soro/monsoon
 	visor_rain_rate = 0.40
 
+/obj/item/clothing/mask/gas/proc/can_clip_to_armor()
+	return has_condensation_glass() || (flags_inventory & SPOREPROOF) || istype(src, /obj/item/clothing/mask/gas/kutjevo)
+
+/obj/item/clothing/mask/gas/get_mob_overlay(mob/user_mob, slot)
+	if(slot != WEAR_J_STORE || !can_clip_to_armor())
+		return ..()
+	// Use the mask's own directional sprite below the face, on the carrier.
+	var/image/clipped = ..(user_mob, WEAR_FACE)
+	clipped.pixel_y -= 11
+	return clipped
+
 /obj/item/clothing/mask/gas/proc/has_condensation_glass()
 	var/static/list/non_glass_masks = list(
 		/obj/item/clothing/mask/gas/bear,
