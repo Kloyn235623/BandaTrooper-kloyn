@@ -42,12 +42,21 @@
 
 /obj/structure/machinery/door_control/blackfoot_rear_door
 	var/obj/vehicle/multitile/blackfoot/linked_blackfoot
-	icon_state = "blackfoot"
+	icon_state = "doorctrl"
+	layer = ABOVE_MOB_LAYER
+	mouse_opacity = MOUSE_OPACITY_OPAQUE
+	unslashable = TRUE
+
+/obj/structure/machinery/door_control/blackfoot_rear_door/power_change()
+	// The panel is wired to the aircraft, not the area power grid.
+	icon_state = initial(icon_state) + "0"
 
 /obj/structure/machinery/door_control/blackfoot_rear_door/attack_hand(mob/user)
+	if(!linked_blackfoot?.back_door || user.is_mob_incapacitated() || !Adjacent(user))
+		return
+	flick("doorctrl1", src)
 	linked_blackfoot.toggle_rear_door()
-
-	. = ..()
+	return TRUE
 
 /obj/effect/landmark/interior/spawn/chimera_loader/on_load(datum/interior/interior)
 	var/obj/structure/chimera_loader/loader = new(get_turf(src))
@@ -74,7 +83,7 @@
 
 	door_control.name = name
 	door_control.setDir(dir)
-	door_control.alpha = alpha
+	door_control.alpha = 255
 	door_control.update_icon()
 	door_control.pixel_x = pixel_x
 	door_control.pixel_y = pixel_y

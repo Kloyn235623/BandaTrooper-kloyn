@@ -42,6 +42,7 @@
 	E.pixel_x = pixel_x
 	E.pixel_y = pixel_y
 	// Don't qdel this because it's used for entering as well
+	return E
 
 /obj/effect/landmark/interior/spawn/entrance/step_toward/on_load(datum/interior/I)
 	var/exit_path = exit_type

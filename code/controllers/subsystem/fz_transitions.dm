@@ -15,6 +15,8 @@ SUBSYSTEM_DEF(fz_transitions)
 
 /datum/controller/subsystem/fz_transitions/Initialize()
 	for(var/obj/effect/projector/P in world)
+		if(istype(P, /obj/effect/projector/airlock))
+			continue // Airlocks register only while their inner hatch is open.
 		GLOB.projectors.Add(P)
 	return SS_INIT_SUCCESS
 
@@ -22,6 +24,11 @@ SUBSYSTEM_DEF(fz_transitions)
 	for(var/obj/effect/projector/P in GLOB.projectors)
 		if(!P || !P.loc)
 			GLOB.projectors -= P
+			continue
+		// A hangar projects onto live shuttle turfs. Never replace their appearance.
+		if(istype(P, /obj/effect/projector/airlock))
+			var/obj/effect/projector/airlock/hatch_projector = P
+			hatch_projector.update_projection()
 			continue
 		if(!P.loc.clone)
 			P.loc.create_clone(P.vector_x, P.vector_y, P.vector_z)

@@ -1,4 +1,9 @@
 #if defined(UNIT_TESTS) || defined(SPACEMAN_DMM)
+#ifdef CAMPAIGN_HANGAR_TESTS
+/datum/unit_test/shuttle_flight_airlock
+	focus = TRUE
+#endif
+
 /datum/unit_test/shuttle_flight_airlock/Run()
 	var/checked = 0
 	for(var/obj/docking_port/stationary/marine_dropship/airlock/inner/inner_port in GLOB.dropship_airlock_docking_ports)
@@ -30,7 +35,35 @@
 			var/obj/structure/machinery/computer/shuttle/dropship/flight/console = dropship.getControlConsole()
 			if(!console || console.get_linked_airlock() != inner_port || !console.get_airlock_ui_data())
 				return Fail("[inner_port] cannot be controlled from its dropship console", __FILE__, __LINE__)
+			var/list/hull = list()
+			for(var/turf/tile in dropship.return_turfs())
+				if(istype(tile, /turf/closed/shuttle) || istype(tile, /turf/open/shuttle))
+					hull[tile] = list(tile.icon, tile.icon_state, tile.plane, tile.layer)
+			if(!length(hull))
+				return Fail("Missing shuttle hull at [inner_port]", __FILE__, __LINE__)
+			var/was_active = SSfz_transitions.airlock_active[inner_port.dropship_airlock_id]
+			SSfz_transitions.toggle_selective_update(TRUE, inner_port.dropship_airlock_id)
+			var/visible_copies = 0
+			for(var/obj/effect/projector/airlock/projector in inner_port.tracked_airlock_projectors)
+				if(projector.projected_floor && hull[get_turf(projector.projected_floor)])
+					visible_copies++
+			SSfz_transitions.toggle_selective_update(was_active, inner_port.dropship_airlock_id)
+			if(!visible_copies)
+				return Fail("Missing airlock projections under [dropship]", __FILE__, __LINE__)
+			for(var/turf/tile as anything in hull)
+				var/list/before = hull[tile]
+				if(tile.icon != before[1] || tile.icon_state != before[2] || tile.plane != before[3] || tile.layer != before[4])
+					return Fail("Projection overwrote [tile] at [COORD(tile)]", __FILE__, __LINE__)
 		checked++
+	if(SSmapping.configs[SHIP_MAP].map_name == "USS Golden Arrow (Campaign)")
+		if(checked != 3)
+			return Fail("Campaign needs three linked hangar airlocks", __FILE__, __LINE__)
+		var/paired = 0
+		for(var/obj/structure/machinery/treadmill/console/panel in world)
+			if(istype(get_area(panel), /area/almayer/living/gym) && panel.second_half_ref?.resolve())
+				paired++
+		if(paired != 2)
+			return Fail("Both campaign gym treadmills must have working consoles", __FILE__, __LINE__)
 	if(SSmapping.configs[SHIP_MAP].map_name == "SSV Laituri" && checked != 1)
 		return Fail("Laituri must have one linked hangar airlock", __FILE__, __LINE__)
 	if(!("close" in icon_states('modular/shuttle_flight/icons/effects/airlock_inner.dmi')))
@@ -71,4 +104,32 @@
 	for(var/turf/hatch_turf as anything in inner_port.outer_airlock_turf_lists)
 		if(istype(hatch_turf, /turf/open/floor/hangar_airlock/outer) && hatch_turf.icon != 'icons/turf/almayer.dmi')
 			return Fail("Closed outer hatch still displays space", __FILE__, __LINE__)
+#endif
+
+#if defined(UNIT_TESTS) && defined(CAMPAIGN_HANGAR_TESTS)
+/datum/unit_test/blackfoot_rear_switch
+	focus = TRUE
+
+/datum/unit_test/blackfoot_rear_switch/Run()
+	var/obj/vehicle/multitile/blackfoot/craft = allocate(/obj/vehicle/multitile/blackfoot)
+	var/deadline = world.time + 15 SECONDS
+	while(!craft.back_door && world.time < deadline)
+		sleep(1)
+	if(!craft.back_door)
+		return Fail("Blackfoot has no rear door", __FILE__, __LINE__)
+	var/obj/structure/machinery/door_control/blackfoot_rear_door/panel
+	for(var/obj/structure/machinery/door_control/blackfoot_rear_door/candidate in range(8, craft.back_door))
+		if(candidate.linked_blackfoot == craft)
+			panel = candidate
+			break
+	if(!panel || !panel.alpha || !panel.mouse_opacity || !(panel.icon_state in icon_states(panel.icon)))
+		return Fail("Blackfoot rear switch missing or invisible", __FILE__, __LINE__)
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human, get_turf(panel))
+	panel.attack_hand(user)
+	if(!craft.back_door.open)
+		return Fail("Blackfoot rear switch did not open door", __FILE__, __LINE__)
+	panel.attack_hand(user)
+	if(craft.back_door.open)
+		return Fail("Blackfoot rear switch did not close door", __FILE__, __LINE__)
+	sleep(1 SECONDS)
 #endif

@@ -557,6 +557,8 @@
 		addtimer(CALLBACK(src, PROC_REF(finish_close_rear_door)), 9 DECISECONDS, TIMER_UNIQUE|TIMER_OVERRIDE) // Account for animation time
 
 /obj/vehicle/multitile/blackfoot/proc/finish_close_rear_door()
+	if(!back_door || back_door.open)
+		return
 	var/turf/back_door_turf = get_turf(back_door)
 	back_door_turf = locate(back_door_turf.x, back_door_turf.y + 1, back_door_turf.z)
 	back_door_turf.ChangeTurf(/turf/open/void/vehicle)
