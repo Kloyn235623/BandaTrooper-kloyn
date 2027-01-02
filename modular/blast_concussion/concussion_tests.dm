@@ -30,12 +30,6 @@
 	if(!(muted.status & SOUND_MUTE) || (original.status & SOUND_MUTE) || original.volume != 70)
 		return Fail("Severe exposure must mute only the affected mix", __FILE__, __LINE__)
 
-	var/sound/mild_ringing = make_blast_ringing(BLAST_CONCUSSION_NEARBY, 1)
-	var/sound/severe_ringing = make_blast_ringing(BLAST_CONCUSSION_DIRECT, 1)
-	if(mild_ringing.volume != 4 || severe_ringing.volume != 48 || severe_ringing.file == mild_ringing.file)
-		return Fail("Severe concussion should select a distinct medium-level tone while mild ringing stays very quiet", __FILE__, __LINE__)
-	if(severe_ringing.channel != SOUND_CHANNEL_BLAST_TINNITUS || !severe_ringing.repeat || severe_ringing.wait || (severe_ringing.status & SOUND_MUTE))
-		return Fail("Severe ringing must loop unmuted on its own channel", __FILE__, __LINE__)
 #endif
 
 #undef BLAST_CONCUSSION_NEARBY

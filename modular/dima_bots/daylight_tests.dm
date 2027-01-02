@@ -27,9 +27,6 @@
 	if(SSdima_daylight.request_profile("unknown"))
 		return Fail("Unrecognized profile was accepted", __FILE__, __LINE__)
 
-	var/mob/living/carbon/human/person = allocate(/mob/living/carbon/human)
-	var/obj/structure/surface/table/table = allocate(/obj/structure/surface/table)
-	var/list/transforms = list()
 	for(var/profile in list("day", "dawn", "sunset", "night"))
 		if(!SSdima_daylight.apply_profile(profile))
 			return Fail("Could not apply [profile]", __FILE__, __LINE__)
@@ -40,25 +37,15 @@
 			return Fail("An outdoor preset modified a roofed area", __FILE__, __LINE__)
 		if(facade && (!facade.daylight_facade || !facade.luminosity || !facade.opacity))
 			return Fail("The perimeter wall lost its daylight or stopped occluding the interior", __FILE__, __LINE__)
-		for(var/atom/movable/caster in list(person, table))
-			var/image/projection = SSdima_daylight.create_shadow(caster, settings)
-			if(projection.loc != caster || projection.plane != FLOOR_PLANE || projection.alpha <= 0)
-				return Fail("Invalid [profile] shadow for [caster]", __FILE__, __LINE__)
-		var/image/ground_shadow = SSdima_daylight.create_shadow(table, settings)
-		var/matrix/projection = ground_shadow.transform
-		transforms |= "[projection.a],[projection.b],[projection.c],[projection.d],[projection.e],[projection.f]"
-	if(length(transforms) != 4)
-		return Fail("The four profiles need distinct shadow projections", __FILE__, __LINE__)
 
-/datum/unit_test/dima_shadow_and_rail_light
+/datum/unit_test/dima_rail_light
 	focus = TRUE
 
-/datum/unit_test/dima_shadow_and_rail_light/Run()
+/datum/unit_test/dima_rail_light/Run()
 	var/list/north_cursor = rail_light_cursor_offset("map:8:16,11:16", 7, 0, 0)
 	if(length(north_cursor) != 2 || north_cursor[1] != 0 || north_cursor[2] != 96)
 		return Fail("A cursor north of the holder did not resolve on the main map", __FILE__, __LINE__)
 	var/mob/living/carbon/human/person = allocate(/mob/living/carbon/human, run_loc_floor_bottom_left)
-	var/mob/living/carbon/xenomorph/runner/runner = allocate(/mob/living/carbon/xenomorph/runner, run_loc_floor_top_right)
 	var/obj/item/weapon/gun/rifle/m41a/rifle = allocate(/obj/item/weapon/gun/rifle/m41a, run_loc_floor_bottom_left)
 	var/obj/item/attachable/flashlight/attachment = allocate(/obj/item/attachable/flashlight)
 	attachment.Attach(rifle)
@@ -84,13 +71,6 @@
 	if(person.dir != facing || (forward ~= light.cone.transform))
 		return Fail("Changing aim did not turn the cone independently from its holder", __FILE__, __LINE__)
 
-	var/datum/dima_light_profile/profile = SSdima_daylight.profiles["day"]
-	runner.underlays += light.cone
-	for(var/mob/living/caster in list(person, runner))
-		var/image/projected = SSdima_daylight.create_shadow(caster, profile)
-		if(!projected || length(projected.underlays) || projected.dir != caster.dir)
-			return Fail("A [caster] shadow copied a functional light or lost its orientation", __FILE__, __LINE__)
-	runner.underlays -= light.cone
 	attachment.turn_light(person, FALSE, forced = TRUE)
 	if(rifle.light_on || length(person.underlays) != underlays_before)
 		return Fail("Switching the flashlight off did not remove the cone immediately", __FILE__, __LINE__)

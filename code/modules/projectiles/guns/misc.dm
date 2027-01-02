@@ -408,6 +408,7 @@
 // XM99A, The quintesential phased plasma rifle in the 40 watt range
 
 /obj/item/weapon/gun/XM99
+	pulse_weapon = TRUE
 	name = "\improper XM99A phased plasma pulse rifle"
 	desc = "An experimental directed energy weapon system designed by Armat, the XM99A is a long-range prototype rifle that fires super-heated blasts of plasma which releases tremendous thermal and kinetic energy at the point of impact. Beware of friendly forces near targets. Features a trigger cut-off system to minimize friendly fire incidents."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi'

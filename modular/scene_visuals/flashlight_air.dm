@@ -42,10 +42,9 @@
 		return TRUE
 	var/area/location = get_area(surface)
 	var/mist = surface.outdoor_rain_rate() > 0
-	var/smoke = surface.colony_smoke?.smoke_density >= 18
 	QDEL_NULL(scene_motes)
-	if(mist || smoke || location?.ceiling > CEILING_NONE)
-		scene_motes = new(surface, mist, round(sample_x - tile_x * world.icon_size), round(sample_y - tile_y * world.icon_size), smoke)
+	if(mist || location?.ceiling > CEILING_NONE)
+		scene_motes = new(surface, mist, round(sample_x - tile_x * world.icon_size), round(sample_y - tile_y * world.icon_size))
 		scene_mote_origin = origin
 		scene_mote_angle = scene_beam_angle
 	return TRUE
@@ -70,10 +69,10 @@
 	randomdir = FALSE
 	duration = 0.8 SECONDS
 
-/obj/effect/temp_visual/flashlight_air/Initialize(mapload, mist, offset_x, offset_y, smoke)
+/obj/effect/temp_visual/flashlight_air/Initialize(mapload, mist, offset_x, offset_y)
 	. = ..()
 	pixel_x = offset_x
 	pixel_y = offset_y
-	alpha = smoke ? 155 : (mist ? 135 : 105)
+	alpha = mist ? 135 : 105
 	particles = new /particles/flashlight_air
 	particles.icon_state = mist ? "rotor_mist" : "stone"

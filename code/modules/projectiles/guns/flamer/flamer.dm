@@ -882,9 +882,6 @@
 		qdel(src)
 		return
 
-	var/turf/open/surface = T
-	if(istype(surface))
-		surface.add_colony_smoke(26)
 
 	update_flame()
 

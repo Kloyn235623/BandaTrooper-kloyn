@@ -35,6 +35,7 @@
 //M41A PULSE RIFLE
 
 /obj/item/weapon/gun/rifle/m41a
+	pulse_weapon = TRUE
 	name = "\improper M41A pulse rifle MK2"
 	desc = "The standard issue rifle of the Colonial Marines. Commonly carried by most combat personnel. Uses 10x24mm caseless ammunition."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi'
@@ -97,6 +98,7 @@
 	damage_falloff_mult = 0
 
 /obj/item/weapon/gun/rifle/m41a/elite
+	pulse_weapon = TRUE
 	name = "\improper M41A/2 pulse rifle MK2"
 	desc = "A Weyland-Yutani creation, a modified version M41A MK2 pulse rifle re-engineered for better weight, handling, and an high degree of accuracy."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/wy.dmi'
@@ -253,6 +255,7 @@
 //NSG 23 ASSAULT RIFLE - RMC PRIMARY RIFLE
 
 /obj/item/weapon/gun/rifle/nsg23
+	pulse_weapon = TRUE
 	name = "\improper NSG 23 pulse rifle"
 	desc = "Pulse action 8.5x33mm caseless assault rifle in use by various W-Y personnel. Comparable performance with the ARMAT M41A series of rifles, with slightly better handling."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/wy.dmi'
@@ -333,6 +336,7 @@
 	)
 
 /obj/item/weapon/gun/rifle/nsg23/rmc
+	pulse_weapon = TRUE
 	name = "\improper NSG L23A1 pulse rifle"
 	desc = "Pulse action 8.5x33mm caseless assault rifle of the Royal Marine Commandos, personal friend of any Marine Commando. Comes with semi-auto and burst-fire firemodes and features an integrated 30mm grenade launcher that can hold two grenades on backup with one in the chamber."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/twe_guns.dmi'
@@ -390,6 +394,7 @@
 // IASF blue reskin for NSG.
 
 /obj/item/weapon/gun/rifle/nsg23/l23
+	pulse_weapon = TRUE
 	name = "\improper NSG L23 pulse rifle"
 	desc = "Pulse action 8.5x33mm caseless assault rifle of the Imperial Armed Space Forces. Comes with semi-auto, automatic and burst-fire firemodes. This one is painted in TWE's purple-blue camouflage."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/twe_guns.dmi'
@@ -434,6 +439,7 @@
 //M40-SD AKA SOF RIFLE FROM HELL (It's actually an M41A, don't tell!)
 
 /obj/item/weapon/gun/rifle/m41aMK1/xm40
+	pulse_weapon = TRUE
 	name = "\improper XM40 pulse rifle"
 	desc = "One of the experimental predecessors to the M41 line that never saw widespread adoption beyond elite marine units. Of the rifles in the USCM inventory that are still in production, this is the only one to feature an integrated suppressor. Extremely lethal in burstfire mode."
 	icon_state = "m40sd"
@@ -505,6 +511,7 @@
 //M41A TRUE AND ORIGINAL
 
 /obj/item/weapon/gun/rifle/m41aMK1
+	pulse_weapon = TRUE
 	name = "\improper M41A pulse rifle"
 	desc = "Pulse action 10x24mm caseless assault rifle of the USCMC, personal friend of any Marine. Features an integrated 30mm grenade launcher and ammo tube that can hold four grenades on backup."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi'
@@ -589,6 +596,7 @@
 	starting_attachment_types = list(/obj/item/attachable/stock/rifle/collapsible, /obj/item/attachable/reddot, /obj/item/attachable/attached_gun/shotgun)
 
 /obj/item/weapon/gun/rifle/m41aMK1/navy //m41amk1_navy
+	pulse_weapon = TRUE
 	name = "\improper GUU-71/A pulse rifle"
 	desc = "A variant of the M41A pulse rifle adopted for use by USASF Security Forces personnel and Master-At-Arms. Features an integrated 30mm grenade launcher and ammo tube that can hold four grenades on backup."
 	icon_state = "m41amk1_navy"
@@ -597,11 +605,13 @@
 	current_mag = /obj/item/ammo_magazine/rifle/m41aMK1
 
 /obj/item/weapon/gun/rifle/m41aMK1/navy/tactical
+	pulse_weapon = TRUE
 	name = "\improper GUU-71/B pulse rifle"
 	desc = "A variant of the M41A pulse rifle adopted for use by USASF personnel whose duties take them off ships frequently. Features an integrated 30mm grenade launcher, flash & sound suppressor, and a carry-handle mounted mag-clamp."
 	starting_attachment_types = list(/obj/item/attachable/attached_gun/grenade/mk1/preloaded, /obj/item/attachable/suppressor, /obj/item/attachable/magnetic_harness, /obj/item/attachable/stock/rifle/collapsible)
 
 /obj/item/weapon/gun/rifle/m41aMK1/elite
+	pulse_weapon = TRUE
 	name = "\improper M41A2 pulse rifle"
 	desc = "A modified version M41A pulse rifle re-engineered for better weight and handling, and an high degree of accuracy brought about by a precise two-round burst system."
 	icon_state = "m41a2"
@@ -679,6 +689,7 @@
 //=================================================
 
 /obj/item/weapon/gun/rifle/ag80
+	pulse_weapon = TRUE
 	name = "\improper AG80 pulse rifle"
 	desc = "Pulse action 9.7x16mm caseless assault rifle of the UPPAC Naval Infantry. Only recently entered service and has yet to see full integration. The design suggests that it is a carbine sibling to the Type-71's rifle role, rather than an outright replacement."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/upp.dmi'
@@ -740,6 +751,7 @@
 //=================================================
 
 /obj/item/weapon/gun/rifle/m20a
+	pulse_weapon = TRUE
 	name = "\improper M20A pulse rifle"
 	desc = "A predecessor to the M41A pulse rifle still utilized by the UA's Colonial Guard and various other organizations. Aside from its 10x24mm chambering, the 'Harrington' rifle is largely considered to be in every metric the polar opposite of the M41A; featuring an obsolete three-round burst mode, lower magazine size, and it uses an integrated shotgun attachment."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi'
@@ -796,6 +808,7 @@
 //Experimental ARMAT side-grade to the M41A, not standard issue, only used by MARSOC
 
 /obj/item/weapon/gun/rifle/m46c
+	pulse_weapon = TRUE
 	name = "\improper XM46A pulse rifle"
 	desc = "An experimental improvement of the M41A from ARMAT, the XM46 incorporated a hexagonally rifled barrel, improved compensation, refined ergonomics, and the flagship offering, an intelligent fire control system. In trials it was judged to offer too little over the existing weapon at grossly higher cost, and suspiciously low parts interchange. Rarely seen outside of special mission unit service, and even then uncommon."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi'
@@ -1438,6 +1451,7 @@
 //M41AE2 HEAVY PULSE RIFLE
 
 /obj/item/weapon/gun/rifle/lmg
+	pulse_weapon = TRUE
 	name = "\improper M41AE2 heavy pulse rifle"
 	desc = "Heavy barreled higher capacity variant of the M41A. Greater sustained firepower and total ammunition carried, offset by removal of the grenade launcher and worsened handling."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi'
@@ -1590,6 +1604,7 @@
 //UPP TYPE 71 RIFLE
 
 /obj/item/weapon/gun/rifle/type71
+	pulse_weapon = TRUE
 	name = "\improper Type 71 pulse rifle"
 	desc = "The service rifle of the UPP, the Type 71 is an ergonomic, lightweight pulse rifle chambered in 10x27mm, packing a harder punch than the USCM M41A which balances out a lower firerate. Despite lackluster precision, an integrated recoil-dampening mechanism makes the rifle surprisingly controllable in bursts."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/upp.dmi'
@@ -1651,6 +1666,7 @@
 	flags_gun_features = GUN_AUTO_EJECTOR|GUN_CAN_POINTBLANK|GUN_AMMO_COUNTER|GUN_TRIGGER_SAFETY
 
 /obj/item/weapon/gun/rifle/type71/flamer
+	pulse_weapon = TRUE
 	name = "\improper Type 71-F pulse rifle"
 	desc = "The service rifle of the UPP, the Type 71 is an ergonomic, lightweight pulse rifle chambered in 10x27mm, packing a harder punch than the USCM M41A which balances out a lower firerate. Despite lackluster precision, an integrated recoil-dampening mechanism makes the rifle surprisingly controllable in bursts. This variant features an integrated incinerator unit."
 	attachable_allowed = list(
@@ -1679,6 +1695,7 @@
 //UPP TYPE 71 CARBINE
 
 /obj/item/weapon/gun/rifle/type71/carbine
+	pulse_weapon = TRUE
 	name = "\improper Type-71S pulse carbine"
 	desc = "A modified variant of the standard issue Type-71 Pulse Rifle, featuring a shortened barrel and improved fire-rate. Developed at the end of the 'ST' program headed by Vietnam, with assistance provided by material engineers in China, the Type-71S was designed for use by vehicle crews, pilots, territorial-guard, police units and rear-line personnel. While featuring superior handling and its famous blistering fire-rate, the Type-71S has seen little adoption within professional elements thanks to inferior at-range accuracy."
 	icon_state = "type71c"
@@ -1737,6 +1754,7 @@
 //UPP TYPE 73 RIFLE
 
 /obj/item/weapon/gun/rifle/type71/carbine/commando
+	pulse_weapon = TRUE
 	name = "\improper Type 71MS 'Commando' pulse rifle"
 	desc = "A much rarer variant of the Type 71, this version contains an integrated suppressor, integrated scope, and extensive fine-tuning. Many parts have been replaced, filed down, and improved upon. As a result, this variant is rarely seen outside of commando units."
 	icon_state = "type73"
@@ -1932,6 +1950,7 @@
 //CANC LW-317 CARBINE
 
 /obj/item/weapon/gun/rifle/lw317
+	pulse_weapon = TRUE
 	name = "\improper LW-317 pulse carbine"
 	desc = "Light Weapon, Type 317. Originating from Norcomm before the CANC's absorption, the Type 317 served the CANC's arsenals for close quarters battle. Also preferred for its ease of use among former CANC soldiers."
 	desc_lore = "Despite UPP's best efforts to destroy leftover CANC weapon caches from the Dog War, Chinese weaponry frequently comes up on the black market, which makes it a solid choice for any rebel and even more so for revanchist CANC restoration supporters."
@@ -1975,6 +1994,7 @@
 	attachable_offset = list("muzzle_x" = 33, "muzzle_y" = 17,"rail_x" = 16, "rail_y" = 23, "under_x" = 25, "under_y" = 12, "stock_x" = 21, "stock_y" = 18, "side_rail_x" = 24, "side_rail_y" = 17)
 
 /obj/item/weapon/gun/rifle/lw317/dmr
+	pulse_weapon = TRUE
 	name = "\improper LW/RS-317 pulse carbine"
 	desc = "Light Weapon, Rifle, Sniper, Type 317. Modification of Type 317 carbine, this unorthodox DMR was developed in order to provide long-range support to guerilla fighting groups. Modified internal mechanism allows for improved accuracy, but because of that rate of fire is impeded severely."
 	current_mag = /obj/item/ammo_magazine/rifle/lw317/ap
@@ -2274,6 +2294,7 @@
 //L42A Battle Rifle
 
 /obj/item/weapon/gun/rifle/l42a
+	pulse_weapon = TRUE
 	name = "\improper L42A pulse rifle"
 	desc = "The L42A pulse rifle, despite its age, remains a common 'sporting' rifle among UA citizens and a reliable alternative to more contemporary rifles for many mercenaries."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/uscm.dmi'
@@ -2417,6 +2438,7 @@
 //-------------------------------------------------------
 // R81M1A Rifle
 /obj/item/weapon/gun/rifle/r81m1a
+	pulse_weapon = TRUE
 	name = "\improper R81M1A pulse rifle"
 	desc = "The R81M1A highpower pulse rifle is a very popular weapon within the civilian market, previously rejected by the Royal Marine Commandos due to it's slow rate of fire and mediocre accuracy compared to other rifles in its class. However, it remains a favorite among mercenaries and private military contractors for its high damage output and reliability in harsh conditions. Produced by Orion Defence Systems."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/colony.dmi'
@@ -2517,6 +2539,7 @@
 
 // R81M1C Carbine
 /obj/item/weapon/gun/rifle/r81m1a/m1c
+	pulse_weapon = TRUE
 	name = "\improper R81M1C pulse carbine"
 	desc = "A carbine variant of the M81M series of pulse rifles, the M81M1C sacrifices some range and accuracy for a more compact and maneuverable package. Favored by private military contractors and security details operating in urban environments. Produced by Orion Defence Systems."
 	item_state = "fal"
@@ -2761,6 +2784,7 @@
 //=================================================
 
 /obj/item/weapon/gun/rifle/isr
+	pulse_weapon = TRUE
 	name = "\improper MK.7 ISR LMG"
 	desc = "The Intermediate Support Rifle, or ISR, was developed after contractors operating the MAR platform of firearms complained about its deficiencies. Whilst it is technically just a step above the standard MAR... it's not by much."
 	icon = 'icons/obj/items/weapons/guns/guns_by_faction/colony.dmi'

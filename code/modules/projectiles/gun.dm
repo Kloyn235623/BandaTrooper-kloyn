@@ -56,6 +56,7 @@
 	///Color of the muzzle flash effect.
 	var/muzzle_flash_color = COLOR_VERY_SOFT_YELLOW
 
+	var/pulse_weapon = FALSE
 	var/fire_sound = 'sound/weapons/Gunshot.ogg'
 	/// If fire_sound is null, it will pick a sound from the list here instead.
 	var/list/fire_sounds = list('sound/weapons/Gunshot.ogg', 'sound/weapons/gun_uzi.ogg')
@@ -1924,7 +1925,7 @@ not all weapons use normal magazines etc. load_into_chamber() itself is designed
 	muzzle_flash.applied = TRUE
 	addtimer(CALLBACK(src, PROC_REF(remove_muzzle_flash)), 0.1 SECONDS, TIMER_UNIQUE|TIMER_OVERRIDE)
 
-	var/powder_smoke = muzzle_flash.icon_state == initial(muzzle_flash.icon_state)
+	var/powder_smoke = !pulse_weapon && muzzle_flash.icon_state == initial(muzzle_flash.icon_state)
 	if(muzzle_flash_lum || powder_smoke)
 		new /obj/effect/temp_visual/gun_muzzle_emission(gun_user.loc, offset[1], offset[2], angle, muzzle_flash_lum, muzzle_flash_color, powder_smoke)
 

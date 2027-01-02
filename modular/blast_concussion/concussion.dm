@@ -90,11 +90,10 @@
 /client/proc/sync_blast_concussion()
 	var/mob/living/carbon/human/person = mob
 	var/grade = istype(person) ? person.blast_concussion?.grade : null
-	var/ringing_already_started = blast_concussion_audio == BLAST_CONCUSSION_DIRECT && grade == BLAST_CONCUSSION_DIRECT
 	set_blast_concussion_audio(grade || 0)
-	update_blast_recovery(grade == BLAST_CONCUSSION_DIRECT ? person.blast_concussion.recovery_intensity() : 0, update_ringing = ringing_already_started)
+	update_blast_recovery(grade == BLAST_CONCUSSION_DIRECT ? person.blast_concussion.recovery_intensity() : 0)
 
-/client/proc/update_blast_recovery(intensity, update_ringing = TRUE)
+/client/proc/update_blast_recovery(intensity)
 	var/atom/movable/plane_master_controller/game_plane = mob?.hud_used?.plane_master_controllers?[PLANE_MASTERS_GAME]
 	if(blast_concussion_audio == BLAST_CONCUSSION_DIRECT)
 		if(intensity > 0)
@@ -104,7 +103,5 @@
 				game_plane?.add_filter("blast_concussion", 2, gauss_blur_filter(2 * intensity))
 		else
 			game_plane?.remove_filter("blast_concussion")
-		if(update_ringing)
-			update_blast_ringing()
 	else
 		game_plane?.remove_filter("blast_concussion")

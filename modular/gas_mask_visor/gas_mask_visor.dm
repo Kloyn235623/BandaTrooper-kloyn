@@ -62,24 +62,6 @@
 		clear_gas_mask_visor()
 	else
 		render_gas_mask_visor(mask, gas_mask_rain_rate(), world.time, first_person)
-
-	refresh_visor_blood(first_person)
-
-/mob/living/carbon/human/proc/refresh_visor_blood(first_person)
-	if(!first_person)
-		clear_fullscreen("visor_blood", FALSE)
-		return
-
-	var/face_blood = wear_mask?.blood_color || glasses?.blood_color || head?.blood_color
-	var/stain_color = face_blood || wear_suit?.blood_color || w_uniform?.blood_color
-	if(!stain_color)
-		clear_fullscreen("visor_blood", FALSE)
-		return
-
-	var/atom/movable/screen/fullscreen/visor_blood/stains = overlay_fullscreen("visor_blood", /atom/movable/screen/fullscreen/visor_blood)
-	stains.color = stain_color
-	stains.alpha = face_blood ? 168 : 102
-
 /mob/living/carbon/human/proc/clear_gas_mask_visor()
 	clear_fullscreen("gas_visor", FALSE)
 
@@ -151,11 +133,6 @@
 		water = mutable_appearance('modular/gas_mask_visor/icons/condensation.dmi', "drops")
 	water.alpha = new_alpha
 	overlays += water
-
-/atom/movable/screen/fullscreen/visor_blood
-	icon = 'modular/gas_mask_visor/icons/visor_blood.dmi'
-	icon_state = "traces"
-	layer = FULLSCREEN_WEATHER_LAYER + 0.005
 
 SUBSYSTEM_DEF(gasmask_visor)
 	name = "Gas mask condensation"

@@ -72,13 +72,10 @@ GLOBAL_VAR_INIT(active_colony_fires, 0)
 	return TRUE
 
 /turf/open/proc/cool_colony_fire(power)
-	if(power <= 0 || (!colony_fire && !colony_smoke))
+	if(power <= 0 || !colony_fire)
 		return
 	colony_fire_wet_until = world.time + 12 SECONDS
-	if(colony_fire)
-		colony_fire.finish_fire(src, cooled = TRUE)
-	if(colony_smoke)
-		colony_smoke.smoke_density = max(0, colony_smoke.smoke_density - power * 2)
+	colony_fire.finish_fire(src, cooled = TRUE)
 
 /obj/effect/colony_fire
 	name = "smoldering fire"
@@ -132,11 +129,9 @@ GLOBAL_VAR_INIT(active_colony_fires, 0)
 
 	switch(phase)
 		if(COLONY_FIRE_SMOLDERING)
-			ground.add_colony_smoke(18)
 			if(world.time >= phase_until)
 				start_burning()
 		if(COLONY_FIRE_BURNING)
-			ground.add_colony_smoke(30)
 			if(!(locate(/obj/flamer_fire) in ground))
 				for(var/mob/living/occupant in ground)
 					if(occupant.stat == DEAD)
@@ -160,7 +155,6 @@ GLOBAL_VAR_INIT(active_colony_fires, 0)
 				icon_state = "dynamic_1"
 				set_light(1, 0.5)
 		if(COLONY_FIRE_EMBERS)
-			ground.add_colony_smoke(9)
 			if(world.time >= phase_until)
 				finish_fire(ground)
 				return PROCESS_KILL
