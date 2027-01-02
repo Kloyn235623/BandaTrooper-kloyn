@@ -33,6 +33,9 @@ endmap
 map rover
 endmap
 
+map golden_arrow_campaign
+endmap
+
 map golden_arrow_classic
 endmap
 

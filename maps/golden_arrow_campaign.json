@@ -1,0 +1,13 @@
+{
+    "map_name": "USS Golden Arrow (Campaign)",
+    "map_path": "map_files/golden_arrow",
+    "map_file": "golden_arrow_campaign.dmm",
+    "webmap_url": "GoldenArrow",
+    "traits": [
+        {
+            "Marine Main Ship": true
+        }
+    ],
+    "nightmare_path": "maps/Nightmare/maps/golden_arrow/",
+    "platoon": "/datum/squad/marine/alpha"
+}
