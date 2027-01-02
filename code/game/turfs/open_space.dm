@@ -30,7 +30,8 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 
 	#if defined(UNIT_TESTS) || defined(TESTING)
 	// Assert when testing that this open_space is placed somewhere valid
-	if(!istype(get_area(src), /area/misc/testroom))
+	// The Blackfoot ramp projects a remote destination assigned after ChangeTurf.
+	if(!istype(get_area(src), /area/misc/testroom) && !istype(src, /turf/open_space/blackfoot))
 		var/turf/below = get_turf_below()
 		while(istype(below, /turf/open_space))
 			below = SSmapping.get_turf_below(below)
