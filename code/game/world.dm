@@ -372,6 +372,10 @@ GLOBAL_LIST_INIT(reboot_sfx, file2list("config/reboot_sfx.txt"))
 /world/proc/HandleTestRun()
 	// Wait for the game ticker to initialize
 	Master.sleep_offline_after_initializations = FALSE
+	#ifdef UNIT_TESTS
+	// Headless test rounds have no players to fill command roles.
+	GLOB.require_command_roles = FALSE
+	#endif
 	SSticker.start_immediately = TRUE
 	UNTIL(SSticker.initialized)
 
